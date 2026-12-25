@@ -12,7 +12,7 @@ import 'package:paroles/ui/pages/player_screen/widgets/player_layout.dart';
 
 class PlayerScreen extends StatelessWidget {
   const PlayerScreen({super.key, this.windowBar});
-  final Widget? windowBar;
+  final Widget Function(String? songId)? windowBar;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class PlayerScreen extends StatelessWidget {
 
 class _PlayerScreenBody extends StatefulWidget {
   const _PlayerScreenBody({this.windowBar});
-  final Widget? windowBar;
+  final Widget Function(String? songId)? windowBar;
 
   @override
   State<_PlayerScreenBody> createState() => _PlayerScreenBodyState();
@@ -68,7 +68,11 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
             const PlayerBackground(),
             Column(
               children: [
-                ?widget.windowBar,
+                if (widget.windowBar case final windowBar?)
+                  BlocSelector<PlaybackBloc, PlaybackState, String?>(
+                    selector: (state) => state.screenData.track?.id,
+                    builder: (context, songId) => windowBar(songId),
+                  ),
                 const Expanded(child: PlayerLayout()),
               ],
             ),

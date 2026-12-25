@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="26 18 84 84">
-<mask id="moon" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="#fff"/><circle cx="60" cy="68" r="31" fill="#000"/></mask>
-<circle cx="68" cy="60" r="34" fill="#fff" mask="url(#moon)"/>
-</svg>
