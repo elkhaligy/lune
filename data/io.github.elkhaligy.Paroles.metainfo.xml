@@ -6,7 +6,7 @@
   <name>Paroles</name>
   <summary>Follow song lyrics with English translation</summary>
   <description>
-    <p>Paroles shows the lyrics of the song playing in the Spotify desktop app, in time with the music, with an English translation under each line. The English stays hidden until you point at a line, so you can try to understand it first. Click a line to play the song from there.</p>
+    <p>Paroles shows the lyrics of the song playing in the Spotify desktop app, in time with the music, with an English translation under each line. The words light up as they are sung. Hide the English to guess first, repeat a line, or click it to play the song from there.</p>
     <p>Paroles is not affiliated with Spotify. Lyrics come from LRCLIB and translations from Google Translate, so it needs an internet connection.</p>
   </description>
   <developer id="io.github.elkhaligy">
