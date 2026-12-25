@@ -58,11 +58,24 @@ List<LyricLineThinModel> addWordTimes(
           return line;
         }
         next = cursor;
+        // The line's own time says when it starts, the word times only how the
+        // words are spaced: the file can be late by more than a second.
+        final lateBy = starts.first.seconds - line.startSeconds!;
+        double onTime(double seconds) =>
+            ((seconds - lateBy) * 1000).round() / 1000;
+        final end = words[cursor - 1].endSeconds;
         return LyricLineThinModel(
           line.text,
           startSeconds: line.startSeconds,
-          wordStarts: starts,
-          endSeconds: words[cursor - 1].endSeconds,
+          wordStarts: [
+            for (final start in starts)
+              WordStartThinModel(
+                start.letter,
+                onTime(start.seconds),
+                start.endSeconds == null ? null : onTime(start.endSeconds!),
+              ),
+          ],
+          endSeconds: end == null ? null : onTime(end),
         );
       }(),
   ];

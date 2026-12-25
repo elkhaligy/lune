@@ -5,7 +5,7 @@ import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
 import 'package:paroles/services/thin_models/word_start_thin_model.dart';
 
 // Raise it when the saved form changes: older files are downloaded again.
-const _version = 2;
+const _version = 3;
 
 String encodeLyrics(LyricsThinModel lyrics) => jsonEncode({
   'version': _version,

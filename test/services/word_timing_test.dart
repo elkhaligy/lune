@@ -65,6 +65,21 @@ void main() {
     expect(lines.last.text, '');
   });
 
+  test('starts the words with the line, keeping their rhythm', () {
+    // The two forms of one record can disagree by more than a second.
+    final lines = candidateFromResponse(
+      const LrclibRecordResponse(
+        syncedLyrics: '[00:00.20] Un deux',
+        lyricsfile: lyricsfile,
+      ),
+    ).timedLyrics!.lines;
+    expect(lines.single.wordStarts, const [
+      WordStartThinModel(0, .2),
+      WordStartThinModel(3, 1.7, 3.2),
+    ]);
+    expect(lines.single.endSeconds, 3.2);
+  });
+
   test('takes the singing speed from the lines, not the breaks', () {
     const lyrics = LyricsThinModel([
       LyricLineThinModel('la la', startSeconds: 0),
