@@ -3,6 +3,7 @@ library;
 
 import 'dart:math';
 
+import 'package:paroles/services/singing/voice_curve.dart';
 import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
 import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
 
@@ -13,6 +14,13 @@ const _pauseSyllables = .8;
 const _heldSyllables = .5;
 // Even a slow line ends a little before the next one starts.
 const _longestShareOfLine = .95;
+// Nobody sings a syllable faster than this.
+const _leastSecondsPerSyllable = .12;
+const _leastLineSeconds = .1;
+// A shorter silence between words is not worth stopping for.
+const _shortestRestSeconds = .1;
+// With more of its words faster than that, a line's times are not believed.
+const _mostRushedShare = .25;
 
 final _word = RegExp(r'\S+');
 final _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
@@ -52,6 +60,23 @@ double secondsPerSyllable(LyricsThinModel lyrics) {
   );
 }
 
+/// Whether the line has word times that somebody could have sung.
+///
+/// Some uploads bunch several words into a moment, which would race the fill
+/// through the line.
+bool hasUsableWordTimes(LyricLineThinModel line) {
+  final starts = line.wordStarts;
+  var rushed = 0;
+  for (var index = 0; index + 1 < starts.length; index++) {
+    final syllables = _syllablesOf(
+      line.text.substring(starts[index].letter, starts[index + 1].letter),
+    );
+    final seconds = starts[index + 1].seconds - starts[index].seconds;
+    if (seconds < syllables * _leastSecondsPerSyllable) rushed++;
+  }
+  return starts.isNotEmpty && rushed <= (starts.length - 1) * _mostRushedShare;
+}
+
 /// The share of the line's letters already sung, from 0 to 1.
 double sungShare(
   LyricLineThinModel line, {
@@ -64,28 +89,10 @@ double sungShare(
   final start = line.startSeconds!;
   final length = line.text.length;
 
-  if (line.wordStarts.isNotEmpty) {
-    final starts = line.wordStarts;
-    var index = starts.lastIndexWhere((w) => w.seconds <= positionSeconds);
-    if (index < 0) return 0;
-    final from = starts[index];
-    final isLast = index + 1 == starts.length;
-    final to = isLast ? length : starts[index + 1].letter;
-    // Without its own end, a word lasts until the next, the last until the
-    // line ends.
-    final until =
-        from.endSeconds ??
-        (isLast
-            ? line.endSeconds ??
-                  min(from.seconds + secondsPerSyllable * 2, lineEndSeconds)
-            : starts[index + 1].seconds);
-    final part = until > from.seconds
-        ? ((positionSeconds - from.seconds) / (until - from.seconds)).clamp(
-            0,
-            1,
-          )
-        : 1;
-    return (from.letter + (to - from.letter) * part) / length;
+  if (hasUsableWordTimes(line)) {
+    if (positionSeconds < line.wordStarts.first.seconds) return 0;
+    final curve = _voiceCurve(line, lineEndSeconds, secondsPerSyllable);
+    return curve.letterAt(positionSeconds) / length;
   }
 
   final total = words.fold(0.0, (sum, word) => sum + word.weight);
@@ -107,6 +114,68 @@ double sungShare(
   }
   return 1;
 }
+
+/// The curve through a line's word times.
+///
+/// Some are far too short, 30 ms for a whole word, so each word gets at least
+/// a moment per syllable, taken from the words around it.
+VoiceCurve _voiceCurve(
+  LyricLineThinModel line,
+  double lineEndSeconds,
+  double secondsPerSyllable,
+) {
+  final starts = line.wordStarts;
+  final letters = [
+    0,
+    for (final word in starts.skip(1)) word.letter,
+    line.text.length,
+  ];
+  final first = starts.first.seconds;
+  // Without its own end, the last word lasts until the line ends.
+  final end = max(
+    starts.last.endSeconds ??
+        line.endSeconds ??
+        min(starts.last.seconds + secondsPerSyllable * 2, lineEndSeconds),
+    first + _leastLineSeconds,
+  );
+  final times = [for (final word in starts) word.seconds, end];
+
+  final least = [
+    for (var index = 0; index < starts.length; index++)
+      _wordsOf(line.text.substring(letters[index], letters[index + 1]))
+              .fold(0.0, (sum, word) => sum + word.syllables) *
+          _leastSecondsPerSyllable,
+  ];
+  final needed = least.fold(0.0, (sum, seconds) => sum + seconds);
+  final fit = needed > end - first ? (end - first) / needed : 1.0;
+  for (var index = 1; index < starts.length; index++) {
+    times[index] = max(times[index], times[index - 1] + least[index - 1] * fit);
+  }
+  for (var index = starts.length - 1; index > 0; index--) {
+    times[index] = min(times[index], times[index + 1] - least[index] * fit);
+  }
+
+  final seconds = [first];
+  final reached = [0.0];
+  for (var index = 0; index < starts.length; index++) {
+    // The voice rests after a word that ends well before the next starts.
+    final ended = starts[index].endSeconds;
+    if (ended != null &&
+        ended > seconds.last &&
+        ended < times[index + 1] - _shortestRestSeconds) {
+      seconds.add(ended);
+      reached.add(letters[index + 1].toDouble());
+    }
+    if (times[index + 1] > seconds.last) {
+      seconds.add(times[index + 1]);
+      reached.add(letters[index + 1].toDouble());
+    }
+  }
+  return VoiceCurve(seconds, reached);
+}
+
+double _syllablesOf(String text) =>
+    _wordsOf(text).fold(0.0, (sum, word) => sum + word.syllables);
 
 class _Word {
   const _Word(this.start, this.end, this.syllables, this.weight);

@@ -19,7 +19,7 @@ class SingingService {
   bool isWordTimed(LyricsThinModel lyrics) {
     final sung = lyrics.lines.where((line) => line.text.isNotEmpty);
     if (!lyrics.isTimed || sung.isEmpty) return false;
-    final timed = sung.where((line) => line.wordStarts.isNotEmpty);
+    final timed = sung.where(hasUsableWordTimes);
     return timed.length >= sung.length * _wordTimedShare;
   }
 

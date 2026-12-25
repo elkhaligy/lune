@@ -89,4 +89,70 @@ void main() {
     ], isTimed: true);
     expect(secondsPerSyllable(lyrics), closeTo(.4, .001));
   });
+
+  test('gives a word timed too short room from its neighbours', () {
+    const line = LyricLineThinModel(
+      'un deux trois six dix',
+      startSeconds: 0,
+      wordStarts: [
+        WordStartThinModel(0, 0),
+        WordStartThinModel(3, 1),
+        WordStartThinModel(8, 1.03),
+        WordStartThinModel(14, 2),
+        WordStartThinModel(18, 3),
+      ],
+      endSeconds: 4,
+    );
+    // "deux" was given 30 ms: it is still being filled after 100.
+    expect(share(line, 1.1), lessThan(8 / 21));
+  });
+
+  test('estimates a line whose word times nobody could sing', () {
+    const timed = LyricLineThinModel(
+      'je ne pense que toi',
+      startSeconds: 0,
+      wordStarts: [
+        WordStartThinModel(0, 0),
+        WordStartThinModel(3, .03),
+        WordStartThinModel(6, .08),
+        WordStartThinModel(12, .5),
+        WordStartThinModel(16, 1),
+      ],
+    );
+    const plain = LyricLineThinModel('je ne pense que toi', startSeconds: 0);
+    expect(share(timed, .5), share(plain, .5));
+  });
+
+  test('changes speed smoothly from word to word', () {
+    const line = LyricLineThinModel(
+      'un deux trois',
+      startSeconds: 0,
+      wordStarts: [
+        WordStartThinModel(0, 0),
+        WordStartThinModel(3, 2),
+        WordStartThinModel(8, 2.5),
+      ],
+      endSeconds: 3,
+    );
+    double speed(double at) =>
+        (share(line, at + .001) - share(line, at)) / .001;
+    expect(speed(2), closeTo(speed(1.999), speed(2) * .1));
+    var last = 0.0;
+    for (var at = 0.0; at <= 3; at += .01) {
+      expect(share(line, at), greaterThanOrEqualTo(last));
+      last = share(line, at);
+    }
+    expect(last, closeTo(1, .001));
+  });
+
+  test('rests between a word that ended and the next', () {
+    const line = LyricLineThinModel(
+      'un deux',
+      startSeconds: 0,
+      wordStarts: [WordStartThinModel(0, 0, 1), WordStartThinModel(3, 2)],
+      endSeconds: 3,
+    );
+    expect(share(line, 1.2), closeTo(3 / 7, .001));
+    expect(share(line, 1.8), closeTo(3 / 7, .001));
+  });
 }
