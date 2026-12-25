@@ -5,6 +5,8 @@ import 'package:paroles/ui/pages/player_screen/widgets/lyric_line_view.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/word_card.dart';
 
 void main() {
+  var closed = 0;
+
   testWidgets('the card keeps its size while the meaning arrives', (
     tester,
   ) async {
@@ -21,6 +23,7 @@ void main() {
                     savedCount: saved,
                     onSaveToggled: () {},
                     onRetry: () {},
+                    onClose: () => closed++,
                   ),
                 ),
               ),
@@ -32,6 +35,8 @@ void main() {
     expect(await show('rain', saved: 1), loading);
     expect(await show('a long meaning that needs a second line'), loading);
     expect(await show(null, failed: true), loading);
+    await tester.tap(find.byTooltip('Close'));
+    expect(closed, 1);
     await tester.pumpWidget(const SizedBox());
   });
 
