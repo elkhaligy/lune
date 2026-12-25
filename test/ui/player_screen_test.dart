@@ -32,6 +32,7 @@ void main() {
       lyricsLocalRepository: FakeLyricsLocalRepository(storedLyrics),
       coverApiRepository: FakeCoverApiRepository(),
       coverLocalRepository: FakeCoverLocalRepository(),
+      savedWordsLocalRepository: FakeSavedWordsLocalRepository(),
     );
     await tester.pumpWidget(const ParolesApp());
     await tester.pump();

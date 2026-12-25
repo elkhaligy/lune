@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:paroles/core/clean_word.dart';
 import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:paroles/ui/shared/theme/app_motion.dart';
 import 'package:paroles/ui/shared/theme/app_typography.dart';
@@ -23,7 +24,22 @@ class SungText extends StatelessWidget {
     required this.text,
     this.progress,
     this.isSung = true,
+    this.savedWords = const {},
+    this.onWordTapped,
+    this.tapsWords = false,
+    this.onMissedWords,
   });
+
+  /// Underlined, as the reader saved them.
+  final Set<String> savedWords;
+
+  /// A piece of the line was picked: by a right click, or by a click too when
+  /// [tapsWords] is set.
+  final void Function(String token, Offset position)? onWordTapped;
+  final bool tapsWords;
+
+  /// A click that [tapsWords] claimed, but that landed on no word.
+  final VoidCallback? onMissedWords;
 
   final String text;
 
@@ -48,10 +64,27 @@ class SungText extends StatelessWidget {
           direction: direction,
           maxWidth: box.maxWidth,
           share: share,
+          savedWords: savedWords,
         );
+        final onWordTapped = this.onWordTapped;
+        bool pick(TapUpDetails details) {
+          final token = painter.tokenAt(details.localPosition);
+          if (token == null) return false;
+          onWordTapped!(token, details.globalPosition);
+          return true;
+        }
+
         return Semantics(
           label: text,
-          child: CustomPaint(size: painter.size, painter: painter),
+          child: GestureDetector(
+            onTapUp: onWordTapped != null && tapsWords
+                ? (details) {
+                    if (!pick(details)) onMissedWords?.call();
+                  }
+                : null,
+            onSecondaryTapUp: onWordTapped == null ? null : pick,
+            child: CustomPaint(size: painter.size, painter: painter),
+          ),
         );
       },
     );
@@ -82,6 +115,7 @@ class _SungPainter extends CustomPainter {
     required this.direction,
     required this.maxWidth,
     required this.share,
+    required this.savedWords,
   }) : _unsungText = _layOut(
          text,
          style,
@@ -97,7 +131,41 @@ class _SungPainter extends CustomPainter {
   final TextDirection direction;
   final double maxWidth;
   final double share;
+  final Set<String> savedWords;
   final TextPainter _unsungText;
+
+  static final _token = RegExp(r'\S+');
+
+  /// The piece of the line under a point, or null between and beside them.
+  String? tokenAt(Offset position) {
+    for (final match in _token.allMatches(text)) {
+      final boxes = _boxesOf(match);
+      if (boxes.any((box) => box.toRect().contains(position))) return match[0];
+    }
+    return null;
+  }
+
+  List<TextBox> _boxesOf(Match match) => _unsungText.getBoxesForSelection(
+    TextSelection(baseOffset: match.start, extentOffset: match.end),
+  );
+
+  void _paintSavedMarks(Canvas canvas) {
+    if (savedWords.isEmpty) return;
+    final mark = Paint()
+      ..color = AppColors.gleam
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    for (final match in _token.allMatches(text)) {
+      if (!savedWords.contains(cleanWord(match[0]!))) continue;
+      for (final box in _boxesOf(match)) {
+        canvas.drawLine(
+          Offset(box.left + 2, box.bottom - 3),
+          Offset(box.right - 2, box.bottom - 3),
+          mark,
+        );
+      }
+    }
+  }
 
   Size get size => Size(maxWidth, _unsungText.height);
 
@@ -120,6 +188,7 @@ class _SungPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     _unsungText.paint(canvas, Offset.zero);
+    _paintSavedMarks(canvas);
     if (share <= 0) return;
     final sung = _layOut(
       text,
@@ -254,6 +323,7 @@ class _SungPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SungPainter old) =>
       old.share != share ||
+      !setEquals(old.savedWords, savedWords) ||
       old.text != text ||
       old.style != style ||
       old.scaler != scaler ||

@@ -24,7 +24,12 @@ class LyricsView extends StatefulWidget {
     required this.lineProgress,
     required this.showsTranslation,
     required this.onLineSelected,
+    this.savedWords = const {},
+    this.onWordTapped,
   });
+
+  final Set<String> savedWords;
+  final void Function(String token, Offset position)? onWordTapped;
 
   final LyricsThinModel lyrics;
   final int? currentLineIndex;
@@ -191,6 +196,8 @@ class _LyricsViewState extends State<LyricsView>
                                 ? widget.lineProgress
                                 : null,
                             showsTranslation: widget.showsTranslation,
+                            savedWords: widget.savedWords,
+                            onWordTapped: widget.onWordTapped,
                             onSelected: widget.lyrics.isTimed
                                 ? () {
                                     setState(() => _isFollowing = true);

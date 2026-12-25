@@ -9,13 +9,14 @@ class TranslateApiRepository {
 
   Future<TranslationResponse> translate(
     String text,
-    String targetLanguage,
-  ) async {
+    String targetLanguage, {
+    String sourceLanguage = 'auto',
+  }) async {
     final answer = await requestJson(
       _client,
       Uri.https('translate.googleapis.com', '/translate_a/single', {
         'client': 'gtx',
-        'sl': 'auto',
+        'sl': sourceLanguage,
         'tl': targetLanguage,
         'dt': 't',
       }),

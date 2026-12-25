@@ -1,0 +1,120 @@
+import 'dart:async';
+
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:paroles/core/logging.dart';
+import 'package:paroles/core/result.dart';
+import 'package:paroles/services/playback_service.dart';
+import 'package:paroles/services/thin_models/saved_word_thin_model.dart';
+import 'package:paroles/services/thin_models/song_thin_model.dart';
+import 'package:paroles/services/word_service.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_form_input.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_state.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_ui_state.dart';
+
+/// The word being looked at, and the words the reader has saved.
+class WordsBloc extends Bloc<WordsEvent, WordsState> {
+  WordsBloc({required this._wordService, required this._playbackService})
+    : super(const WordsState()) {
+    on<WordsStarted>(_onStarted);
+    on<WordsWordTapped>(_onWordTapped, transformer: restartable());
+    on<WordsSaveToggled>(_onSaveToggled);
+    on<WordsLookupClosed>(_onLookupClosed);
+    on<WordsSongChanged>(_onSongChanged);
+    _songSubscription = _playbackService.songChanges.listen(
+      (_) => add(const WordsSongChanged()),
+    );
+    add(const WordsStarted());
+  }
+
+  final WordService _wordService;
+  final PlaybackService _playbackService;
+  late final StreamSubscription<SongThinModel> _songSubscription;
+
+  Future<void> _onStarted(WordsStarted event, Emitter<WordsState> emit) async {
+    final savedWords = await _wordService.loadSavedWords();
+    emit(
+      state.copyWith(
+        screenData: state.screenData.copyWith(savedWords: savedWords),
+      ),
+    );
+  }
+
+  Future<void> _onWordTapped(
+    WordsWordTapped event,
+    Emitter<WordsState> emit,
+  ) async {
+    final word = _wordService.buildWord(event.token);
+    if (word.isEmpty) return;
+    // Only the first word pauses: the song is already held for the next.
+    final shouldResume = state.uiState.shouldResume || _playbackService.pause();
+    final saved = state.screenData.savedWords
+        .where((each) => each.word == word)
+        .firstOrNull;
+    emit(
+      state.copyWith(
+        screenData: state.screenData.copyWith(meaning: () => saved?.meaning),
+        formInput: WordsFormInput(word: word),
+        uiState: WordsUiState(shouldResume: shouldResume),
+      ),
+    );
+    if (saved != null) return;
+    final lookUpResult = await _wordService.lookUpWord(word);
+    // Closed, or another word, while we waited.
+    if (emit.isDone || state.formInput.word != word) return;
+    switch (lookUpResult) {
+      case Success(:final data):
+        emit(
+          state.copyWith(
+            screenData: state.screenData.copyWith(meaning: () => data),
+          ),
+        );
+      case Failure(:final failure):
+        logWarning('Word not looked up: $failure');
+        emit(
+          state.copyWith(uiState: state.uiState.copyWith(error: () => failure)),
+        );
+    }
+  }
+
+  Future<void> _onSaveToggled(
+    WordsSaveToggled event,
+    Emitter<WordsState> emit,
+  ) async {
+    final word = state.formInput.word;
+    final meaning = state.screenData.meaning;
+    if (word == null || meaning == null) return;
+    final savedWords = await _wordService.toggleSavedWord(
+      SavedWordThinModel(word, meaning),
+    );
+    emit(
+      state.copyWith(
+        screenData: state.screenData.copyWith(savedWords: savedWords),
+      ),
+    );
+  }
+
+  void _onLookupClosed(WordsLookupClosed event, Emitter<WordsState> emit) {
+    if (state.uiState.shouldResume) _playbackService.resume();
+    _emitClosed(emit);
+  }
+
+  // The next song plays by itself: nothing to resume.
+  void _onSongChanged(WordsSongChanged event, Emitter<WordsState> emit) =>
+      _emitClosed(emit);
+
+  void _emitClosed(Emitter<WordsState> emit) => emit(
+    state.copyWith(
+      screenData: state.screenData.copyWith(meaning: () => null),
+      formInput: const WordsFormInput(),
+      uiState: const WordsUiState(),
+    ),
+  );
+
+  @override
+  Future<void> close() async {
+    await _songSubscription.cancel();
+    return super.close();
+  }
+}

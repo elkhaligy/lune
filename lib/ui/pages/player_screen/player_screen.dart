@@ -9,6 +9,7 @@ import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_bloc.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_state.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_background.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_layout.dart';
 import 'package:paroles/ui/shared/theme/app_motion.dart';
@@ -23,6 +24,7 @@ class PlayerScreen extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => getIt<PlaybackBloc>()),
         BlocProvider(create: (_) => getIt<LyricsBloc>()),
+        BlocProvider(create: (_) => getIt<WordsBloc>()),
       ],
       child: _PlayerScreenBody(windowBar: windowBar),
     );

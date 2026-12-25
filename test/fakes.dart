@@ -9,6 +9,7 @@ import 'package:paroles/repositories/player_repository.dart';
 import 'package:paroles/repositories/responses/lrclib_record_response.dart';
 import 'package:paroles/repositories/responses/player_track_response.dart';
 import 'package:paroles/repositories/responses/translation_response.dart';
+import 'package:paroles/repositories/saved_words_local_repository.dart';
 import 'package:paroles/repositories/translate_api_repository.dart';
 import 'package:paroles/services/lyrics/stored_lyrics_codec.dart';
 import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
@@ -105,8 +106,11 @@ class FakeTranslateApiRepository implements TranslateApiRepository {
   String Function(String)? answer;
 
   @override
-  Future<TranslationResponse> translate(String text, String language) async =>
-      TranslationResponse(answer?.call(text) ?? text, 'fr');
+  Future<TranslationResponse> translate(
+    String text,
+    String language, {
+    String sourceLanguage = 'auto',
+  }) async => TranslationResponse(answer?.call(text) ?? text, 'fr');
 }
 
 class FakeLyricsLocalRepository implements LyricsLocalRepository {
@@ -135,4 +139,13 @@ class FakeCoverLocalRepository implements CoverLocalRepository {
   Future<Uint8List?> read(String coverUrl) async => null;
   @override
   Future<void> write(String coverUrl, Uint8List bytes) async {}
+}
+
+class FakeSavedWordsLocalRepository implements SavedWordsLocalRepository {
+  String? content;
+
+  @override
+  Future<String?> read() async => content;
+  @override
+  Future<void> write(String content) async => this.content = content;
 }

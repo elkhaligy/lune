@@ -33,6 +33,17 @@ class PlaybackService {
     (_playerRepository.volume + change).clamp(0.0, 1.0),
   );
 
+  /// Pauses, and says whether there was something to pause.
+  bool pause() {
+    final wasPlaying = _playerRepository.isPlaying;
+    if (wasPlaying) _playerRepository.togglePlayback();
+    return wasPlaying;
+  }
+
+  void resume() {
+    if (!_playerRepository.isPlaying) _playerRepository.togglePlayback();
+  }
+
   void togglePlayback() => _playerRepository.togglePlayback();
   void skipToNext() => _playerRepository.nextTrack();
   void skipToPrevious() => _playerRepository.previousTrack();

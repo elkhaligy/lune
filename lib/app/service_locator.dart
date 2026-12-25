@@ -9,6 +9,7 @@ import 'package:paroles/repositories/lrclib_api_repository.dart';
 import 'package:paroles/repositories/lyrics_local_repository.dart';
 import 'package:paroles/repositories/mpris_player_repository.dart';
 import 'package:paroles/repositories/player_repository.dart';
+import 'package:paroles/repositories/saved_words_local_repository.dart';
 import 'package:paroles/repositories/storage_folder.dart';
 import 'package:paroles/repositories/translate_api_repository.dart';
 import 'package:paroles/repositories/unsupported_player_repository.dart';
@@ -16,8 +17,10 @@ import 'package:paroles/services/cover_service.dart';
 import 'package:paroles/services/lyrics_service.dart';
 import 'package:paroles/services/playback_service.dart';
 import 'package:paroles/services/singing_service.dart';
+import 'package:paroles/services/word_service.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_bloc.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
 
 final getIt = GetIt.instance;
 
@@ -29,6 +32,7 @@ void setupServiceLocator({
   LyricsLocalRepository? lyricsLocalRepository,
   CoverApiRepository? coverApiRepository,
   CoverLocalRepository? coverLocalRepository,
+  SavedWordsLocalRepository? savedWordsLocalRepository,
 }) {
   final client = http.Client();
   final folder = defaultStorageFolder();
@@ -56,6 +60,15 @@ void setupServiceLocator({
       () =>
           coverLocalRepository ??
           CoverLocalRepository(Directory(path.join(folder.path, 'covers'))),
+    )
+    ..registerLazySingleton(
+      () =>
+          savedWordsLocalRepository ??
+          SavedWordsLocalRepository(defaultDataFolder()),
+    )
+    ..registerLazySingleton(() => WordService(getIt(), getIt()))
+    ..registerFactory(
+      () => WordsBloc(wordService: getIt(), playbackService: getIt()),
     )
     ..registerLazySingleton(() => PlaybackService(getIt()))
     ..registerLazySingleton(() => CoverService(getIt(), getIt()))

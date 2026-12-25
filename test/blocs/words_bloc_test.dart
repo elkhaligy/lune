@@ -1,0 +1,63 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:paroles/services/playback_service.dart';
+import 'package:paroles/services/word_service.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
+
+import '../fakes.dart';
+
+Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+void main() {
+  late FakePlayerRepository player;
+  late FakeSavedWordsLocalRepository storage;
+  late WordsBloc bloc;
+
+  setUp(() async {
+    player = FakePlayerRepository();
+    storage = FakeSavedWordsLocalRepository();
+    bloc = WordsBloc(
+      wordService: WordService(
+        FakeTranslateApiRepository((word) => 'meaning of $word'),
+        storage,
+      ),
+      playbackService: PlaybackService(player),
+    );
+    await settle();
+  });
+  tearDown(() => bloc.close());
+
+  Future<void> add(WordsEvent event) async {
+    bloc.add(event);
+    await settle();
+    await settle();
+  }
+
+  test('holds the song while a word is looked at', () async {
+    await add(const WordsWordTapped('L’été,'));
+    expect(bloc.state.formInput.word, 'été');
+    expect(bloc.state.screenData.meaning, 'meaning of été');
+    expect(player.isPlaying, isFalse);
+    await add(const WordsWordTapped('pluie'));
+    expect(player.isPlaying, isFalse);
+    await add(const WordsLookupClosed());
+    expect(player.isPlaying, isTrue);
+    expect(bloc.state.formInput.word, isNull);
+  });
+
+  test('leaves a paused song paused', () async {
+    player.isPlaying = false;
+    await add(const WordsWordTapped('pluie'));
+    await add(const WordsLookupClosed());
+    expect(player.isPlaying, isFalse);
+  });
+
+  test('saves a word, and forgets it on a second press', () async {
+    await add(const WordsWordTapped('pluie'));
+    await add(const WordsSaveToggled());
+    expect(bloc.state.screenData.savedWords.single.word, 'pluie');
+    expect(storage.content, contains('meaning of pluie'));
+    await add(const WordsSaveToggled());
+    expect(bloc.state.screenData.savedWords, isEmpty);
+  });
+}
