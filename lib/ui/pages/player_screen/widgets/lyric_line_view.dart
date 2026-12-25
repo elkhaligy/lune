@@ -97,7 +97,8 @@ class _LyricLineViewState extends State<LyricLineView> {
                 ),
                 // Scaling only the drawing keeps every other line where it is.
                 child: AnimatedScale(
-                  scale: isClear && distance != null && !_isHovered ? 1 : .86,
+                  // Only the line being sung is large: pointing changes no sizes.
+                  scale: isCurrent ? 1 : .86,
                   alignment: Alignment.centerLeft,
                   duration: duration,
                   curve: AppMotion.settle,
