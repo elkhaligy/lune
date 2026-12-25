@@ -119,6 +119,18 @@ make build   # release build
 
 The rules for the code are in [`AGENTS.md`](AGENTS.md).
 
+### CI
+
+| Workflow | Runs on | Job | Does |
+| --- | --- | --- | --- |
+| [`check.yml`](.github/workflows/check.yml) | Pull requests, pushes to `main` | `test` | Checks formatting, runs `make test`, uploads pictures of the window |
+| | | `build` | Builds the Linux app |
+| [`release.yml`](.github/workflows/release.yml) | A `v*` tag | `verify` | Checks the tag matches the version in `pubspec.yaml`, runs `make test` |
+| | | `package` | Builds the `.deb` and `.tar.gz` |
+| | | `publish` | Creates the GitHub release with both |
+
+`main` is protected: changes arrive by pull request, and `test` and `build` must pass. CI uses the Flutter version in [`.flutter-version`](.flutter-version).
+
 ## Thanks
 
 - [LRCLIB](https://lrclib.net) and the people who add lyrics to it
