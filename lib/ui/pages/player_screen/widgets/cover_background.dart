@@ -3,7 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 /// The cover itself, melted into slowly turning fields of colour.
 class CoverBackground extends StatefulWidget {
@@ -96,7 +97,7 @@ class _CoverBackgroundState extends State<CoverBackground>
             gradient: LinearGradient(
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
-              colors: [Color(0xA80B0716), Color(0x520B0716), Color(0x940B0716)],
+              colors: AppColors.scrim,
             ),
           ),
         ),

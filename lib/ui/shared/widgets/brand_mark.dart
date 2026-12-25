@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_typography.dart';
 
 /// The logo and name.
 class BrandMark extends StatelessWidget {

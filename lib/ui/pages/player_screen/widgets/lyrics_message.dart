@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:paroles/core/app_failure.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_typography.dart';
 
 /// Says plainly why there are no lyrics.
 class LyricsMessage extends StatelessWidget {
@@ -31,7 +32,7 @@ class LyricsMessage extends StatelessWidget {
             Text(
               description,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white70),
+              style: const TextStyle(color: AppColors.textSoft),
             ),
           if (canRetry)
             FilledButton(onPressed: onRetry, child: const Text('Try again')),

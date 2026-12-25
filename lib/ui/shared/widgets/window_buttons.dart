@@ -2,7 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 enum _Kind { minimize, maximize, close }
 
@@ -36,7 +37,7 @@ class _WindowButtonsState extends State<WindowButtons> {
         curve: AppMotion.settle,
         padding: const EdgeInsets.symmetric(horizontal: 4),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: _isOpen ? .14 : .08),
+          color: _isOpen ? AppColors.glassHovered : AppColors.glass,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
@@ -86,7 +87,7 @@ class _WindowButtonState extends State<_WindowButton>
       _spin.repeat();
     } else {
       // Finishes its turn, so it never jumps back.
-      _spin.animateTo(1, curve: Curves.easeOut);
+      _spin.animateTo(1, curve: AppMotion.easeOut);
     }
   }
 
@@ -136,7 +137,7 @@ class _WindowButtonState extends State<_WindowButton>
                       icon,
                       size: widget.kind == _Kind.maximize ? 10 : 13,
                       color: Color.lerp(
-                        Colors.white,
+                        AppColors.solid,
                         AppColors.ink,
                         _isHovered ? 1 : 0,
                       ),
@@ -165,16 +166,12 @@ class _RecordPainter extends CustomPainter {
     final centre = size.center(Offset.zero);
     final radius = size.width / 2;
     final label = radius * (.3 + (isHovered ? .42 : .28) * open);
-    canvas.drawCircle(
-      centre,
-      radius,
-      Paint()..color = Colors.white.withValues(alpha: .1),
-    );
+    canvas.drawCircle(centre, radius, Paint()..color = AppColors.faint);
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
       ..strokeCap = StrokeCap.round
-      ..color = Colors.white24;
+      ..color = AppColors.track;
     canvas.drawCircle(centre, radius - .5, line);
     // Light caught on the grooves, which shows the record turning.
     final groove = Rect.fromCircle(
@@ -182,14 +179,14 @@ class _RecordPainter extends CustomPainter {
       radius: (radius + label) / 2,
     );
     final turn = spin.value * 2 * pi;
-    line.color = Colors.white54;
+    line.color = AppColors.gleam;
     canvas.drawArc(groove, turn - 2.4, 1, false, line);
     canvas.drawArc(groove, turn + .7, 1, false, line);
     canvas.drawCircle(
       centre,
       label,
       Paint()
-        ..color = Colors.white.withValues(
+        ..color = AppColors.solid.withValues(
           alpha: isHovered
               ? 1
               : .7 - .5 * open, // a dot at rest, a seat for the symbol after

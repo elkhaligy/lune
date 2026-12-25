@@ -9,7 +9,8 @@ import 'package:paroles/ui/pages/player_screen/widgets/cover_art.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/line_controls.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/seek_bar.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/song_controls.dart';
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_typography.dart';
 
 /// The cover, the song's name and everything that can be pressed.
 class SongPanel extends StatelessWidget {
@@ -50,7 +51,7 @@ class SongPanel extends StatelessWidget {
           track?.artist ?? '',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 14, color: Colors.white60),
+          style: const TextStyle(fontSize: 14, color: AppColors.textQuiet),
         ),
         const SizedBox(height: 14),
         BlocSelector<PlaybackBloc, PlaybackState, double>(

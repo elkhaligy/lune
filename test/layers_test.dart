@@ -68,4 +68,21 @@ void main() {
       );
     }
   });
+
+  test('colours and curves are written only in the theme', () {
+    final literal = RegExp(
+      r'Color\(0x|\bColors\.(?!transparent)|Curves\.|Cubic\(',
+    );
+    final screenFiles = imports.keys.where(
+      (file) => file.startsWith('ui/') && !file.startsWith('ui/shared/theme/'),
+    );
+    expect(screenFiles, isNotEmpty);
+    for (final file in screenFiles) {
+      expect(
+        literal.stringMatch(File('lib/$file').readAsStringSync()),
+        isNull,
+        reason: file,
+      );
+    }
+  });
 }

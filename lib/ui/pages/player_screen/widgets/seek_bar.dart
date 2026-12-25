@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 /// One thin line that thickens and shows a knob under the pointer.
 class SeekBar extends StatefulWidget {
@@ -77,7 +78,7 @@ class _SeekBarState extends State<SeekBar> {
                           height: isActive ? 6 : 4,
                           width: box.maxWidth,
                           decoration: BoxDecoration(
-                            color: Colors.white24,
+                            color: AppColors.track,
                             borderRadius: BorderRadius.circular(9),
                           ),
                         ),
@@ -91,7 +92,7 @@ class _SeekBarState extends State<SeekBar> {
                             maxWidth: box.maxWidth * fraction,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: AppColors.solid,
                                 borderRadius: BorderRadius.circular(9),
                               ),
                               child: const SizedBox.expand(),
@@ -105,7 +106,7 @@ class _SeekBarState extends State<SeekBar> {
                             duration: AppMotion.fast,
                             child: const DecoratedBox(
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: AppColors.solid,
                                 shape: BoxShape.circle,
                               ),
                               child: SizedBox.square(dimension: 12),
@@ -123,7 +124,7 @@ class _SeekBarState extends State<SeekBar> {
         DefaultTextStyle.merge(
           style: const TextStyle(
             fontSize: 11,
-            color: Colors.white60,
+            color: AppColors.textQuiet,
             fontFeatures: [FontFeature.tabularFigures()],
           ),
           child: Row(
