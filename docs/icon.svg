@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<rect x="4" y="7" width="120" height="118" rx="30" fill="#d98f83"/><rect x="4" y="3" width="120" height="118" rx="30" fill="#f4b7a8"/>
-<path d="M23 62C23 4 105 4 105 62" fill="none" stroke="#22398f" stroke-width="9" stroke-linecap="round"/>
-<path d="M10 103C6 70 30 48 64 48C98 48 122 70 118 103C117 110 108 111 103 104C94 90 81 86 64 86C47 86 34 90 25 104C20 111 11 110 10 103Z" fill="#b9732a" transform="translate(0 5)"/><path d="M10 103C6 70 30 48 64 48C98 48 122 70 118 103C117 110 108 111 103 104C94 90 81 86 64 86C47 86 34 90 25 104C20 111 11 110 10 103Z" fill="#eaa94a"/>
-<path d="M31 58Q44 70 41 90M97 58Q84 70 87 90" fill="none" stroke="#b9732a" stroke-width="4" stroke-linecap="round"/>
-<path d="M47 56q17-6 34 0" fill="none" stroke="#ffd58a" stroke-width="4" stroke-linecap="round"/>
-<path d="M49 67q5-6 10 0M69 67q5-6 10 0M55 74q9 8 18 0" fill="none" stroke="#141226" stroke-width="3.5" stroke-linecap="round"/>
-<rect x="13" y="49" width="20" height="33" rx="10" fill="#b92f33"/><rect x="13" y="45" width="20" height="33" rx="10" fill="#ec4a41"/><rect x="95" y="49" width="20" height="33" rx="10" fill="#b92f33"/><rect x="95" y="45" width="20" height="33" rx="10" fill="#ec4a41"/>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16131f"/><stop offset="1" stop-color="#050408"/></linearGradient>
+<linearGradient id="corona" gradientUnits="userSpaceOnUse" x1="34" y1="96" x2="102" y2="26"><stop offset="0" stop-color="#7b5cff"/><stop offset=".5" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ffc56b"/></linearGradient>
+<filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect x="6" y="6" width="116" height="116" rx="28" fill="url(#sky)"/>
+<rect x="6.75" y="6.75" width="114.5" height="114.5" rx="27.25" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+<circle cx="70" cy="58" r="34" fill="url(#corona)" filter="url(#glow)"/>
+<circle cx="68" cy="60" r="34" fill="url(#corona)"/>
+<circle cx="60" cy="68" r="31" fill="url(#sky)"/>
 </svg>
