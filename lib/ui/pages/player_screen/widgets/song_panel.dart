@@ -28,8 +28,10 @@ class SongPanel extends StatelessWidget {
       (PlaybackBloc bloc) => bloc.state.uiState.isPlaying,
     );
     final (isLooping, showsTranslation) = context.select(
-      (LyricsBloc bloc) =>
-          (bloc.state.uiState.isLooping, bloc.state.uiState.showsTranslation),
+      (LyricsBloc bloc) => (
+        bloc.state.formInput.isLooping,
+        bloc.state.formInput.showsTranslation,
+      ),
     );
     final isWordTimed = context.select(
       (LyricsBloc bloc) => bloc.state.screenData.isWordTimed,

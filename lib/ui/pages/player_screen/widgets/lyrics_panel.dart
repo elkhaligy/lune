@@ -29,6 +29,7 @@ class _LyricsPanelState extends State<LyricsPanel> {
 
   bool _isOtherThanSungShare(LyricsState previous, LyricsState current) =>
       previous.screenData != current.screenData ||
+      previous.formInput != current.formInput ||
       previous.uiState.copyWith(sungShare: 0) !=
           current.uiState.copyWith(sungShare: 0);
 
@@ -68,7 +69,7 @@ class _LyricsPanelState extends State<LyricsPanel> {
             lyrics: lyrics,
             currentLineIndex: state.uiState.currentLineIndex,
             lineProgress: _sungShare,
-            showsTranslation: state.uiState.showsTranslation,
+            showsTranslation: state.formInput.showsTranslation,
             onLineSelected: (index) => bloc.add(LyricsLineSelected(index)),
           ),
         ),

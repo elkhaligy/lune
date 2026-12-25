@@ -10,8 +10,6 @@ class LyricsUiState extends Equatable {
     this.translationError,
     this.currentLineIndex,
     this.sungShare = 0,
-    this.isLooping = false,
-    this.showsTranslation = true,
   });
 
   final LyricsLoadStatus loadStatus;
@@ -19,8 +17,6 @@ class LyricsUiState extends Equatable {
   final AppFailure? translationError;
   final int? currentLineIndex;
   final double sungShare;
-  final bool isLooping;
-  final bool showsTranslation;
 
   LyricsUiState copyWith({
     LyricsLoadStatus? loadStatus,
@@ -28,8 +24,6 @@ class LyricsUiState extends Equatable {
     ValueGetter<AppFailure?>? translationError,
     ValueGetter<int?>? currentLineIndex,
     double? sungShare,
-    bool? isLooping,
-    bool? showsTranslation,
   }) => LyricsUiState(
     loadStatus: loadStatus ?? this.loadStatus,
     loadError: loadError == null ? this.loadError : loadError(),
@@ -40,8 +34,6 @@ class LyricsUiState extends Equatable {
         ? this.currentLineIndex
         : currentLineIndex(),
     sungShare: sungShare ?? this.sungShare,
-    isLooping: isLooping ?? this.isLooping,
-    showsTranslation: showsTranslation ?? this.showsTranslation,
   );
 
   @override
@@ -51,7 +43,5 @@ class LyricsUiState extends Equatable {
     translationError,
     currentLineIndex,
     sungShare,
-    isLooping,
-    showsTranslation,
   ];
 }

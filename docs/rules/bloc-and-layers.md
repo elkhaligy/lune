@@ -28,8 +28,8 @@
 
 ## Blocs
 
-- A folder per bloc: `_bloc`, `_event`, `_state`, `_screen_data`, `_ui_state`.
-- State has two parts: `XScreenData` (what services returned) and `XUiState` (status, failures, toggles). A screen that takes typed input adds `XFormInput`.
+- A folder per bloc: `_bloc`, `_event`, `_state`, `_screen_data`, `_form_input`, `_ui_state`.
+- State has three parts: `XScreenData` (what services returned), `XFormInput` (what the user typed or picked) and `XUiState` (status, failures, progress). A bloc with nothing typed or picked has no `XFormInput`.
 - Events carry primitives only.
 - One named method per event, `on<XEvent>(_onX)`, never a lambda.
 - Events that load the same data share one `restartable()` handler, so a slow old answer never wins.

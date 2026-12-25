@@ -54,6 +54,19 @@ void main() {
     expect(bloc.state.uiState.currentLineIndex, 0);
   });
 
+  test('keeps what the reader picked when the player closes', () async {
+    await add(const LyricsLoopToggled());
+    await add(const LyricsTranslationToggled());
+    player
+      ..isRunning = false
+      ..currentTrack = null
+      ..controller.add(null);
+    await settle();
+    await settle();
+    expect(bloc.state.formInput.isLooping, isTrue);
+    expect(bloc.state.formInput.showsTranslation, isFalse);
+  });
+
   test('says when Spotify is closed', () async {
     player
       ..isRunning = false
