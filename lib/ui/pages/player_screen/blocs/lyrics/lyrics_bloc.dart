@@ -118,7 +118,9 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
   void _onLoopToggled(LyricsLoopToggled event, Emitter<LyricsState> emit) =>
       emit(
         state.copyWith(
-          uiState: state.uiState.copyWith(isLooping: !state.uiState.isLooping),
+          formInput: state.formInput.copyWith(
+            isLooping: !state.formInput.isLooping,
+          ),
         ),
       );
 
@@ -127,8 +129,8 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
     Emitter<LyricsState> emit,
   ) => emit(
     state.copyWith(
-      uiState: state.uiState.copyWith(
-        showsTranslation: !state.uiState.showsTranslation,
+      formInput: state.formInput.copyWith(
+        showsTranslation: !state.formInput.showsTranslation,
       ),
     ),
   );
@@ -157,7 +159,7 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
       positionSeconds: playback.positionSeconds,
       songDurationSeconds: playback.track?.durationSeconds ?? 0,
       secondsPerSyllable: state.screenData.secondsPerSyllable,
-      loopedLineIndex: state.uiState.isLooping && playback.isPlaying
+      loopedLineIndex: state.formInput.isLooping && playback.isPlaying
           ? state.uiState.currentLineIndex
           : null,
     );
@@ -178,6 +180,7 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
   void _emitLyrics(Emitter<LyricsState> emit, LyricsThinModel lyrics) {
     emit(
       LyricsState(
+        formInput: state.formInput,
         screenData: LyricsScreenData(
           lyrics: lyrics,
           secondsPerSyllable: _singingService.buildSecondsPerSyllable(lyrics),
@@ -198,6 +201,7 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
   void _emitWithoutSong(Emitter<LyricsState> emit, LyricsLoadStatus status) =>
       emit(
         LyricsState(
+          formInput: state.formInput,
           uiState: state.uiState.copyWith(
             loadStatus: status,
             loadError: () => null,
