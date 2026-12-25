@@ -21,7 +21,13 @@ class LyricLineView extends StatefulWidget {
     required this.isSung,
     required this.showsTranslation,
     required this.onSelected,
+    this.savedWords = const {},
+    this.onWordTapped,
   });
+
+  final Set<String> savedWords;
+  final void Function(String token, Offset position, bool pausesSong)?
+  onWordTapped;
 
   final String text;
   final String translation;
@@ -91,7 +97,8 @@ class _LyricLineViewState extends State<LyricLineView> {
                 ),
                 // Scaling only the drawing keeps every other line where it is.
                 child: AnimatedScale(
-                  scale: isClear && distance != null && !_isHovered ? 1 : .86,
+                  // Only the line being sung is large: pointing changes no sizes.
+                  scale: isCurrent ? 1 : .86,
                   alignment: Alignment.centerLeft,
                   duration: duration,
                   curve: AppMotion.settle,
@@ -102,6 +109,12 @@ class _LyricLineViewState extends State<LyricLineView> {
                         text: text,
                         progress: widget.progress,
                         isSung: widget.isSung,
+                        savedWords: widget.savedWords,
+                        onWordTapped: widget.onWordTapped,
+                        // A click on the line being sung picks a word. Other
+                        // lines keep their click for playing from there.
+                        tapsWords: isCurrent,
+                        onMissedWords: widget.onSelected,
                       ),
                       if (widget.translation.isNotEmpty)
                         AnimatedOpacity(

@@ -56,6 +56,7 @@ Open Spotify, play a song, then open **Paroles** from your app menu.
 | Hide or show the English | Press the translate button. Hidden, it shows when you point at a line |
 | Change song, pause | Use the large buttons |
 | Change the volume | Scroll or drag up and down on the cover |
+| See what a word means | Click it in the line being sung, or right-click any word |
 | Move in the song | Click the progress bar |
 | Read ahead | Scroll, then press **Sync** to follow again |
 
@@ -96,10 +97,10 @@ Paroles has no accounts, no tracking and no server of its own.
 | Service | What it receives | Why |
 | --- | --- | --- |
 | LRCLIB | The song's title, artist, album and length | To find the lyrics |
-| Google Translate | The text of the lyrics | To translate them |
+| Google Translate | The text of the lyrics, and words you click | To translate them |
 | Spotify's image server | A request for the album cover | To show the cover |
 
-Lyrics, translations and covers are saved in `~/.cache/paroles`. You can delete that folder at any time.
+Lyrics, translations and covers are saved in `~/.cache/paroles`. You can delete that folder at any time. Words you save are kept in `~/.local/share/paroles/saved_words.json`.
 
 ## Development
 

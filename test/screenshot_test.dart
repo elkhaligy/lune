@@ -101,6 +101,7 @@ void main() {
         lyricsLocalRepository: FakeLyricsLocalRepository(storedLyrics),
         coverApiRepository: FakeCoverApiRepository(bytes),
         coverLocalRepository: FakeCoverLocalRepository(),
+        savedWordsLocalRepository: FakeSavedWordsLocalRepository(),
       );
       final key = GlobalKey();
       await tester.pumpWidget(

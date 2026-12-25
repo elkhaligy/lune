@@ -16,8 +16,11 @@ abstract final class AppMotion {
 
   /// How long the volume stays on screen after the last change.
   static const volumeShown = Duration(milliseconds: 1100);
+  static const loading = Duration(milliseconds: 900); // one wave
   static const moonTurn = Duration(milliseconds: 1400);
   static const moonGlow = Duration(seconds: 3); // one way, in or out
+  /// For what replaces something else: it waits for the old to leave.
+  static const afterLeaving = Interval(.45, 1);
   static const settle = Cubic(.2, .9, .2, 1);
   static const easeOut = Curves.easeOut;
   static const breath = Curves.easeInOut;

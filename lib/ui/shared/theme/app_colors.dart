@@ -22,6 +22,7 @@ abstract final class AppColors {
   static const gleam = Colors.white54; // light caught on a record
 
   static const label = Color(0x99000000); // behind words on the cover
+  static const card = Color(0xF21A1028); // a note floating over the lyrics
   static const shadow = Color(0x80000000);
   // Darkest at the sides, where the cover and the window's edge are.
   static const scrim = [
