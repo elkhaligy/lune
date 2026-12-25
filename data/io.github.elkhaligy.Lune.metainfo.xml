@@ -26,6 +26,11 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="2.1.0" date="2026-12-26">
+      <description>
+        <p>Paroles is now Lune. Play and pause are drawn as the eclipse and respond on the click.</p>
+      </description>
+    </release>
     <release version="2.0.0" date="2026-12-26">
       <description>
         <p>Rebuilt in Flutter, with smoother word-by-word lyrics, tap a word to see its meaning, saved words, and volume on the cover.</p>
