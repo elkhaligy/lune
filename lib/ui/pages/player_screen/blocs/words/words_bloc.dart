@@ -48,7 +48,9 @@ class WordsBloc extends Bloc<WordsEvent, WordsState> {
     final word = _wordService.buildWord(event.token);
     if (word.isEmpty) return;
     // Only the first word pauses: the song is already held for the next.
-    final shouldResume = state.uiState.shouldResume || _playbackService.pause();
+    final shouldResume =
+        state.uiState.shouldResume ||
+        (event.pausesSong && _playbackService.pause());
     final saved = state.screenData.savedWords
         .where((each) => each.word == word)
         .firstOrNull;

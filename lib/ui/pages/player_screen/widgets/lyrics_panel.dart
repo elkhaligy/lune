@@ -28,10 +28,12 @@ class _LyricsPanelState extends State<LyricsPanel> {
   // Where the last word was clicked, to put its card beside it.
   Offset _wordAnchor = Offset.zero;
 
-  void _pickWord(String token, Offset position) {
+  void _pickWord(String token, Offset position, bool pausesSong) {
     final box = context.findRenderObject()! as RenderBox;
     setState(() => _wordAnchor = box.globalToLocal(position));
-    context.read<WordsBloc>().add(WordsWordTapped(token));
+    context.read<WordsBloc>().add(
+      WordsWordTapped(token, pausesSong: pausesSong),
+    );
   }
 
   @override

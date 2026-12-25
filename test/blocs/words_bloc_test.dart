@@ -34,26 +34,42 @@ void main() {
   }
 
   test('holds the song while a word is looked at', () async {
-    await add(const WordsWordTapped('L’été,'));
+    await add(const WordsWordTapped('L’été,', pausesSong: true));
     expect(bloc.state.formInput.word, 'été');
     expect(bloc.state.screenData.meaning, 'meaning of été');
     expect(player.isPlaying, isFalse);
-    await add(const WordsWordTapped('pluie'));
+    await add(const WordsWordTapped('pluie', pausesSong: true));
     expect(player.isPlaying, isFalse);
     await add(const WordsLookupClosed());
     expect(player.isPlaying, isTrue);
     expect(bloc.state.formInput.word, isNull);
   });
 
+  test('stays open when the player reports the pause', () async {
+    await add(const WordsWordTapped('pluie', pausesSong: true));
+    player.controller.add(null);
+    await settle();
+    await settle();
+    expect(bloc.state.formInput.word, 'pluie');
+  });
+
   test('leaves a paused song paused', () async {
     player.isPlaying = false;
-    await add(const WordsWordTapped('pluie'));
+    await add(const WordsWordTapped('pluie', pausesSong: true));
     await add(const WordsLookupClosed());
     expect(player.isPlaying, isFalse);
   });
 
+  test('lets the song play on for a right click', () async {
+    await add(const WordsWordTapped('pluie', pausesSong: false));
+    expect(player.isPlaying, isTrue);
+    expect(bloc.state.screenData.meaning, 'meaning of pluie');
+    await add(const WordsLookupClosed());
+    expect(player.isPlaying, isTrue);
+  });
+
   test('saves a word, and forgets it on a second press', () async {
-    await add(const WordsWordTapped('pluie'));
+    await add(const WordsWordTapped('pluie', pausesSong: true));
     await add(const WordsSaveToggled());
     expect(bloc.state.screenData.savedWords.single.word, 'pluie');
     expect(storage.content, contains('meaning of pluie'));

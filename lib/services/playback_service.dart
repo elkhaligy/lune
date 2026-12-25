@@ -13,8 +13,16 @@ class PlaybackService {
   Stream<void> get changes => _playerRepository.changes;
 
   /// Fires only when another song comes on, or the player opens or closes.
-  Stream<SongThinModel> get songChanges =>
-      changes.map((_) => buildSong()).distinct();
+  Stream<SongThinModel> get songChanges {
+    // Compared with the song on now, so a late listener isn't told of one
+    // that was already playing.
+    var last = buildSong();
+    return changes.map((_) => buildSong()).where((song) {
+      final isNew = song != last;
+      last = song;
+      return isNew;
+    });
+  }
 
   SongThinModel buildSong() => SongThinModel(
     isPlayerRunning: _playerRepository.isRunning,

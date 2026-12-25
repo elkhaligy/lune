@@ -34,8 +34,9 @@ class SungText extends StatelessWidget {
   final Set<String> savedWords;
 
   /// A piece of the line was picked: by a right click, or by a click too when
-  /// [tapsWords] is set.
-  final void Function(String token, Offset position)? onWordTapped;
+  /// [tapsWords] is set. Only a click asks for the song to wait.
+  final void Function(String token, Offset position, bool pausesSong)?
+  onWordTapped;
   final bool tapsWords;
 
   /// A click that [tapsWords] claimed, but that landed on no word.
@@ -67,10 +68,10 @@ class SungText extends StatelessWidget {
           savedWords: savedWords,
         );
         final onWordTapped = this.onWordTapped;
-        bool pick(TapUpDetails details) {
+        bool pick(TapUpDetails details, {required bool pausesSong}) {
           final token = painter.tokenAt(details.localPosition);
           if (token == null) return false;
-          onWordTapped!(token, details.globalPosition);
+          onWordTapped!(token, details.globalPosition, pausesSong);
           return true;
         }
 
@@ -79,10 +80,14 @@ class SungText extends StatelessWidget {
           child: GestureDetector(
             onTapUp: onWordTapped != null && tapsWords
                 ? (details) {
-                    if (!pick(details)) onMissedWords?.call();
+                    if (!pick(details, pausesSong: true)) {
+                      onMissedWords?.call();
+                    }
                   }
                 : null,
-            onSecondaryTapUp: onWordTapped == null ? null : pick,
+            onSecondaryTapUp: onWordTapped == null
+                ? null
+                : (details) => pick(details, pausesSong: false),
             child: CustomPaint(size: painter.size, painter: painter),
           ),
         );

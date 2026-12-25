@@ -15,7 +15,8 @@ void main() {
         isSung: true,
         showsTranslation: true,
         onSelected: () => played++,
-        onWordTapped: (token, _) => picked.add(token),
+        onWordTapped: (token, _, pausesSong) =>
+            picked.add('$token $pausesSong'),
       ),
     ),
   );
@@ -31,7 +32,7 @@ void main() {
   testWidgets('picks a word on the line being sung', (tester) async {
     await tester.pumpWidget(line(isCurrent: true));
     await tester.tapAt(onText(tester));
-    expect(picked, ['La']);
+    expect(picked, ['La true']);
     expect(played, 0);
   });
 
@@ -42,6 +43,6 @@ void main() {
     expect(played, 1);
     expect(picked, isEmpty);
     await tester.tapAt(onText(tester), buttons: 2);
-    expect(picked, ['La']);
+    expect(picked, ['La false']);
   });
 }

@@ -29,7 +29,8 @@ class LyricsView extends StatefulWidget {
   });
 
   final Set<String> savedWords;
-  final void Function(String token, Offset position)? onWordTapped;
+  final void Function(String token, Offset position, bool pausesSong)?
+  onWordTapped;
 
   final LyricsThinModel lyrics;
   final int? currentLineIndex;

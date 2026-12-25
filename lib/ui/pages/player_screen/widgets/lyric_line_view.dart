@@ -26,7 +26,8 @@ class LyricLineView extends StatefulWidget {
   });
 
   final Set<String> savedWords;
-  final void Function(String token, Offset position)? onWordTapped;
+  final void Function(String token, Offset position, bool pausesSong)?
+  onWordTapped;
 
   final String text;
   final String translation;

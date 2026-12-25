@@ -7,8 +7,9 @@ final class WordsStarted extends WordsEvent {
 }
 
 final class WordsWordTapped extends WordsEvent {
-  const WordsWordTapped(this.token);
+  const WordsWordTapped(this.token, {required this.pausesSong});
   final String token; // as it stands in the line
+  final bool pausesSong;
 }
 
 final class WordsSaveToggled extends WordsEvent {

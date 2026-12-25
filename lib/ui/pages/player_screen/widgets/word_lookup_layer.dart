@@ -57,7 +57,8 @@ class WordLookupLayer extends StatelessWidget {
                     isSaved: saved.any((each) => each.word == word),
                     savedCount: saved.length,
                     onSaveToggled: () => bloc.add(const WordsSaveToggled()),
-                    onRetry: () => bloc.add(WordsWordTapped(word)),
+                    onRetry: () =>
+                        bloc.add(WordsWordTapped(word, pausesSong: false)),
                   ),
                 ),
               ],
