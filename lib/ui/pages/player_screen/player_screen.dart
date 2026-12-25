@@ -53,6 +53,11 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
   // Far less often, for everything else that follows the song.
   Timer? _positionTimer;
   bool _isWallOpen = false;
+  // Where the popup pours from: the star button, seen from the top right of
+  // the space below the title bar, so it holds when the window is resized.
+  Offset _wallOrigin = Offset.zero;
+  final _buttonKey = GlobalKey();
+  final _spaceKey = GlobalKey();
 
   @override
   void dispose() {
@@ -84,13 +89,28 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
   void _toggleWall() {
     // A card left open would hang over the wall.
     context.read<WordsBloc>().add(const WordsLookupClosed());
-    setState(() => _isWallOpen = !_isWallOpen);
+    final button = _buttonKey.currentContext?.findRenderObject();
+    final space = _spaceKey.currentContext?.findRenderObject();
+    setState(() {
+      if (button is RenderBox && space is RenderBox) {
+        final bottom = space.globalToLocal(
+          button.localToGlobal(button.size.bottomCenter(Offset.zero)),
+        );
+        // A little inside the button, so the two join.
+        _wallOrigin = Offset(space.size.width - bottom.dx, bottom.dy - 4);
+      }
+      _isWallOpen = !_isWallOpen;
+    });
   }
 
   Widget _myWordsButton() => BlocSelector<WordsBloc, WordsState, int>(
     selector: (state) => state.screenData.savedWords.length,
-    builder: (context, count) =>
-        MyWordsButton(count: count, onPressed: _toggleWall),
+    builder: (context, count) => MyWordsButton(
+      key: _buttonKey,
+      count: count,
+      isOpen: _isWallOpen,
+      onPressed: _toggleWall,
+    ),
   );
 
   @override
@@ -125,9 +145,14 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
                         windowBar(songId, _myWordsButton()),
                   ),
                 Expanded(
+                  key: _spaceKey,
                   child: BehindWall(
                     isOpen: _isWallOpen,
-                    wall: MyWordsWall(onClosed: _toggleWall),
+                    origin: _wallOrigin,
+                    wall: MyWordsWall(
+                      anchor: _wallOrigin,
+                      onClosed: _toggleWall,
+                    ),
                     child: const PlayerLayout(),
                   ),
                 ),

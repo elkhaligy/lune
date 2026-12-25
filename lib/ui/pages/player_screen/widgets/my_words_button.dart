@@ -7,7 +7,11 @@ class MyWordsButton extends StatelessWidget {
     super.key,
     required this.count,
     required this.onPressed,
+    this.isOpen = false,
   });
+
+  /// Filled like the popup that pours out of it.
+  final bool isOpen;
 
   final int count;
   final VoidCallback onPressed;
@@ -20,7 +24,7 @@ class MyWordsButton extends StatelessWidget {
         onPressed: onPressed,
         style: TextButton.styleFrom(
           foregroundColor: AppColors.text,
-          backgroundColor: AppColors.glass,
+          backgroundColor: isOpen ? AppColors.card : AppColors.glass,
           // As tall as the capsule of window buttons beside it.
           fixedSize: const Size.fromHeight(36),
           minimumSize: const Size(64, 36),

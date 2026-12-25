@@ -1,23 +1,34 @@
+import 'dart:math';
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/words/words_state.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/bubble_shape.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/word_tile.dart';
 import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:paroles/ui/shared/theme/app_typography.dart';
 
 const _popupWidth = 620.0;
 const _popupHeight = 500.0;
+const _popupTop = 12.0;
+const _margin = 16.0;
+// How far along the popup its neck sits, when there is room.
+const _neckShare = .8;
 // Cards are at least this wide, and fill the row.
 const _tileWidth = 180.0;
 const _gap = 12.0;
 
 /// Every saved word as a card, newest first, in a popup over the player.
 class MyWordsWall extends StatelessWidget {
-  const MyWordsWall({super.key, required this.onClosed});
+  const MyWordsWall({super.key, required this.anchor, required this.onClosed});
 
+  /// Where the neck ends: the bottom of the button that opens this, from the
+  /// top right of the space the popup is laid in.
+  final Offset anchor;
   final VoidCallback onClosed;
 
   @override
@@ -31,24 +42,50 @@ class MyWordsWall extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onClosed,
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: _popupWidth,
-                  maxHeight: _popupHeight,
+          child: LayoutBuilder(
+            builder: (context, box) => _popup(box.biggest, bloc),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _popup(Size space, WordsBloc bloc) {
+    final width = min(_popupWidth, space.width - _margin * 2);
+    final neckX = space.width - anchor.dx;
+    // Under the button, leaning left, and inside the window.
+    final left = clampDouble(
+      neckX - width * _neckShare,
+      _margin,
+      space.width - width - _margin,
+    );
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: left,
+          top: _popupTop,
+          width: width,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: min(_popupHeight, space.height - _popupTop - _margin),
+            ),
+            child: GestureDetector(
+              onTap: () {}, // inside the popup is not beside it
+              child: DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: AppColors.card,
+                  shape: BubbleShape(
+                    neckX: neckX - left,
+                    neckHeight: _popupTop - anchor.dy,
+                  ),
                 ),
-                child: GestureDetector(
-                  onTap: () {}, // inside the popup is not beside it
-                  child: Material(
-                    color: AppColors.card,
-                    borderRadius: BorderRadius.circular(24),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-                      child: BlocBuilder<WordsBloc, WordsState>(
-                        builder: (context, state) => _content(state, bloc),
-                      ),
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                    child: BlocBuilder<WordsBloc, WordsState>(
+                      builder: (context, state) => _content(state, bloc),
                     ),
                   ),
                 ),
@@ -56,7 +93,7 @@ class MyWordsWall extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 
