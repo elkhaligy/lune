@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +11,7 @@ import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dar
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_state.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_background.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_layout.dart';
+import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 class PlayerScreen extends StatelessWidget {
   const PlayerScreen({super.key, this.windowBar});
@@ -36,31 +39,49 @@ class _PlayerScreenBody extends StatefulWidget {
 
 class _PlayerScreenBodyState extends State<_PlayerScreenBody>
     with SingleTickerProviderStateMixin {
-  // Asks for the position on every frame, so the words fill smoothly.
-  late final Ticker _ticker = createTicker((_) => _tick());
+  // Every frame, so the glow on the words slides.
+  late final Ticker _glowTicker = createTicker(
+    (_) => context.read<LyricsBloc>().add(const LyricsGlowTicked()),
+  );
+  // Far less often, for everything else that follows the song.
+  Timer? _positionTimer;
 
   @override
   void dispose() {
-    _ticker.dispose();
+    _glowTicker.dispose();
+    _positionTimer?.cancel();
     super.dispose();
   }
 
-  void _tick() {
+  void _updatePosition() {
     context.read<PlaybackBloc>().add(const PlaybackPositionTicked());
     context.read<LyricsBloc>().add(const LyricsPositionTicked());
   }
 
   void _followPlayback(BuildContext context, PlaybackState state) {
-    final isPlaying = state.uiState.isPlaying;
-    if (isPlaying && !_ticker.isActive) _ticker.start();
-    if (!isPlaying && _ticker.isActive) _ticker.stop();
-    if (!isPlaying) _tick();
+    if (!state.uiState.isPlaying) {
+      _glowTicker.stop();
+      _positionTimer?.cancel();
+      _positionTimer = null;
+      _updatePosition();
+      return;
+    }
+    if (!_glowTicker.isActive) _glowTicker.start();
+    _positionTimer ??= Timer.periodic(
+      AppMotion.positionInterval,
+      (_) => _updatePosition(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocListener<PlaybackBloc, PlaybackState>(
+        // Its own updates would otherwise ask for the next one without end.
+        listenWhen: (previous, current) =>
+            previous.screenData != current.screenData ||
+            previous.uiState.isPlaying != current.uiState.isPlaying ||
+            !current.uiState.isPlaying,
         listener: _followPlayback,
         child: Stack(
           fit: StackFit.expand,

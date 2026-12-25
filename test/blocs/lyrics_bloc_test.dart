@@ -40,6 +40,18 @@ void main() {
     expect(bloc.state.uiState.currentLineIndex, 2);
   });
 
+  test('a new frame moves the glow, not the line', () async {
+    player.positionSeconds = 1;
+    await add(const LyricsPositionTicked());
+    final share = bloc.state.uiState.sungShare;
+    player.positionSeconds = 2;
+    await add(const LyricsGlowTicked());
+    expect(bloc.state.uiState.sungShare, greaterThan(share));
+    player.positionSeconds = 9;
+    await add(const LyricsGlowTicked());
+    expect(bloc.state.uiState.currentLineIndex, 0);
+  });
+
   test('plays the line that is selected', () async {
     await add(const LyricsLineSelected(3));
     expect(player.played, [12]);

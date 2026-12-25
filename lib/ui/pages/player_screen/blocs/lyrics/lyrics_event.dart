@@ -19,6 +19,11 @@ final class LyricsPositionTicked extends LyricsEvent {
   const LyricsPositionTicked();
 }
 
+/// A new frame: only how much of the line is sung moves.
+final class LyricsGlowTicked extends LyricsEvent {
+  const LyricsGlowTicked();
+}
+
 final class LyricsLineSelected extends LyricsEvent {
   const LyricsLineSelected(this.lineIndex);
   final int lineIndex;

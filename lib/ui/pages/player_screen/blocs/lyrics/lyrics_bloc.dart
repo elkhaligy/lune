@@ -8,6 +8,7 @@ import 'package:paroles/services/lyrics_service.dart';
 import 'package:paroles/services/playback_service.dart';
 import 'package:paroles/services/singing_service.dart';
 import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
+import 'package:paroles/services/thin_models/singing_thin_model.dart';
 import 'package:paroles/services/thin_models/song_thin_model.dart';
 import 'package:paroles/services/thin_models/track_thin_model.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
@@ -24,6 +25,7 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
   }) : super(const LyricsState()) {
     on<LyricsLoadRequested>(_onLoadRequested, transformer: restartable());
     on<LyricsPositionTicked>(_onPositionTicked);
+    on<LyricsGlowTicked>(_onGlowTicked);
     on<LyricsLineSelected>(_onLineSelected);
     on<LyricsLineStepped>(_onLineStepped);
     on<LyricsLoopToggled>(_onLoopToggled);
@@ -109,6 +111,20 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
     Emitter<LyricsState> emit,
   ) => _emitSinging(emit);
 
+  void _onGlowTicked(LyricsGlowTicked event, Emitter<LyricsState> emit) {
+    final singing = _buildSinging();
+    // Moving to another line is the slower tick's job.
+    if (singing == null ||
+        singing.lineIndex != state.uiState.currentLineIndex) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        uiState: state.uiState.copyWith(sungShare: singing.sungShare),
+      ),
+    );
+  }
+
   void _onLineSelected(LyricsLineSelected event, Emitter<LyricsState> emit) =>
       _playLine(emit, event.lineIndex);
 
@@ -150,11 +166,11 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
     _playbackService.playFrom(lyrics.lines[index].startSeconds!);
   }
 
-  void _emitSinging(Emitter<LyricsState> emit) {
+  SingingThinModel? _buildSinging() {
     final lyrics = state.screenData.lyrics;
-    if (lyrics == null) return;
+    if (lyrics == null) return null;
     final playback = _playbackService.buildPlayback();
-    final singing = _singingService.buildSinging(
+    return _singingService.buildSinging(
       lyrics,
       positionSeconds: playback.positionSeconds,
       songDurationSeconds: playback.track?.durationSeconds ?? 0,
@@ -163,6 +179,11 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
           ? state.uiState.currentLineIndex
           : null,
     );
+  }
+
+  void _emitSinging(Emitter<LyricsState> emit) {
+    final singing = _buildSinging();
+    if (singing == null) return;
     emit(
       state.copyWith(
         uiState: state.uiState.copyWith(

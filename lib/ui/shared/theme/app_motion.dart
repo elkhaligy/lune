@@ -9,6 +9,10 @@ abstract final class AppMotion {
 
   /// One turn of a record, at 33 a minute.
   static const spin = Duration(milliseconds: 1800);
+
+  /// How often the progress line and the current line are brought up to date.
+  /// Only the glow on the words needs every frame.
+  static const positionInterval = Duration(milliseconds: 100);
   static const moonTurn = Duration(milliseconds: 1400);
   static const moonGlow = Duration(seconds: 3); // one way, in or out
   static const settle = Cubic(.2, .9, .2, 1);
