@@ -11,6 +11,7 @@ run:
 	flutter run -d linux --release
 
 test:
+	scripts/check-agent-docs.sh
 	flutter analyze
 	flutter test
 
