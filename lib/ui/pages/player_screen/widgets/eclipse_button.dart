@@ -4,7 +4,7 @@ import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 const _diameter = 68.0;
-const _symbolSize = 30.0;
+const _symbolSize = 36.0;
 const _haloBlur = 9.0;
 // Where the shadow rests, in diameters from the middle of the moon.
 const _gone = Offset(-1.08, 0);
@@ -102,17 +102,6 @@ class _MoonPainter extends CustomPainter {
   final Animation<double> sweep;
   final int sweepDirection;
 
-  // The halves of the play triangle, and the two bars they turn into. Each is
-  // four corners, in shares of the symbol's size.
-  static const _triangle = [
-    [Offset(.24, .12), Offset(.56, .31), Offset(.56, .69), Offset(.24, .88)],
-    [Offset(.55, .305), Offset(.88, .5), Offset(.88, .5), Offset(.55, .695)],
-  ];
-  static const _bars = [
-    [Offset(.22, .14), Offset(.42, .14), Offset(.42, .86), Offset(.22, .86)],
-    [Offset(.58, .14), Offset(.78, .14), Offset(.78, .86), Offset(.58, .86)],
-  ];
-
   @override
   void paint(Canvas canvas, Size size) {
     final centre = size.center(Offset.zero);
@@ -149,14 +138,42 @@ class _MoonPainter extends CustomPainter {
       ..restore();
 
     // Dark where the moon is lit, light where the shadow lies.
-    final symbol = _symbol(size);
+    _paintSymbols(canvas, size, AppColors.ink);
     canvas
-      ..drawPath(symbol, Paint()..color = AppColors.ink)
       ..save()
-      ..clipPath(disc)
       ..clipPath(Path()..addOval(shadeArea))
-      ..drawPath(symbol, Paint()..color = AppColors.text)
-      ..restore();
+      ..clipPath(disc);
+    _paintSymbols(canvas, size, AppColors.text);
+    canvas.restore();
+  }
+
+  /// One symbol grows out of the other. They are glyphs of the icon font, as
+  /// shapes drawn by hand get jagged edges on Linux.
+  void _paintSymbols(Canvas canvas, Size size, Color color) {
+    final share = playing.clamp(0.0, 1.0);
+    for (final (icon, shown) in [
+      (Icons.play_arrow_rounded, 1 - share),
+      (Icons.pause_rounded, share),
+    ]) {
+      if (shown == 0) continue;
+      final glyph = TextPainter(
+        text: TextSpan(
+          text: String.fromCharCode(icon.codePoint),
+          style: TextStyle(
+            fontFamily: icon.fontFamily,
+            fontSize: _symbolSize * (.6 + .4 * shown),
+            color: color.withValues(alpha: shown),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      glyph
+        ..paint(
+          canvas,
+          size.center(Offset.zero) - glyph.size.center(Offset.zero),
+        )
+        ..dispose();
+    }
   }
 
   /// A sweep carries the shadow off one side and back from the other, to where
@@ -169,20 +186,6 @@ class _MoonPainter extends CustomPainter {
         sweepDirection * AppMotion.breath.transform(sweep.value) * lap;
     return Offset((rest.dx + travelled - _gone.dx) % lap + _gone.dx, rest.dy);
   }
-
-  Path _symbol(Size size) {
-    final origin =
-        size.center(Offset.zero) - const Offset(1, 1) * _symbolSize / 2;
-    return Path()
-      ..addPath(Path.combine(PathOperation.union, _half(0), _half(1)), origin);
-  }
-
-  Path _half(int half) => Path()
-    ..addPolygon([
-      for (var corner = 0; corner < 4; corner++)
-        Offset.lerp(_triangle[half][corner], _bars[half][corner], playing)! *
-            _symbolSize,
-    ], true);
 
   @override
   bool shouldRepaint(_MoonPainter old) =>

@@ -20,7 +20,7 @@
 | A line becomes current | Scales and sharpens; other lines keep their places |
 | Cover, play and pause | Shrinks a little while paused, leans toward the pointer |
 | My words | Pours out of the star button and goes back into it, the player blurring behind |
-| Play and pause | The button is a moon: it glows while playing, a shadow leaves a crescent while paused, and the symbol morphs |
+| Play and pause | The button is a moon: it glows while playing, a shadow leaves a crescent while paused, and one symbol grows out of the other |
 | Skipping a song | The shadow crosses the button toward the side pressed |
 | New song | The background cross-fades, the new cover comes forward as the old steps back, and the logo's moon turns once, as it does under the pointer |
 | The logo, always | A slow glow, painted apart so nothing else repaints |
@@ -31,6 +31,7 @@
 |---|---|
 | A glow swells from letter to letter | It was drawn per letter. Draw one light and move it |
 | A glow or shadow ends in a hard edge | Something clips it. Let it fade out by itself |
+| A drawn shape has jagged edges on Linux | Impeller does not smooth paths. Use a glyph, a circle or a rounded box |
 | The fill jitters once a second | The player's report snapped the clock. Ease small differences |
 
 ## Check
