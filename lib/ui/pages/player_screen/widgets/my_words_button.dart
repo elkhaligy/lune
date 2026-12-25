@@ -16,13 +16,24 @@ class MyWordsButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       message: 'My words',
-      child: TextButton.icon(
+      child: TextButton(
         onPressed: onPressed,
-        icon: const Icon(Icons.star_rounded, size: 16),
-        label: Text('$count'),
         style: TextButton.styleFrom(
           foregroundColor: AppColors.text,
           backgroundColor: AppColors.glass,
+          // As tall as the capsule of window buttons beside it.
+          fixedSize: const Size.fromHeight(36),
+          minimumSize: const Size(64, 36),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
+          children: [
+            const Icon(Icons.star_rounded, size: 17),
+            Text('$count', style: const TextStyle(fontWeight: FontWeight.w700)),
+          ],
         ),
       ),
     );

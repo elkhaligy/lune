@@ -3,12 +3,11 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:paroles/ui/shared/theme/app_motion.dart';
 
-const _blur = 8.0;
-const _steppedBack = .95;
-const _comingFrom = 1.05;
+const _blur = 5.0;
+const _dimmed = .5;
+const _comingFrom = .94;
 
-/// Shows [wall] over [child]: the one under steps back and blurs as the wall
-/// comes forward.
+/// Shows a popup, [wall], over [child], which blurs and dims behind it.
 class BehindWall extends StatelessWidget {
   const BehindWall({
     super.key,
@@ -37,20 +36,14 @@ class BehindWall extends StatelessWidget {
           children: [
             ExcludeFocus(
               excluding: isOpen,
-              child: IgnorePointer(
-                ignoring: isOpen,
-                child: Transform.scale(
-                  scale: 1 - (1 - _steppedBack) * open,
-                  child: ImageFiltered(
-                    enabled: sigma > .05,
-                    imageFilter: ImageFilter.blur(
-                      sigmaX: sigma,
-                      sigmaY: sigma,
-                      tileMode: TileMode.decal,
-                    ),
-                    child: Opacity(opacity: 1 - .8 * open, child: child),
-                  ),
+              child: ImageFiltered(
+                enabled: sigma > .05,
+                imageFilter: ImageFilter.blur(
+                  sigmaX: sigma,
+                  sigmaY: sigma,
+                  tileMode: TileMode.decal,
                 ),
+                child: Opacity(opacity: 1 - _dimmed * open, child: child),
               ),
             ),
             if (open > 0)
@@ -59,7 +52,7 @@ class BehindWall extends StatelessWidget {
                 child: Opacity(
                   opacity: open.clamp(0.0, 1.0),
                   child: Transform.scale(
-                    scale: _comingFrom - (_comingFrom - 1) * open,
+                    scale: _comingFrom + (1 - _comingFrom) * open,
                     child: wall,
                   ),
                 ),

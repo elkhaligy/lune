@@ -103,7 +103,8 @@ void main() {
     await settle(tester);
     expect(find.text('0 words from your songs'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Back to the song'));
+    // Beside the popup.
+    await tester.tapAt(const Offset(10, 400));
     await settle(tester);
     expect(find.text('My words'), findsNothing);
     await tester.pumpWidget(const SizedBox());

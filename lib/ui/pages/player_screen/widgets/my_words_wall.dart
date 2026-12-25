@@ -8,11 +8,13 @@ import 'package:paroles/ui/pages/player_screen/widgets/word_tile.dart';
 import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:paroles/ui/shared/theme/app_typography.dart';
 
+const _popupWidth = 620.0;
+const _popupHeight = 500.0;
 // Cards are at least this wide, and fill the row.
-const _tileWidth = 220.0;
+const _tileWidth = 180.0;
 const _gap = 12.0;
 
-/// Every saved word as a card, newest first, over the player.
+/// Every saved word as a card, newest first, in a popup over the player.
 class MyWordsWall extends StatelessWidget {
   const MyWordsWall({super.key, required this.onClosed});
 
@@ -25,12 +27,32 @@ class MyWordsWall extends StatelessWidget {
       bindings: {const SingleActivator(LogicalKeyboardKey.escape): onClosed},
       child: Focus(
         autofocus: true,
-        child: ColoredBox(
-          color: AppColors.scrim.first,
+        // A click beside the popup closes it.
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onClosed,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(36, 8, 36, 24),
-            child: BlocBuilder<WordsBloc, WordsState>(
-              builder: (context, state) => _content(state, bloc),
+            padding: const EdgeInsets.all(24),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: _popupWidth,
+                  maxHeight: _popupHeight,
+                ),
+                child: GestureDetector(
+                  onTap: () {}, // inside the popup is not beside it
+                  child: Material(
+                    color: AppColors.card,
+                    borderRadius: BorderRadius.circular(24),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                      child: BlocBuilder<WordsBloc, WordsState>(
+                        builder: (context, state) => _content(state, bloc),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -42,6 +64,7 @@ class MyWordsWall extends StatelessWidget {
     final words = state.screenData.savedWords.reversed.toList();
     final exportedPath = state.uiState.exportedPath;
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: _gap,
       children: [
@@ -61,9 +84,10 @@ class MyWordsWall extends StatelessWidget {
               : '${words.length} words from your songs',
           style: const TextStyle(color: AppColors.textQuiet),
         ),
-        Expanded(
+        Flexible(
           child: words.isEmpty
-              ? const Center(
+              ? const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 32),
                   child: Text(
                     'No words yet.\nClick a word in a song to keep it.',
                     textAlign: TextAlign.center,
