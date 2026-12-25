@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:dbus/dbus.dart';
 
-import 'package:paroles/repositories/playback_clock.dart';
-import 'package:paroles/repositories/player_repository.dart';
-import 'package:paroles/repositories/responses/player_track_response.dart';
+import 'package:lune/repositories/playback_clock.dart';
+import 'package:lune/repositories/player_repository.dart';
+import 'package:lune/repositories/responses/player_track_response.dart';
 
 // MPRIS is the standard way for Linux apps to see and control a media player.
 const _busName = 'org.mpris.MediaPlayer2.spotify';

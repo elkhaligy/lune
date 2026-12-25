@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:paroles/core/logging.dart';
-import 'package:paroles/core/result.dart';
-import 'package:paroles/services/playback_service.dart';
-import 'package:paroles/services/thin_models/saved_word_thin_model.dart';
-import 'package:paroles/services/thin_models/song_thin_model.dart';
-import 'package:paroles/services/word_service.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_form_input.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_state.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_ui_state.dart';
+import 'package:lune/core/logging.dart';
+import 'package:lune/core/result.dart';
+import 'package:lune/services/playback_service.dart';
+import 'package:lune/services/thin_models/saved_word_thin_model.dart';
+import 'package:lune/services/thin_models/song_thin_model.dart';
+import 'package:lune/services/word_service.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_form_input.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_state.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_ui_state.dart';
 
 /// The word being looked at, and the words the reader has saved.
 class WordsBloc extends Bloc<WordsEvent, WordsState> {

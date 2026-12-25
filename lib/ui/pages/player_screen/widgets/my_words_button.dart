@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
 
 /// Opens the saved words, and says how many there are.
 class MyWordsButton extends StatelessWidget {

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/core/app_failure.dart';
-import 'package:paroles/services/playback_service.dart';
-import 'package:paroles/services/word_service.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
+import 'package:lune/core/app_failure.dart';
+import 'package:lune/services/playback_service.dart';
+import 'package:lune/services/word_service.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_bloc.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_event.dart';
 
 import '../fakes.dart';
 
@@ -91,7 +91,7 @@ void main() {
     );
     await add(const WordsSaveToggled());
     await add(const WordsExportRequested());
-    expect(bloc.state.uiState.exportedPath, '/exports/paroles-words.txt');
+    expect(bloc.state.uiState.exportedPath, '/exports/lune-words.txt');
     expect(
       exports.content,
       'pluie - meaning of pluie\n    La pluie dessine\n    Les Fenêtres\n',

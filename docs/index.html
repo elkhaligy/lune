@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paroles: learn a language from the songs you play</title>
+<title>Lune: learn a language from the songs you play</title>
 <meta name="description" content="A free Linux app that shows the lyrics of the song playing in Spotify, in time with the music, with an English translation under each line.">
 <meta name="theme-color" content="#24508f">
-<meta property="og:title" content="Paroles">
+<meta property="og:title" content="Lune">
 <meta property="og:description" content="Spotify lyrics in time with the music, with English under each line. Free, for Linux.">
-<meta property="og:image" content="https://elkhaligy.github.io/paroles/screenshot.png">
-<meta property="og:url" content="https://elkhaligy.github.io/paroles/">
+<meta property="og:image" content="https://elkhaligy.github.io/lune/screenshot.png">
+<meta property="og:url" content="https://elkhaligy.github.io/lune/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,16 +18,16 @@
 
 <header class="hero">
   <nav class="wrap bar" aria-label="Main">
-    <a class="brand" href="#top"><img src="icon.svg" width="32" height="32" alt="">Paroles</a>
+    <a class="brand" href="#top"><img src="icon.svg" width="32" height="32" alt="">Lune</a>
     <a href="#install">Install</a>
-    <a href="https://github.com/elkhaligy/paroles">GitHub</a>
+    <a href="https://github.com/elkhaligy/lune">GitHub</a>
   </nav>
 
   <div class="wrap opening" id="top">
     <div class="claim">
       <h1>Learn a language from the songs you play</h1>
-      <p>Paroles shows the lyrics of the song playing in Spotify, in time with the music, with English under each line. It’s free and made for Linux.</p>
-      <a class="button" href="#install">Install Paroles</a>
+      <p>Lune shows the lyrics of the song playing in Spotify, in time with the music, with English under each line. It’s free and made for Linux.</p>
+      <a class="button" href="#install">Install Lune</a>
     </div>
 
     <section class="demo" aria-label="Try it with an invented song">
@@ -49,7 +49,7 @@
 
 <main>
   <figure class="wrap shot">
-    <img src="screenshot.png" width="1220" height="726" alt="The Paroles window: the album cover beside French lyrics with English under each line, and the meaning of one word on a card">
+    <img src="screenshot.png" width="1220" height="726" alt="The Lune window: the album cover beside French lyrics with English under each line, and the meaning of one word on a card">
     <figcaption>The window takes its colours from the album cover, and the words light up as they are sung. The song shown is invented.</figcaption>
   </figure>
 
@@ -65,19 +65,19 @@
   <section class="install" id="install">
     <div class="wrap">
       <h2>Install</h2>
-      <p>You need the Spotify desktop app. There is no login and no API key. On Debian 13, Ubuntu 24.04 or newer, <a href="https://github.com/elkhaligy/paroles/releases/latest">download the <code>.deb</code></a> and open it. A <code>.tar.gz</code> is there for other distributions.</p>
+      <p>You need the Spotify desktop app. There is no login and no API key. On Debian 13, Ubuntu 24.04 or newer, <a href="https://github.com/elkhaligy/lune/releases/latest">download the <code>.deb</code></a> and open it. A <code>.tar.gz</code> is there for other distributions.</p>
       <p>Or build it from source, with the <a href="https://docs.flutter.dev/get-started/install/linux">Flutter SDK</a>:</p>
       <div class="recipes">
         <div>
           <h3>Debian or Ubuntu</h3>
           <pre tabindex="0"><code>sudo apt install git make clang cmake ninja-build pkg-config libgtk-3-dev
-git clone https://github.com/elkhaligy/paroles.git
-cd paroles
+git clone https://github.com/elkhaligy/lune.git
+cd lune
 make install PREFIX="$HOME/.local"</code></pre>
           <button type="button" class="copy">Copy commands</button>
         </div>
       </div>
-      <p>Then play a song in Spotify and open Paroles from your app menu.</p>
+      <p>Then play a song in Spotify and open Lune from your app menu.</p>
     </div>
   </section>
 
@@ -92,7 +92,7 @@ make install PREFIX="$HOME/.local"</code></pre>
 </main>
 
 <footer class="wrap">
-  <p>Paroles is open source under the <a href="https://github.com/elkhaligy/paroles/blob/main/LICENSE">MIT licence</a>. Found a problem? <a href="https://github.com/elkhaligy/paroles/issues">Report it on GitHub</a>.</p>
+  <p>Lune is open source under the <a href="https://github.com/elkhaligy/lune/blob/main/LICENSE">MIT licence</a>. Found a problem? <a href="https://github.com/elkhaligy/lune/issues">Report it on GitHub</a>.</p>
   <p>It is not affiliated with Spotify, LRCLIB or Google. Lyrics and album covers belong to their owners.</p>
 </footer>
 <script src="page.js"></script>

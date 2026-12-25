@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:paroles/services/thin_models/track_thin_model.dart';
+import 'package:lune/services/thin_models/track_thin_model.dart';
 
 class PlaybackScreenData extends Equatable {
   const PlaybackScreenData({this.track, this.coverUrl = '', this.cover});

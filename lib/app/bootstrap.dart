@@ -1,9 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:paroles/app/paroles_app.dart';
-import 'package:paroles/app/service_locator.dart';
-import 'package:paroles/ui/shared/widgets/window_bar.dart';
+import 'package:lune/app/lune_app.dart';
+import 'package:lune/app/service_locator.dart';
+import 'package:lune/repositories/storage_folder.dart';
+import 'package:lune/ui/shared/widgets/window_bar.dart';
 import 'package:window_manager/window_manager.dart';
 
 Future<void> bootstrap() async {
@@ -18,9 +19,11 @@ Future<void> bootstrap() async {
     ),
     windowManager.show,
   );
+  carryOverOldFolder(defaultDataFolder());
+  carryOverOldFolder(defaultStorageFolder());
   setupServiceLocator();
   runApp(
-    ParolesApp(
+    LuneApp(
       windowBar: (songId, actions) =>
           WindowBar(songId: songId, actions: actions),
     ),

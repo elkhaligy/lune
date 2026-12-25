@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_form_input.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_screen_data.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_ui_state.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_form_input.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_screen_data.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_ui_state.dart';
 
 class WordsState extends Equatable {
   const WordsState({

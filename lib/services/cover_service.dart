@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:paroles/core/app_failure.dart';
-import 'package:paroles/core/guard_request.dart';
-import 'package:paroles/core/result.dart';
-import 'package:paroles/repositories/cover_api_repository.dart';
-import 'package:paroles/repositories/cover_local_repository.dart';
+import 'package:lune/core/app_failure.dart';
+import 'package:lune/core/guard_request.dart';
+import 'package:lune/core/result.dart';
+import 'package:lune/repositories/cover_api_repository.dart';
+import 'package:lune/repositories/cover_local_repository.dart';
 
 /// Album covers, saved once they have been downloaded.
 class CoverService {

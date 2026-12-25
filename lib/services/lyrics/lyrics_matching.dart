@@ -1,9 +1,9 @@
 /// Decide which lyrics found in a library belong to a track.
 library;
 
-import 'package:paroles/services/lyrics/text_comparison.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/services/thin_models/track_thin_model.dart';
+import 'package:lune/services/lyrics/text_comparison.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/thin_models/track_thin_model.dart';
 
 // Recordings that differ by more than this are different versions, so timing won't fit.
 const maxDurationDifferenceSeconds = 4;

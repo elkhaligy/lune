@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as path;
-import 'package:paroles/core/logging.dart';
+import 'package:lune/core/logging.dart';
 
 /// Downloaded covers, one file each. Never fails.
 class CoverLocalRepository {

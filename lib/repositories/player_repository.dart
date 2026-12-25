@@ -1,4 +1,4 @@
-import 'package:paroles/repositories/responses/player_track_response.dart';
+import 'package:lune/repositories/responses/player_track_response.dart';
 
 /// The music player on this computer. Each system has its own.
 abstract interface class PlayerRepository {

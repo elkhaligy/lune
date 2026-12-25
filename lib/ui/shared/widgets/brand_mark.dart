@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:paroles/ui/shared/widgets/eclipse_mark.dart';
+import 'package:lune/ui/shared/widgets/eclipse_mark.dart';
 
-import 'package:paroles/ui/shared/theme/app_typography.dart';
+import 'package:lune/ui/shared/theme/app_typography.dart';
 
 /// The logo and name.
 class BrandMark extends StatelessWidget {
@@ -15,7 +15,7 @@ class BrandMark extends StatelessWidget {
       spacing: 10,
       children: [
         EclipseMark(songId: songId),
-        Text('paroles', style: display(17)),
+        Text('lune', style: display(17)),
       ],
     );
   }

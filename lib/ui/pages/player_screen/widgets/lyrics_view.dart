@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/lyric_line_view.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/sync_button.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/pages/player_screen/widgets/lyric_line_view.dart';
+import 'package:lune/ui/pages/player_screen/widgets/sync_button.dart';
 
 // Slightly above the middle, to show more of what comes next.
 const _followAlignment = .4;

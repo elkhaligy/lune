@@ -1,6 +1,6 @@
-import 'package:paroles/services/singing/word_timing.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/services/thin_models/singing_thin_model.dart';
+import 'package:lune/services/singing/word_timing.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/thin_models/singing_thin_model.dart';
 
 // A song counts as timed word by word when most of its sung lines are.
 const _wordTimedShare = .7;

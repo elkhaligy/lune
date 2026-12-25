@@ -1,20 +1,22 @@
 <div align="center">
 
-<img src="data/io.github.elkhaligy.Paroles.svg" width="96" alt="">
+<img src="data/io.github.elkhaligy.Lune.svg" width="96" alt="">
 
-# Paroles
+# Lune
+
+*Lune*, French for moon: French lyrics with English under them.
 
 **Learn a language from the songs you love.**
 
-Paroles shows the lyrics of the song playing in Spotify, in time with the music, with an English translation under each line.
+Lune shows the lyrics of the song playing in Spotify, in time with the music, with an English translation under each line.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
 ![Flutter](https://img.shields.io/badge/Flutter-desktop-02569B.svg)
 
-[Website](https://elkhaligy.github.io/paroles/) · [Install](#install) · [Use](#use) · [Questions](#questions) · [Privacy](#privacy) · [Development](#development)
+[Website](https://elkhaligy.github.io/lune/) · [Install](#install) · [Use](#use) · [Questions](#questions) · [Privacy](#privacy) · [Development](#development)
 
-<img src="docs/screenshot.png" width="720" alt="Paroles showing an album cover beside French lyrics with English under each line">
+<img src="docs/screenshot.png" width="720" alt="Lune showing an album cover beside French lyrics with English under each line">
 
 </div>
 
@@ -31,13 +33,13 @@ Paroles shows the lyrics of the song playing in Spotify, in time with the music,
 
 You need Linux and the [Spotify desktop app](https://www.spotify.com/download/linux/).
 
-On Debian 13, Ubuntu 24.04 or newer, download the `.deb` from the [latest release](https://github.com/elkhaligy/paroles/releases/latest), then:
+On Debian 13, Ubuntu 24.04 or newer, download the `.deb` from the [latest release](https://github.com/elkhaligy/lune/releases/latest), then:
 
 ```bash
-sudo apt install ./paroles_*_amd64.deb
+sudo apt install ./lune_*_amd64.deb
 ```
 
-On other distributions, unpack the `.tar.gz` from the same page and run `./paroles`.
+On other distributions, unpack the `.tar.gz` from the same page and run `./lune`.
 
 ### From source
 
@@ -45,8 +47,8 @@ You also need the [Flutter SDK](https://docs.flutter.dev/get-started/install/lin
 
 ```bash
 sudo apt install git make clang cmake ninja-build pkg-config libgtk-3-dev
-git clone https://github.com/elkhaligy/paroles.git
-cd paroles
+git clone https://github.com/elkhaligy/lune.git
+cd lune
 make install PREFIX="$HOME/.local"
 ```
 
@@ -56,7 +58,7 @@ Windows and macOS project files exist, but the app can't see Spotify there yet.
 
 ## Use
 
-Open Spotify, play a song, then open **Paroles** from your app menu.
+Open Spotify, play a song, then open **Lune** from your app menu.
 
 | To | Do this |
 | --- | --- |
@@ -83,27 +85,27 @@ Lyrics come from [LRCLIB](https://lrclib.net), a free library filled by its user
 <details>
 <summary><b>The words light up a little early or late</b></summary>
 
-Many songs on LRCLIB time each line but not each word. Paroles then estimates the words from their syllables.
+Many songs on LRCLIB time each line but not each word. Lune then estimates the words from their syllables.
 
 </details>
 
 <details>
 <summary><b>The translation is missing or sounds wrong</b></summary>
 
-Paroles uses a free, unofficial Google Translate address. Google can limit it, so press "Try again" a little later. It translates slang and wordplay too literally, so treat the English as a hint.
+Lune uses a free, unofficial Google Translate address. Google can limit it, so press "Try again" a little later. It translates slang and wordplay too literally, so treat the English as a hint.
 
 </details>
 
 <details>
 <summary><b>It says "Spotify is closed", but Spotify is open</b></summary>
 
-Paroles only sees the Spotify desktop app on the same computer, not Spotify in a browser.
+Lune only sees the Spotify desktop app on the same computer, not Spotify in a browser.
 
 </details>
 
 ## Privacy
 
-Paroles has no accounts, no tracking and no server of its own.
+Lune has no accounts, no tracking and no server of its own.
 
 | Service | What it receives | Why |
 | --- | --- | --- |
@@ -111,7 +113,7 @@ Paroles has no accounts, no tracking and no server of its own.
 | Google Translate | The text of the lyrics, and words you click | To translate them |
 | Spotify's image server | A request for the album cover | To show the cover |
 
-Lyrics, translations and covers are saved in `~/.cache/paroles`. You can delete that folder at any time. Words you save are kept in `~/.local/share/paroles/saved_words.json`.
+Lyrics, translations and covers are saved in `~/.cache/lune`. You can delete that folder at any time. Words you save are kept in `~/.local/share/lune/saved_words.json`.
 
 ## Development
 
@@ -172,7 +174,7 @@ The rules for the code are in [`AGENTS.md`](AGENTS.md).
 - [Flutter](https://flutter.dev)
 - [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), under the [OFL](assets/fonts/OFL-Jakarta.txt)
 
-Paroles is not affiliated with Spotify, LRCLIB or Google. Lyrics and album covers belong to their owners.
+Lune is not affiliated with Spotify, LRCLIB or Google. Lyrics and album covers belong to their owners.
 
 ## License
 

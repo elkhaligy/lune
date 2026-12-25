@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 /// Offers to go back to the line being sung, once the reader has scrolled away.
 class SyncButton extends StatelessWidget {

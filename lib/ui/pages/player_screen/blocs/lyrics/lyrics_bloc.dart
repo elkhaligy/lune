@@ -2,19 +2,19 @@ import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:paroles/core/logging.dart';
-import 'package:paroles/core/result.dart';
-import 'package:paroles/services/lyrics_service.dart';
-import 'package:paroles/services/playback_service.dart';
-import 'package:paroles/services/singing_service.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/services/thin_models/singing_thin_model.dart';
-import 'package:paroles/services/thin_models/song_thin_model.dart';
-import 'package:paroles/services/thin_models/track_thin_model.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_screen_data.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_state.dart';
+import 'package:lune/core/logging.dart';
+import 'package:lune/core/result.dart';
+import 'package:lune/services/lyrics_service.dart';
+import 'package:lune/services/playback_service.dart';
+import 'package:lune/services/singing_service.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/thin_models/singing_thin_model.dart';
+import 'package:lune/services/thin_models/song_thin_model.dart';
+import 'package:lune/services/thin_models/track_thin_model.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_screen_data.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_state.dart';
 
 /// The lyrics of the song that is on, and where the singer is in them.
 class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {

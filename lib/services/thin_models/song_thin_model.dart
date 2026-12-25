@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:paroles/services/thin_models/track_thin_model.dart';
+import 'package:lune/services/thin_models/track_thin_model.dart';
 
 /// What the player has on.
 class SongThinModel extends Equatable {

@@ -1,6 +1,6 @@
 import 'package:http/http.dart' as http;
-import 'package:paroles/repositories/responses/translation_response.dart';
-import 'package:paroles/repositories/web_request.dart';
+import 'package:lune/repositories/responses/translation_response.dart';
+import 'package:lune/repositories/web_request.dart';
 
 /// Google Translate. Free and needs no key, but unofficial.
 class TranslateApiRepository {

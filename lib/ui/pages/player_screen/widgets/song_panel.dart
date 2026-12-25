@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_state.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/cover_art.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/line_controls.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/seek_bar.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/song_controls.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/volume_ring.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/word_sync_badge.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_typography.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_bloc.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_state.dart';
+import 'package:lune/ui/pages/player_screen/widgets/cover_art.dart';
+import 'package:lune/ui/pages/player_screen/widgets/line_controls.dart';
+import 'package:lune/ui/pages/player_screen/widgets/seek_bar.dart';
+import 'package:lune/ui/pages/player_screen/widgets/song_controls.dart';
+import 'package:lune/ui/pages/player_screen/widgets/volume_ring.dart';
+import 'package:lune/ui/pages/player_screen/widgets/word_sync_badge.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_typography.dart';
 
 /// The cover, the song's name and everything that can be pressed.
 class SongPanel extends StatelessWidget {
@@ -57,7 +57,7 @@ class SongPanel extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          track?.title ?? 'Paroles',
+          track?.title ?? 'Lune',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: display(26),

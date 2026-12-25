@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:paroles/core/clean_word.dart';
-import 'package:paroles/core/guard_request.dart';
-import 'package:paroles/core/result.dart';
-import 'package:paroles/repositories/export_local_repository.dart';
-import 'package:paroles/repositories/saved_words_local_repository.dart';
-import 'package:paroles/repositories/translate_api_repository.dart';
-import 'package:paroles/services/thin_models/saved_word_thin_model.dart';
+import 'package:lune/core/clean_word.dart';
+import 'package:lune/core/guard_request.dart';
+import 'package:lune/core/result.dart';
+import 'package:lune/repositories/export_local_repository.dart';
+import 'package:lune/repositories/saved_words_local_repository.dart';
+import 'package:lune/repositories/translate_api_repository.dart';
+import 'package:lune/services/thin_models/saved_word_thin_model.dart';
 
 // A single word is too little to guess its language from.
 const _wordLanguage = 'fr';
@@ -82,7 +82,7 @@ class WordService {
   Future<Result<String>> exportWords(List<SavedWordThinModel> words) =>
       guardRequest(
         () => _exportLocalRepository.write(
-          'paroles-words',
+          'lune-words',
           'txt',
           [for (final word in words) _describe(word)].join('\n'),
         ),

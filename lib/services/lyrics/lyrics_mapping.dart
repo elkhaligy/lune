@@ -1,9 +1,9 @@
-import 'package:paroles/repositories/responses/lrclib_record_response.dart';
-import 'package:paroles/services/lyrics/lrc_parser.dart';
-import 'package:paroles/services/lyrics/lyrics_matching.dart';
-import 'package:paroles/services/lyrics/lyricsfile_parser.dart';
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/repositories/responses/lrclib_record_response.dart';
+import 'package:lune/services/lyrics/lrc_parser.dart';
+import 'package:lune/services/lyrics/lyrics_matching.dart';
+import 'package:lune/services/lyrics/lyricsfile_parser.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
 
 /// A library record as lyrics that may or may not belong to the track.
 LyricsCandidate candidateFromResponse(LrclibRecordResponse response) {

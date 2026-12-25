@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:paroles/core/logging.dart';
-import 'package:paroles/core/result.dart';
-import 'package:paroles/services/cover_service.dart';
-import 'package:paroles/services/playback_service.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_state.dart';
+import 'package:lune/core/logging.dart';
+import 'package:lune/core/result.dart';
+import 'package:lune/services/cover_service.dart';
+import 'package:lune/services/playback_service.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_state.dart';
 
 /// The song, its cover and its position as the player has them.
 class PlaybackBloc extends Bloc<PlaybackEvent, PlaybackState> {

@@ -41,8 +41,8 @@ void main() {
       expect(files, isNotEmpty);
       for (final file in files) {
         for (final imported in imports[file]!) {
-          if (!imported.startsWith('package:paroles/')) continue;
-          final target = _partOf(imported.substring('package:paroles/'.length));
+          if (!imported.startsWith('package:lune/')) continue;
+          final target = _partOf(imported.substring('package:lune/'.length));
           // The screen asks the locator for its blocs.
           final isLocator =
               part == 'ui' &&

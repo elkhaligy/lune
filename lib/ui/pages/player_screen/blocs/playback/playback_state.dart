@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_screen_data.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_ui_state.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_screen_data.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_ui_state.dart';
 
 class PlaybackState extends Equatable {
   const PlaybackState({

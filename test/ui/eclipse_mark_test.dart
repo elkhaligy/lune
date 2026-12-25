@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
-import 'package:paroles/ui/shared/widgets/eclipse_mark.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/widgets/eclipse_mark.dart';
 
 void main() {
   Widget mark(String songId, {bool isCalm = false}) => MediaQuery(

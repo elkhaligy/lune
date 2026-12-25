@@ -1,10 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
-import 'package:paroles/ui/shared/theme/app_typography.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/word_loading.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_typography.dart';
+import 'package:lune/ui/pages/player_screen/widgets/word_loading.dart';
 
 const _wordSize = 22.0;
 const _meaningSize = 16.0;

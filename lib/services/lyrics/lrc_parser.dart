@@ -1,8 +1,8 @@
 /// Reads LRC, the text format for timed lyrics: "[01:23.45] Words".
 library;
 
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/word_start_thin_model.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/word_start_thin_model.dart';
 
 final _lineTime = RegExp(r'\[(\d+):(\d+(?:[.:]\d+)?)\]');
 final _wordTime = RegExp(r'<(\d+):(\d+(?:\.\d+)?)>');

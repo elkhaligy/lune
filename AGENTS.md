@@ -1,4 +1,4 @@
-# Paroles: Agent Instructions
+# Lune: Agent Instructions
 
 Canonical rules for any AI agent working here. `CLAUDE.md` symlinks to this file.
 

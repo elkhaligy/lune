@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:paroles/core/app_failure.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_typography.dart';
+import 'package:lune/core/app_failure.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_typography.dart';
 
 /// Says plainly why there are no lyrics.
 class LyricsMessage extends StatelessWidget {

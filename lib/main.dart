@@ -1,3 +1,3 @@
-import 'package:paroles/app/bootstrap.dart';
+import 'package:lune/app/bootstrap.dart';
 
 Future<void> main() => bootstrap();

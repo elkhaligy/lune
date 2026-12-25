@@ -1,6 +1,6 @@
 ---
 name: design-ui
-description: Design, restyle or animate Paroles UI in its approved look. Use whenever creating or restyling a screen, control, icon or animation.
+description: Design, restyle or animate Lune UI in its approved look. Use whenever creating or restyling a screen, control, icon or animation.
 ---
 
 # Design UI

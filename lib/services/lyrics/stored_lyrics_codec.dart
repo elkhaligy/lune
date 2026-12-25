@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/services/thin_models/word_start_thin_model.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/thin_models/word_start_thin_model.dart';
 
 // Raise it when the saved form changes: older files are downloaded again.
 const _version = 3;

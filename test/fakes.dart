@@ -2,21 +2,21 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:paroles/repositories/cover_api_repository.dart';
-import 'package:paroles/repositories/cover_local_repository.dart';
-import 'package:paroles/repositories/export_local_repository.dart';
-import 'package:paroles/repositories/lrclib_api_repository.dart';
-import 'package:paroles/repositories/lyrics_local_repository.dart';
-import 'package:paroles/repositories/player_repository.dart';
-import 'package:paroles/repositories/responses/lrclib_record_response.dart';
-import 'package:paroles/repositories/responses/player_track_response.dart';
-import 'package:paroles/repositories/responses/translation_response.dart';
-import 'package:paroles/repositories/saved_words_local_repository.dart';
-import 'package:paroles/repositories/translate_api_repository.dart';
-import 'package:paroles/services/lyrics/stored_lyrics_codec.dart';
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/services/thin_models/word_start_thin_model.dart';
+import 'package:lune/repositories/cover_api_repository.dart';
+import 'package:lune/repositories/cover_local_repository.dart';
+import 'package:lune/repositories/export_local_repository.dart';
+import 'package:lune/repositories/lrclib_api_repository.dart';
+import 'package:lune/repositories/lyrics_local_repository.dart';
+import 'package:lune/repositories/player_repository.dart';
+import 'package:lune/repositories/responses/lrclib_record_response.dart';
+import 'package:lune/repositories/responses/player_track_response.dart';
+import 'package:lune/repositories/responses/translation_response.dart';
+import 'package:lune/repositories/saved_words_local_repository.dart';
+import 'package:lune/repositories/translate_api_repository.dart';
+import 'package:lune/services/lyrics/stored_lyrics_codec.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/thin_models/word_start_thin_model.dart';
 
 const track = PlayerTrackResponse(
   id: 'song',

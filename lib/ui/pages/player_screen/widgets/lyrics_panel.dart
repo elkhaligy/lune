@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_state.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_state.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/lyrics_message.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/lyrics_notice.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/lyrics_view.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/word_lookup_layer.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_state.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_bloc.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_state.dart';
+import 'package:lune/ui/pages/player_screen/widgets/lyrics_message.dart';
+import 'package:lune/ui/pages/player_screen/widgets/lyrics_notice.dart';
+import 'package:lune/ui/pages/player_screen/widgets/lyrics_view.dart';
+import 'package:lune/ui/pages/player_screen/widgets/word_lookup_layer.dart';
 
 /// The lyrics, or why there are none.
 class LyricsPanel extends StatefulWidget {

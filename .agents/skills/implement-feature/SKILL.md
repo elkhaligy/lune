@@ -1,6 +1,6 @@
 ---
 name: implement-feature
-description: Implement, review and open a PR for a Paroles feature. Use whenever building, adding or changing a feature or UI.
+description: Implement, review and open a PR for a Lune feature. Use whenever building, adding or changing a feature or UI.
 ---
 
 # Implement a feature

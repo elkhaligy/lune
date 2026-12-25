@@ -1,7 +1,7 @@
-ID      = io.github.elkhaligy.Paroles
+ID      = io.github.elkhaligy.Lune
 PREFIX ?= /usr/local
 BIN     = $(PREFIX)/bin
-LIB     = $(PREFIX)/lib/paroles
+LIB     = $(PREFIX)/lib/lune
 SHARE   = $(PREFIX)/share
 BUNDLE  = build/linux/x64/release/bundle
 
@@ -24,7 +24,7 @@ build:
 install: build
 	install -d "$(DESTDIR)$(LIB)" "$(DESTDIR)$(BIN)" "$(DESTDIR)$(SHARE)/applications"
 	cp -r $(BUNDLE)/. "$(DESTDIR)$(LIB)/"
-	ln -sfn "$(LIB)/paroles" "$(DESTDIR)$(BIN)/paroles"
+	ln -sfn "$(LIB)/lune" "$(DESTDIR)$(BIN)/lune"
 	sed -e 's|@bindir@|$(BIN)|' data/$(ID).desktop.in > "$(DESTDIR)$(SHARE)/applications/$(ID).desktop"
 	chmod 644 "$(DESTDIR)$(SHARE)/applications/$(ID).desktop"
 	install -Dm644 data/$(ID).svg "$(DESTDIR)$(SHARE)/icons/hicolor/scalable/apps/$(ID).svg"
@@ -33,7 +33,7 @@ install: build
 # Removes only what install created.
 uninstall:
 	rm -rf "$(DESTDIR)$(LIB)"
-	rm -f "$(DESTDIR)$(BIN)/paroles"
+	rm -f "$(DESTDIR)$(BIN)/lune"
 	rm -f "$(DESTDIR)$(SHARE)/applications/$(ID).desktop"
 	rm -f "$(DESTDIR)$(SHARE)/icons/hicolor/scalable/apps/$(ID).svg"
 	rm -f "$(DESTDIR)$(SHARE)/metainfo/$(ID).metainfo.xml"

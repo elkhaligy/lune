@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:paroles/ui/pages/player_screen/player_screen.dart';
-import 'package:paroles/ui/shared/theme/app_theme.dart';
-import 'package:paroles/ui/shared/widgets/window_frame.dart';
+import 'package:lune/ui/pages/player_screen/player_screen.dart';
+import 'package:lune/ui/shared/theme/app_theme.dart';
+import 'package:lune/ui/shared/widgets/window_frame.dart';
 
-class ParolesApp extends StatelessWidget {
-  const ParolesApp({super.key, this.windowBar});
+class LuneApp extends StatelessWidget {
+  const LuneApp({super.key, this.windowBar});
 
   /// The title bar, on systems with a window of their own.
   final Widget Function(String? songId, Widget actions)? windowBar;
@@ -12,7 +12,7 @@ class ParolesApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Paroles',
+      title: 'Lune',
       debugShowCheckedModeBanner: false,
       theme: appTheme,
       builder: (context, child) =>

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
-import 'package:paroles/core/logging.dart';
+import 'package:lune/core/logging.dart';
 
 /// Saved lyrics, one file for each track. Never fails.
 class LyricsLocalRepository {

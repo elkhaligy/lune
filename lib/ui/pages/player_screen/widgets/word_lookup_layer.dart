@@ -3,11 +3,11 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/words/words_state.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/word_card.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_bloc.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/words/words_state.dart';
+import 'package:lune/ui/pages/player_screen/widgets/word_card.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 // Room a card needs below a word before it goes above instead.
 const _cardRoom = 220.0;

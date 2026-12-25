@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/app/paroles_app.dart';
-import 'package:paroles/app/service_locator.dart';
-import 'package:paroles/ui/shared/widgets/window_bar.dart';
+import 'package:lune/app/lune_app.dart';
+import 'package:lune/app/service_locator.dart';
+import 'package:lune/ui/shared/widgets/window_bar.dart';
 
 import '../fakes.dart';
 
@@ -36,7 +36,7 @@ void main() {
       exportLocalRepository: FakeExportLocalRepository(),
     );
     await tester.pumpWidget(
-      ParolesApp(
+      LuneApp(
         windowBar: (songId, actions) =>
             WindowBar(songId: songId, actions: actions),
       ),

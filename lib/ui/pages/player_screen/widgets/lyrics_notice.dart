@@ -1,4 +1,4 @@
-import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// A short line above the lyrics when something about them is missing.

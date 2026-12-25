@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dbus/dbus.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/repositories/mpris_player_repository.dart';
+import 'package:lune/repositories/mpris_player_repository.dart';
 
 /// Spotify on a bus of its own, which takes its time to report a new state.
 class SlowSpotify extends DBusObject {

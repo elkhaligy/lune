@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/pages/player_screen/widgets/eclipse_button.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/pages/player_screen/widgets/eclipse_button.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 /// The whole song: previous, play or pause, next.
 class SongControls extends StatefulWidget {
