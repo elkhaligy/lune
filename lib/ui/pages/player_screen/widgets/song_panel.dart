@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_bloc.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_state.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/cover_art.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/line_controls.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/seek_bar.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/song_controls.dart';
+import 'package:paroles/ui/shared/theme/theme.dart';
+
+/// The cover, the song's name and everything that can be pressed.
+class SongPanel extends StatelessWidget {
+  const SongPanel({super.key, required this.coverSize});
+  final double coverSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final (track, cover) = context.select(
+      (PlaybackBloc bloc) =>
+          (bloc.state.screenData.track, bloc.state.screenData.cover),
+    );
+    final isPlaying = context.select(
+      (PlaybackBloc bloc) => bloc.state.uiState.isPlaying,
+    );
+    final (isLooping, showsTranslation) = context.select(
+      (LyricsBloc bloc) =>
+          (bloc.state.uiState.isLooping, bloc.state.uiState.showsTranslation),
+    );
+    final playbackBloc = context.read<PlaybackBloc>();
+    final lyricsBloc = context.read<LyricsBloc>();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: coverSize.clamp(120, 640)),
+          child: CoverArt(cover: cover, isPlaying: isPlaying),
+        ),
+        const SizedBox(height: 24),
+        Text(
+          track?.title ?? 'Paroles',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: display(26),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          track?.artist ?? '',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 14, color: Colors.white60),
+        ),
+        const SizedBox(height: 14),
+        BlocSelector<PlaybackBloc, PlaybackState, double>(
+          selector: (state) => state.uiState.positionSeconds,
+          builder: (context, positionSeconds) => SeekBar(
+            positionSeconds: positionSeconds,
+            durationSeconds: track?.durationSeconds ?? 0,
+            onSelected: (seconds) =>
+                playbackBloc.add(PlaybackPositionSelected(seconds)),
+          ),
+        ),
+        const SizedBox(height: 10),
+        SongControls(
+          isPlaying: isPlaying,
+          onPlay: () => playbackBloc.add(const PlaybackToggled()),
+          onPrevious: () =>
+              playbackBloc.add(const PlaybackTrackSkipped(isForward: false)),
+          onNext: () =>
+              playbackBloc.add(const PlaybackTrackSkipped(isForward: true)),
+        ),
+        const SizedBox(height: 18),
+        LineControls(
+          isLooping: isLooping,
+          showsTranslation: showsTranslation,
+          onPrevious: () => lyricsBloc.add(const LyricsLineStepped(-1)),
+          onNext: () => lyricsBloc.add(const LyricsLineStepped(1)),
+          onLoop: () => lyricsBloc.add(const LyricsLoopToggled()),
+          onTranslation: () => lyricsBloc.add(const LyricsTranslationToggled()),
+        ),
+      ],
+    );
+  }
+}

@@ -6,13 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/main.dart';
-import 'package:paroles/services/lyrics_finder.dart';
-import 'package:paroles/services/lyrics_loader.dart';
-import 'package:paroles/services/lyrics_translator.dart';
-import 'package:paroles/domain/track.dart';
-import 'package:paroles/services/ports.dart';
-import 'package:paroles/ui/window_bar.dart';
+import 'package:paroles/app/paroles_app.dart';
+import 'package:paroles/app/service_locator.dart';
+import 'package:paroles/repositories/responses/player_track_response.dart';
+import 'package:paroles/ui/shared/widgets/window_bar.dart';
 
 import 'fakes.dart';
 
@@ -56,23 +53,6 @@ Future<Uint8List> paintCover() async {
       .asUint8List();
 }
 
-class PaintedCovers implements CoverLibrary {
-  PaintedCovers(this.bytes);
-  final Uint8List bytes;
-  @override
-  Future<Uint8List> load(String coverUrl) async => bytes;
-}
-
-extension on Track {
-  Track copyWithCover(String url) => Track(
-    id: id,
-    title: title,
-    artist: artist,
-    durationSeconds: durationSeconds,
-    coverUrl: url,
-  );
-}
-
 Future<void> loadFonts() async {
   for (final family in ['Jakarta']) {
     final loader = FontLoader(family)
@@ -104,23 +84,29 @@ void main() {
         await loadFonts();
         return paintCover();
       }))!;
-      final player = FakePlayer()
-        ..currentTrack = track.copyWithCover('https://example.test/cover')
+      final player = FakePlayerRepository()
+        ..currentTrack = const PlayerTrackResponse(
+          id: 'song',
+          title: 'Les Fenêtres',
+          artist: 'Invented song',
+          durationSeconds: 32,
+          coverUrl: 'https://example.test/cover',
+        )
         ..positionSeconds = 14;
+      await getIt.reset();
+      setupServiceLocator(
+        playerRepository: player,
+        lrclibApiRepository: FakeLrclibApiRepository(),
+        translateApiRepository: FakeTranslateApiRepository(),
+        lyricsLocalRepository: FakeLyricsLocalRepository(storedLyrics),
+        coverApiRepository: FakeCoverApiRepository(bytes),
+        coverLocalRepository: FakeCoverLocalRepository(),
+      );
       final key = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
           key: key,
-          child: ParolesApp(
-            windowBar: const WindowBar(),
-            player: player,
-            covers: PaintedCovers(bytes),
-            loader: LyricsLoader(
-              FakeStorage(storedLyrics),
-              LyricsFinder(FakeLibrary()),
-              LyricsTranslator(FakeTranslator((text) => text), 'en'),
-            ),
-          ),
+          child: const ParolesApp(windowBar: WindowBar()),
         ),
       );
       // Images decode outside the test's clock.
