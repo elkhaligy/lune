@@ -1,9 +1,0 @@
-#!/usr/bin/python3
-import sys
-
-sys.dont_write_bytecode = True  # so uninstalling leaves nothing behind
-sys.path.insert(0, "@pkgdatadir@")
-
-from paroles.main import main  # noqa: E402
-
-sys.exit(main())

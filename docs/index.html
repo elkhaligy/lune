@@ -49,48 +49,31 @@
 
 <main>
   <figure class="wrap shot">
-    <img src="screenshot.png" width="862" height="806" alt="The Paroles window: French lyrics with English under each line, in front of the album cover">
-    <figcaption>The window takes its colours from the album cover. The thin line around it shows how far the song is.</figcaption>
+    <img src="screenshot.png" width="900" height="700" alt="The Paroles window: the album cover beside French lyrics with English under each line">
+    <figcaption>The window takes its colours from the album cover, and the words light up as they are sung. The song shown is invented.</figcaption>
   </figure>
 
   <section class="wrap ways">
     <h2>Three ways to use a song</h2>
     <dl>
-      <div><dt>Guess first</dt><dd>The English stays hidden until you point at a line, so you can try to understand it yourself. One button keeps it visible when you’d rather read along.</dd></div>
-      <div><dt>Hear it again</dt><dd>Click a line and Spotify plays the song from there. Repeat the hard ones until you hear every word.</dd></div>
-      <div><dt>Just listen</dt><dd>The current line grows and the page follows the music. Songs you have opened before load from your computer.</dd></div>
+      <div><dt>Guess first</dt><dd>Hide the English with one button, and point at a line to see it, so you can try to understand it yourself first.</dd></div>
+      <div><dt>Hear it again</dt><dd>Click a line and Spotify plays the song from there, or repeat the hard ones until you hear every word.</dd></div>
+      <div><dt>Just listen</dt><dd>The words light up and the page follows the music. Songs you have opened before load from your computer.</dd></div>
     </dl>
   </section>
 
   <section class="install" id="install">
     <div class="wrap">
       <h2>Install</h2>
-      <p>You need the Spotify desktop app. There is no login and no API key. <a href="https://github.com/elkhaligy/paroles/releases/latest">Download the latest release</a> — the <code>.deb</code> for Debian 13, Ubuntu 25.04 or newer, or the <code>.flatpak</code> where Flatpak is installed. Or build Paroles from its source code, below.</p>
+      <p>You need the Spotify desktop app. There is no login and no API key. Paroles is built from its source code, with the <a href="https://docs.flutter.dev/get-started/install/linux">Flutter SDK</a>.</p>
       <div class="recipes">
         <div>
-          <h3>From the release</h3>
-          <pre tabindex="0"><code># after downloading paroles_*_all.deb
-sudo apt install ./paroles_*_all.deb
-# or, after downloading paroles-*.flatpak
-flatpak install --user ./paroles-*.flatpak</code></pre>
-          <button type="button" class="copy">Copy commands</button>
-        </div>
-        <div>
-          <h3>Debian 13, Ubuntu 25.04, or newer, from source</h3>
-          <pre tabindex="0"><code>sudo apt install git make
+          <h3>Debian or Ubuntu</h3>
+          <pre tabindex="0"><code>sudo apt install git make clang cmake ninja-build pkg-config libgtk-3-dev
 git clone https://github.com/elkhaligy/paroles.git
-cd paroles
-make deb
-sudo apt install ./dist/paroles_*_all.deb</code></pre>
-          <button type="button" class="copy">Copy commands</button>
-        </div>
-        <div>
-          <h3>Other distributions, from source</h3>
-          <pre tabindex="0"><code>git clone https://github.com/elkhaligy/paroles.git
 cd paroles
 make install PREFIX="$HOME/.local"</code></pre>
           <button type="button" class="copy">Copy commands</button>
-          <p>Install Git, Make, Python 3.11, PyGObject, GTK 4.16 and libadwaita 1.6 first, or newer versions of them.</p>
         </div>
       </div>
       <p>Then play a song in Spotify and open Paroles from your app menu.</p>
