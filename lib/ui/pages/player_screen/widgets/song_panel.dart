@@ -9,6 +9,7 @@ import 'package:paroles/ui/pages/player_screen/widgets/cover_art.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/line_controls.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/seek_bar.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/song_controls.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/word_sync_badge.dart';
 import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:paroles/ui/shared/theme/app_typography.dart';
 
@@ -29,6 +30,9 @@ class SongPanel extends StatelessWidget {
     final (isLooping, showsTranslation) = context.select(
       (LyricsBloc bloc) =>
           (bloc.state.uiState.isLooping, bloc.state.uiState.showsTranslation),
+    );
+    final isWordTimed = context.select(
+      (LyricsBloc bloc) => bloc.state.screenData.isWordTimed,
     );
     final playbackBloc = context.read<PlaybackBloc>();
     final lyricsBloc = context.read<LyricsBloc>();
@@ -53,7 +57,9 @@ class SongPanel extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 14, color: AppColors.textQuiet),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 8),
+        WordSyncBadge(isShown: isWordTimed),
+        const SizedBox(height: 6),
         BlocSelector<PlaybackBloc, PlaybackState, double>(
           selector: (state) => state.uiState.positionSeconds,
           builder: (context, positionSeconds) => SeekBar(

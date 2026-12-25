@@ -90,6 +90,7 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
             screenData: LyricsScreenData(
               lyrics: data,
               secondsPerSyllable: state.screenData.secondsPerSyllable,
+              isWordTimed: state.screenData.isWordTimed,
             ),
           ),
         );
@@ -180,6 +181,7 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
         screenData: LyricsScreenData(
           lyrics: lyrics,
           secondsPerSyllable: _singingService.buildSecondsPerSyllable(lyrics),
+          isWordTimed: _singingService.isWordTimed(lyrics),
         ),
         uiState: state.uiState.copyWith(
           loadStatus: LyricsLoadStatus.success,
