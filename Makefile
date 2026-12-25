@@ -16,13 +16,15 @@ test:
 	flutter test
 
 build:
-	flutter build linux --release
+	# DESTDIR is for install: CMake would read it and put the bundle there.
+	env -u DESTDIR -u MAKEFLAGS flutter build linux --release
 
 install: build
 	install -d "$(DESTDIR)$(LIB)" "$(DESTDIR)$(BIN)" "$(DESTDIR)$(SHARE)/applications"
 	cp -r $(BUNDLE)/. "$(DESTDIR)$(LIB)/"
 	ln -sfn "$(LIB)/paroles" "$(DESTDIR)$(BIN)/paroles"
 	sed -e 's|@bindir@|$(BIN)|' data/$(ID).desktop.in > "$(DESTDIR)$(SHARE)/applications/$(ID).desktop"
+	chmod 644 "$(DESTDIR)$(SHARE)/applications/$(ID).desktop"
 	install -Dm644 data/$(ID).svg "$(DESTDIR)$(SHARE)/icons/hicolor/scalable/apps/$(ID).svg"
 	install -Dm644 data/$(ID).metainfo.xml "$(DESTDIR)$(SHARE)/metainfo/$(ID).metainfo.xml"
 
