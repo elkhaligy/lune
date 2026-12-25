@@ -117,7 +117,7 @@ make build   # release build
 | `ui` | Shows the window and reports what you click |
 | `main.dart` | Creates everything and connects it |
 
-The rules for the code are in [`CLAUDE.md`](CLAUDE.md).
+The rules for the code are in [`AGENTS.md`](AGENTS.md).
 
 ## Thanks
 

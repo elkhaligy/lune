@@ -1,0 +1,34 @@
+# Motion
+
+**A number over time, shaped by a curve, turned into a look.** Motion lives in widgets, never in a bloc.
+
+## Principles
+
+1. **Starts fast, settles softly.** No bounce, no ease-in on arrival.
+2. **Nothing jumps.** What changes moves, fills or fades from old to new.
+3. **One change, one movement**, on one clock.
+4. **Motion explains.** It shows where the voice is or where a thing came from.
+5. **Reduced motion turns it off.**
+
+## What moves
+
+| Change | How |
+|---|---|
+| Following the song | A critically damped spring that keeps its speed when interrupted |
+| Mouse wheel | A stiffer spring toward the summed steps |
+| Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
+| A line becomes current | Scales and sharpens; other lines keep their places |
+| Cover, play and pause | Shrinks a little while paused, leans toward the pointer |
+| New song | Background and cover cross-fade |
+
+## Traps
+
+| Symptom | Cause |
+|---|---|
+| A glow swells from letter to letter | It was drawn per letter. Draw one light and move it |
+| A glow or shadow ends in a hard edge | Something clips it. Let it fade out by itself |
+| The fill jitters once a second | The player's report snapped the clock. Ease small differences |
+
+## Check
+
+Still pictures hide motion faults. Render frames with `preview-screen` and look at each one.
