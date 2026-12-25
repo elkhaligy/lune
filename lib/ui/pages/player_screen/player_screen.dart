@@ -10,6 +10,7 @@ import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_bloc.dart
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_state.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_background.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_layout.dart';
 import 'package:paroles/ui/shared/theme/app_motion.dart';
@@ -89,6 +90,15 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
           fit: StackFit.expand,
           children: [
             const PlayerBackground(),
+            // A click on nothing in particular puts a word's card away. Words,
+            // lines and buttons answer their own clicks first.
+            Builder(
+              builder: (context) => GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTap: () =>
+                    context.read<WordsBloc>().add(const WordsLookupClosed()),
+              ),
+            ),
             Column(
               children: [
                 if (widget.windowBar case final windowBar?)

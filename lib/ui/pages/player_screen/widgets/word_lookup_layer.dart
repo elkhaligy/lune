@@ -38,13 +38,6 @@ class WordLookupLayer extends StatelessWidget {
             );
             return Stack(
               children: [
-                // A click anywhere else puts the word away.
-                Positioned.fill(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => bloc.add(const WordsLookupClosed()),
-                  ),
-                ),
                 Positioned(
                   left: left,
                   top: isAbove ? null : anchor.dy + _gap,

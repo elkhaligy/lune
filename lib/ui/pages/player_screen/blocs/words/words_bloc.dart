@@ -22,6 +22,7 @@ class WordsBloc extends Bloc<WordsEvent, WordsState> {
     on<WordsSaveToggled>(_onSaveToggled);
     on<WordsLookupClosed>(_onLookupClosed);
     on<WordsSongChanged>(_onSongChanged);
+    on<WordsLineSelected>(_onLineSelected);
     _songSubscription = _playbackService.songChanges.listen(
       (_) => add(const WordsSongChanged()),
     );
@@ -104,6 +105,9 @@ class WordsBloc extends Bloc<WordsEvent, WordsState> {
 
   // The next song plays by itself: nothing to resume.
   void _onSongChanged(WordsSongChanged event, Emitter<WordsState> emit) =>
+      _emitClosed(emit);
+
+  void _onLineSelected(WordsLineSelected event, Emitter<WordsState> emit) =>
       _emitClosed(emit);
 
   void _emitClosed(Emitter<WordsState> emit) => emit(

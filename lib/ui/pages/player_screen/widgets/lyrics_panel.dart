@@ -100,7 +100,10 @@ class _LyricsPanelState extends State<LyricsPanel> {
               currentLineIndex: state.uiState.currentLineIndex,
               lineProgress: _sungShare,
               showsTranslation: state.formInput.showsTranslation,
-              onLineSelected: (index) => bloc.add(LyricsLineSelected(index)),
+              onLineSelected: (index) {
+                context.read<WordsBloc>().add(const WordsLineSelected());
+                bloc.add(LyricsLineSelected(index));
+              },
             ),
           ),
         ),

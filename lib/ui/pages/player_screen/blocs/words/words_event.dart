@@ -20,6 +20,11 @@ final class WordsLookupClosed extends WordsEvent {
   const WordsLookupClosed();
 }
 
+/// The reader chose to hear a line, so the song is already being played.
+final class WordsLineSelected extends WordsEvent {
+  const WordsLineSelected();
+}
+
 final class WordsSongChanged extends WordsEvent {
   const WordsSongChanged();
 }
