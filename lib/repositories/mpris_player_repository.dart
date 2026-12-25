@@ -63,7 +63,16 @@ class MprisPlayerRepository implements PlayerRepository {
   Stream<void> get changes => _changes.stream;
 
   @override
-  void togglePlayback() => _send('PlayPause');
+  void togglePlayback() {
+    if (!isRunning) return;
+    // Spotify reports a pause a quarter of a second late, so take it as done.
+    // Its report, or a failure, puts this right if it was not.
+    _latestRead++; // answers on their way describe the state before
+    isPlaying = !isPlaying;
+    _clock.setRunning(isPlaying);
+    _changes.add(null);
+    _send('PlayPause');
+  }
 
   @override
   void nextTrack() => _send('Next');
@@ -119,7 +128,7 @@ class MprisPlayerRepository implements PlayerRepository {
     try {
       await _spotify.callMethod(_playerInterface, method, values);
     } on DBusMethodResponseException {
-      // the next read shows what Spotify really does
+      await _read(); // back to what Spotify really does
     }
   }
 

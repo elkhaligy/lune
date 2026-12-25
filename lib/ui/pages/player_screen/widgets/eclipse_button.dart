@@ -71,7 +71,7 @@ class _EclipseButtonState extends State<EclipseButton>
       padding: EdgeInsets.zero,
       icon: TweenAnimationBuilder<double>(
         tween: Tween(end: widget.isPlaying ? 1 : 0),
-        duration: _isCalm ? Duration.zero : AppMotion.line,
+        duration: _isCalm ? Duration.zero : AppMotion.slow,
         curve: AppMotion.settle,
         builder: (context, playing, _) => RepaintBoundary(
           child: CustomPaint(
