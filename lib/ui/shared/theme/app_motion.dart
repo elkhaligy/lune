@@ -18,6 +18,9 @@ abstract final class AppMotion {
   static const volumeShown = Duration(milliseconds: 1100);
   static const loading = Duration(milliseconds: 900); // one wave
   static const moonTurn = Duration(milliseconds: 1400);
+
+  /// The shadow crossing the play button when a song is skipped.
+  static const sweep = Duration(milliseconds: 700);
   static const moonGlow = Duration(seconds: 3); // one way, in or out
   /// For what replaces something else: it waits for the old to leave.
   static const afterLeaving = Interval(.45, 1);

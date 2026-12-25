@@ -14,6 +14,7 @@ abstract final class AppColors {
   static const unsung = Color(0x6BFFFFFF);
 
   static const solid = Colors.white; // the one button that stands out
+  static const umbra = Colors.black; // the shadow crossing its moon
   static const glass = Color(0x14FFFFFF); // the capsule holding controls
   static const glassHovered = Color(0x24FFFFFF);
   static const faint = Colors.white10;

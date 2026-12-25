@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'package:paroles/ui/pages/player_screen/widgets/eclipse_button.dart';
 import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 /// The whole song: previous, play or pause, next.
-class SongControls extends StatelessWidget {
+class SongControls extends StatefulWidget {
   const SongControls({
     super.key,
     required this.isPlaying,
@@ -18,6 +20,31 @@ class SongControls extends StatelessWidget {
   final VoidCallback onNext;
 
   @override
+  State<SongControls> createState() => _SongControlsState();
+}
+
+class _SongControlsState extends State<SongControls>
+    with SingleTickerProviderStateMixin {
+  late final _sweep = AnimationController(
+    vsync: this,
+    duration: AppMotion.sweep,
+  );
+  int _direction = 1; // 1 toward the next song, -1 toward the previous
+
+  void _skip(int direction, VoidCallback skipSong) {
+    skipSong();
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    setState(() => _direction = direction);
+    _sweep.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _sweep.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     Widget skip(IconData icon, String name, VoidCallback onPressed) =>
         IconButton(
@@ -29,21 +56,22 @@ class SongControls extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 20,
       children: [
-        skip(Icons.skip_previous_rounded, 'Previous song', onPrevious),
-        IconButton(
-          onPressed: onPlay,
-          tooltip: isPlaying ? 'Pause' : 'Play',
-          style: IconButton.styleFrom(
-            backgroundColor: AppColors.solid,
-            foregroundColor: AppColors.ink,
-            fixedSize: const Size.square(64),
-          ),
-          icon: Icon(
-            isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-            size: 32,
-          ),
+        skip(
+          Icons.skip_previous_rounded,
+          'Previous song',
+          () => _skip(-1, widget.onPrevious),
         ),
-        skip(Icons.skip_next_rounded, 'Next song', onNext),
+        EclipseButton(
+          isPlaying: widget.isPlaying,
+          onPressed: widget.onPlay,
+          sweep: _sweep,
+          sweepDirection: _direction,
+        ),
+        skip(
+          Icons.skip_next_rounded,
+          'Next song',
+          () => _skip(1, widget.onNext),
+        ),
       ],
     );
   }
