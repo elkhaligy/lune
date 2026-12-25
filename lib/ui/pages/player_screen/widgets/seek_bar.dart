@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 /// One thin line that thickens and shows a knob under the pointer.
 class SeekBar extends StatefulWidget {

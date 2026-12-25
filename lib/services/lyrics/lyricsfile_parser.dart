@@ -3,9 +3,9 @@ library;
 
 import 'package:yaml/yaml.dart';
 
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/word_start_thin_model.dart';
-import 'package:paroles/services/lyrics/text_comparison.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/word_start_thin_model.dart';
+import 'package:lune/services/lyrics/text_comparison.dart';
 
 // A word may be timed a little apart from the start of its line.
 const _slackSeconds = 1.0;

@@ -1,6 +1,6 @@
 import 'package:http/http.dart' as http;
-import 'package:paroles/repositories/responses/lrclib_record_response.dart';
-import 'package:paroles/repositories/web_request.dart';
+import 'package:lune/repositories/responses/lrclib_record_response.dart';
+import 'package:lune/repositories/web_request.dart';
 
 const _notFoundCodes = {400, 404};
 

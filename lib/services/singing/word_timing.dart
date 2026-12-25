@@ -3,9 +3,9 @@ library;
 
 import 'dart:math';
 
-import 'package:paroles/services/singing/voice_curve.dart';
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/singing/voice_curve.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
 
 const _fastestSecondsPerSyllable = .15;
 const _slowestSecondsPerSyllable = .6;

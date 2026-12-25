@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 const _diameter = 68.0;
 const _symbolSize = 36.0;

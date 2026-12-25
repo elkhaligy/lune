@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/app/paroles_app.dart';
-import 'package:paroles/app/service_locator.dart';
-import 'package:paroles/repositories/responses/player_track_response.dart';
-import 'package:paroles/ui/shared/widgets/window_bar.dart';
+import 'package:lune/app/lune_app.dart';
+import 'package:lune/app/service_locator.dart';
+import 'package:lune/repositories/responses/player_track_response.dart';
+import 'package:lune/ui/shared/widgets/window_bar.dart';
 
 import 'fakes.dart';
 
@@ -108,7 +108,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: key,
-          child: ParolesApp(
+          child: LuneApp(
             windowBar: (songId, actions) =>
                 WindowBar(songId: songId, actions: actions),
           ),

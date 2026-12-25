@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/services/singing_service.dart';
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/singing_service.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
 
 import '../fakes.dart';
 

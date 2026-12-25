@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:paroles/core/app_failure.dart';
-import 'package:paroles/core/http_status_exception.dart';
-import 'package:paroles/core/logging.dart';
-import 'package:paroles/core/result.dart';
+import 'package:lune/core/app_failure.dart';
+import 'package:lune/core/http_status_exception.dart';
+import 'package:lune/core/logging.dart';
+import 'package:lune/core/result.dart';
 
 /// Runs a call that may throw, and turns what it throws into a [Failure].
 Future<Result<T>> guardRequest<T>(Future<T> Function() request) async {

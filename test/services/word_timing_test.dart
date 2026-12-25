@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/repositories/responses/lrclib_record_response.dart';
-import 'package:paroles/services/lyrics/lrc_parser.dart';
-import 'package:paroles/services/lyrics/lyrics_mapping.dart';
-import 'package:paroles/services/singing/word_timing.dart';
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/services/thin_models/word_start_thin_model.dart';
+import 'package:lune/repositories/responses/lrclib_record_response.dart';
+import 'package:lune/services/lyrics/lrc_parser.dart';
+import 'package:lune/services/lyrics/lyrics_mapping.dart';
+import 'package:lune/services/singing/word_timing.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/thin_models/word_start_thin_model.dart';
 
 double share(LyricLineThinModel line, double position) => sungShare(
   line,

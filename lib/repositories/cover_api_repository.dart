@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
-import 'package:paroles/repositories/web_request.dart';
+import 'package:lune/repositories/web_request.dart';
 
 /// Spotify's image server.
 class CoverApiRepository {

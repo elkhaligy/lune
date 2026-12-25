@@ -1,6 +1,6 @@
 ---
 name: preview-screen
-description: Render the Paroles window, or an animation frame by frame, with a widget test. Use after building or restyling a screen, or when the user says "show me".
+description: Render the Lune window, or an animation frame by frame, with a widget test. Use after building or restyling a screen, or when the user says "show me".
 ---
 
 # Preview without running the app

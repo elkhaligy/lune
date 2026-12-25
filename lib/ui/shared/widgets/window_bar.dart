@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
 
-import 'package:paroles/ui/shared/widgets/brand_mark.dart';
-import 'package:paroles/ui/shared/widgets/window_buttons.dart';
+import 'package:lune/ui/shared/widgets/brand_mark.dart';
+import 'package:lune/ui/shared/widgets/window_buttons.dart';
 
 /// The app's own title bar: drag it to move, double click it to maximize.
 class WindowBar extends StatelessWidget {

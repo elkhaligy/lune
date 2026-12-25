@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 const _blur = 5.0;
 const _dimmed = .5;

@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
-import 'package:paroles/core/http_status_exception.dart';
+import 'package:lune/core/http_status_exception.dart';
 
 const _timeout = Duration(seconds: 20);
 const _maxAnswerBytes = 10000000;
-const _headers = {'User-Agent': 'Paroles/2.0.0'};
+const _headers = {'User-Agent': 'Lune/2.0.0'};
 
 /// Returns the answer, or null for a status in [notFoundCodes].
 ///

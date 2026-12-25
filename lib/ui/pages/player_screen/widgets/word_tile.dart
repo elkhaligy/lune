@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:paroles/services/thin_models/saved_word_thin_model.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
-import 'package:paroles/ui/shared/theme/app_typography.dart';
+import 'package:lune/services/thin_models/saved_word_thin_model.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_typography.dart';
 
 /// One saved word on the wall. It shrinks away before it is forgotten.
 class WordTile extends StatefulWidget {

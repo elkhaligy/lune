@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:paroles/core/clean_word.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
-import 'package:paroles/ui/shared/theme/app_typography.dart';
+import 'package:lune/core/clean_word.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_typography.dart';
 
 // Width of the soft edge between sung and unsung, in text sizes.
 const _edgePerFontSize = 1.1;

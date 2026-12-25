@@ -1,4 +1,4 @@
-import 'package:paroles/core/app_failure.dart';
+import 'package:lune/core/app_failure.dart';
 
 sealed class Result<T> {
   const Result();

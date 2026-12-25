@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:paroles/ui/shared/theme/app_colors.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 const _barHeights = [6.0, 12.0, 8.0];
 

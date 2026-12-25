@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/app/paroles_app.dart';
-import 'package:paroles/app/service_locator.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dart';
+import 'package:lune/app/lune_app.dart';
+import 'package:lune/app/service_locator.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/playback/playback_event.dart';
 
 import '../fakes.dart';
 
@@ -35,7 +35,7 @@ void main() {
       savedWordsLocalRepository: FakeSavedWordsLocalRepository(),
       exportLocalRepository: FakeExportLocalRepository(),
     );
-    await tester.pumpWidget(const ParolesApp());
+    await tester.pumpWidget(const LuneApp());
     await tester.pump();
     counter.counts.clear();
 

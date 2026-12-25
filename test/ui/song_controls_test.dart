@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/song_controls.dart';
+import 'package:lune/ui/pages/player_screen/widgets/song_controls.dart';
 
 void main() {
   testWidgets('each button does its job, and the sweep ends', (tester) async {

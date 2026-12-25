@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:paroles/services/thin_models/saved_word_thin_model.dart';
+import 'package:lune/services/thin_models/saved_word_thin_model.dart';
 
 class WordsScreenData extends Equatable {
   const WordsScreenData({this.savedWords = const [], this.meaning});

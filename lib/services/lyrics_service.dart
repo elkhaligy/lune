@@ -1,16 +1,16 @@
-import 'package:paroles/core/app_failure.dart';
-import 'package:paroles/core/guard_request.dart';
-import 'package:paroles/core/result.dart';
-import 'package:paroles/repositories/lrclib_api_repository.dart';
-import 'package:paroles/repositories/lyrics_local_repository.dart';
-import 'package:paroles/repositories/translate_api_repository.dart';
-import 'package:paroles/services/lyrics/batch_translation.dart';
-import 'package:paroles/services/lyrics/lyrics_mapping.dart';
-import 'package:paroles/services/lyrics/lyrics_matching.dart';
-import 'package:paroles/services/lyrics/stored_lyrics_codec.dart';
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
-import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
-import 'package:paroles/services/thin_models/track_thin_model.dart';
+import 'package:lune/core/app_failure.dart';
+import 'package:lune/core/guard_request.dart';
+import 'package:lune/core/result.dart';
+import 'package:lune/repositories/lrclib_api_repository.dart';
+import 'package:lune/repositories/lyrics_local_repository.dart';
+import 'package:lune/repositories/translate_api_repository.dart';
+import 'package:lune/services/lyrics/batch_translation.dart';
+import 'package:lune/services/lyrics/lyrics_mapping.dart';
+import 'package:lune/services/lyrics/lyrics_matching.dart';
+import 'package:lune/services/lyrics/stored_lyrics_codec.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/services/thin_models/track_thin_model.dart';
 
 const _targetLanguage = 'en';
 

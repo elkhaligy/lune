@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/cover_art.dart';
+import 'package:lune/ui/pages/player_screen/widgets/cover_art.dart';
 
 // One transparent pixel.
 final _pixel = base64Decode(

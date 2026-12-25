@@ -1,23 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.elkhaligy.Paroles</id>
+  <id>io.github.elkhaligy.Lune</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <name>Paroles</name>
+  <name>Lune</name>
   <summary>Follow song lyrics with English translation</summary>
   <description>
-    <p>Paroles shows the lyrics of the song playing in the Spotify desktop app, in time with the music, with an English translation under each line. The words light up as they are sung. Hide the English to guess first, repeat a line, or click it to play the song from there.</p>
-    <p>Paroles is not affiliated with Spotify. Lyrics come from LRCLIB and translations from Google Translate, so it needs an internet connection.</p>
+    <p>Lune shows the lyrics of the song playing in the Spotify desktop app, in time with the music, with an English translation under each line. The words light up as they are sung. Hide the English to guess first, repeat a line, or click it to play the song from there.</p>
+    <p>Lune is not affiliated with Spotify. Lyrics come from LRCLIB and translations from Google Translate, so it needs an internet connection.</p>
   </description>
   <developer id="io.github.elkhaligy">
     <name>elkhaligy</name>
   </developer>
-  <launchable type="desktop-id">io.github.elkhaligy.Paroles.desktop</launchable>
-  <url type="homepage">https://github.com/elkhaligy/paroles</url>
-  <url type="bugtracker">https://github.com/elkhaligy/paroles/issues</url>
+  <replaces>
+    <id>io.github.elkhaligy.Paroles</id>
+  </replaces>
+  <launchable type="desktop-id">io.github.elkhaligy.Lune.desktop</launchable>
+  <url type="homepage">https://github.com/elkhaligy/lune</url>
+  <url type="bugtracker">https://github.com/elkhaligy/lune/issues</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/elkhaligy/paroles/main/docs/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/elkhaligy/lune/main/docs/screenshot.png</image>
       <caption>Lyrics with English under each line</caption>
     </screenshot>
   </screenshots>

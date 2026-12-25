@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
+import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
 
 class LyricsThinModel extends Equatable {
   const LyricsThinModel(

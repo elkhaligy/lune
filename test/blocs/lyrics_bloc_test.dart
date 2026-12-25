@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/services/lyrics_service.dart';
-import 'package:paroles/services/playback_service.dart';
-import 'package:paroles/services/singing_service.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
+import 'package:lune/services/lyrics_service.dart';
+import 'package:lune/services/playback_service.dart';
+import 'package:lune/services/singing_service.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
 
 import '../fakes.dart';
 

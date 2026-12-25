@@ -1,4 +1,4 @@
-import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// The line being sung: go back, repeat it, go on, and show its English.

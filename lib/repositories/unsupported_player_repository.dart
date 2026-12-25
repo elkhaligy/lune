@@ -1,5 +1,5 @@
-import 'package:paroles/repositories/player_repository.dart';
-import 'package:paroles/repositories/responses/player_track_response.dart';
+import 'package:lune/repositories/player_repository.dart';
+import 'package:lune/repositories/responses/player_track_response.dart';
 
 /// Stands in on systems whose player is not written yet.
 class UnsupportedPlayerRepository implements PlayerRepository {

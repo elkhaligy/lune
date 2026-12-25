@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Paroles
+Name=Lune
 Comment=Spotify lyrics with English translation
-Exec=@bindir@/paroles
-Icon=io.github.elkhaligy.Paroles
+Exec=@bindir@/lune
+Icon=io.github.elkhaligy.Lune
 Categories=AudioVideo;Audio;
 Keywords=lyrics;french;spotify;translate;
 StartupNotify=true

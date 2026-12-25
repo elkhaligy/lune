@@ -1,8 +1,8 @@
-import 'package:paroles/repositories/player_repository.dart';
-import 'package:paroles/repositories/responses/player_track_response.dart';
-import 'package:paroles/services/thin_models/playback_thin_model.dart';
-import 'package:paroles/services/thin_models/song_thin_model.dart';
-import 'package:paroles/services/thin_models/track_thin_model.dart';
+import 'package:lune/repositories/player_repository.dart';
+import 'package:lune/repositories/responses/player_track_response.dart';
+import 'package:lune/services/thin_models/playback_thin_model.dart';
+import 'package:lune/services/thin_models/song_thin_model.dart';
+import 'package:lune/services/thin_models/track_thin_model.dart';
 
 /// What the player is doing, and what a person can ask it to do.
 class PlaybackService {

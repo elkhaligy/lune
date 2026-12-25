@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
-import 'package:paroles/core/app_failure.dart';
-import 'package:paroles/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
+import 'package:lune/core/app_failure.dart';
+import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_load_status.dart';
 
 class LyricsUiState extends Equatable {
   const LyricsUiState({

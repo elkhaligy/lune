@@ -59,4 +59,4 @@ jobs:
         with:
           name: packages
           path: dist
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Paroles ${GITHUB_REF_NAME#v}" --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Lune ${GITHUB_REF_NAME#v}" --generate-notes

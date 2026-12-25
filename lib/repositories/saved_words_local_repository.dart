@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
-import 'package:paroles/core/logging.dart';
+import 'package:lune/core/logging.dart';
 
 /// The reader's saved words, in one file. Never fails.
 class SavedWordsLocalRepository {

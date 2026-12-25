@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/lyrics_panel.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/song_panel.dart';
+import 'package:lune/ui/pages/player_screen/widgets/lyrics_panel.dart';
+import 'package:lune/ui/pages/player_screen/widgets/song_panel.dart';
 
 const _narrowWidth = 600.0;
 const _largeWidth = 1200.0;

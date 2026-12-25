@@ -1,9 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/services/playback_service.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/volume_ring.dart';
-import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:lune/services/playback_service.dart';
+import 'package:lune/ui/pages/player_screen/widgets/volume_ring.dart';
+import 'package:lune/ui/shared/theme/app_motion.dart';
 
 import '../fakes.dart';
 

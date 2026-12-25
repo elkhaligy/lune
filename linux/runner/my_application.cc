@@ -25,7 +25,7 @@ static void my_application_activate(GApplication* application) {
   // The app draws its own title bar. An empty, never shown one keeps GTK's
   // shadow and resize edges, and the transparent background lets Flutter round
   // the corners.
-  gtk_window_set_title(window, "Paroles");
+  gtk_window_set_title(window, "Lune");
   gtk_window_set_titlebar(window, gtk_fixed_new());
   g_autoptr(GtkCssProvider) style = gtk_css_provider_new();
   gtk_css_provider_load_from_data(

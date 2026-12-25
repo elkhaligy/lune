@@ -1,8 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/lyric_line_view.dart';
-import 'package:paroles/ui/pages/player_screen/widgets/word_card.dart';
+import 'package:lune/ui/pages/player_screen/widgets/lyric_line_view.dart';
+import 'package:lune/ui/pages/player_screen/widgets/word_card.dart';
 
 void main() {
   var closed = 0;

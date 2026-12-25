@@ -1,5 +1,5 @@
-import 'package:paroles/repositories/responses/translation_response.dart';
-import 'package:paroles/services/lyrics/text_comparison.dart';
+import 'package:lune/repositories/responses/translation_response.dart';
+import 'package:lune/services/lyrics/text_comparison.dart';
 
 const _maxBatchCharacters = 1500;
 final _letter = RegExp(r'\p{L}', unicode: true);
