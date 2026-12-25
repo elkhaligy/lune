@@ -106,7 +106,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: key,
-          child: const ParolesApp(windowBar: WindowBar()),
+          child: ParolesApp(windowBar: (songId) => WindowBar(songId: songId)),
         ),
       );
       // Images decode outside the test's clock.

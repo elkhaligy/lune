@@ -19,7 +19,8 @@
 | Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
 | A line becomes current | Scales and sharpens; other lines keep their places |
 | Cover, play and pause | Shrinks a little while paused, leans toward the pointer |
-| New song | Background and cover cross-fade |
+| New song | Background and cover cross-fade, and the logo's moon turns once, as it does under the pointer |
+| The logo, always | A slow glow, painted apart so nothing else repaints |
 
 ## Traps
 

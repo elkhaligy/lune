@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:paroles/ui/shared/widgets/eclipse_mark.dart';
 
 import 'package:paroles/ui/shared/theme/app_typography.dart';
 
 /// The logo and name.
 class BrandMark extends StatelessWidget {
-  const BrandMark({super.key});
+  const BrandMark({super.key, this.songId});
+  final String? songId;
 
   @override
   Widget build(BuildContext context) {
@@ -12,14 +14,7 @@ class BrandMark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 10,
       children: [
-        Image.asset(
-          // White only, so it sits on any cover's colours.
-          'assets/mark.png',
-          width: 30,
-          height: 30,
-          opacity: const AlwaysStoppedAnimation(.92),
-          filterQuality: FilterQuality.medium,
-        ),
+        EclipseMark(songId: songId),
         Text('paroles', style: display(17)),
       ],
     );

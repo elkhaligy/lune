@@ -7,7 +7,7 @@ class ParolesApp extends StatelessWidget {
   const ParolesApp({super.key, this.windowBar});
 
   /// The title bar, on systems with a window of their own.
-  final Widget? windowBar;
+  final Widget Function(String? songId)? windowBar;
 
   @override
   Widget build(BuildContext context) {
