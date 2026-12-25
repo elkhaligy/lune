@@ -123,6 +123,8 @@ class _PlayerPageState extends State<PlayerPage>
                               width: (box.maxWidth * .38).clamp(240, 440),
                               child: Center(
                                 child: SingleChildScrollView(
+                                  // The cover throws its shadow past the panel.
+                                  clipBehavior: Clip.none,
                                   padding: const EdgeInsets.symmetric(
                                     vertical: 24,
                                   ),
@@ -168,6 +170,8 @@ class _Stage extends StatelessWidget {
             width: (size.width * .325).clamp(360, 640),
             child: Center(
               child: SingleChildScrollView(
+                // The cover throws its shadow past the panel.
+                clipBehavior: Clip.none,
                 child: _SongPanel(coverSize: size.height - 340 - 40 * scale),
               ),
             ),
