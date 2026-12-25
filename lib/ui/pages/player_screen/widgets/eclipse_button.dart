@@ -119,13 +119,10 @@ class _MoonPainter extends CustomPainter {
     final radius = size.width / 2;
     final disc = Path()
       ..addOval(Rect.fromCircle(center: centre, radius: radius));
-    final shade = Path()
-      ..addOval(
-        Rect.fromCircle(
-          center: centre + _shadeOffset() * size.width,
-          radius: radius,
-        ),
-      );
+    final shadeArea = Rect.fromCircle(
+      center: centre + _shadeOffset() * size.width,
+      radius: radius,
+    );
     final breath = AppMotion.breath.transform(glow.value);
 
     if (playing > 0) {
@@ -139,11 +136,16 @@ class _MoonPainter extends CustomPainter {
           ..maskFilter = const MaskFilter.blur(BlurStyle.outer, _haloBlur),
       );
     }
-    canvas.drawPath(disc, Paint()..color = AppColors.solid);
+    // The shadow takes the moon's own edge, so no pale rim shows around it.
     canvas
-      ..save()
-      ..clipPath(disc)
-      ..drawPath(shade, Paint()..color = AppColors.umbra)
+      ..saveLayer(Offset.zero & size, Paint())
+      ..drawPath(disc, Paint()..color = AppColors.solid)
+      ..drawOval(
+        shadeArea,
+        Paint()
+          ..color = AppColors.umbra
+          ..blendMode = BlendMode.srcATop,
+      )
       ..restore();
 
     // Dark where the moon is lit, light where the shadow lies.
@@ -152,7 +154,7 @@ class _MoonPainter extends CustomPainter {
       ..drawPath(symbol, Paint()..color = AppColors.ink)
       ..save()
       ..clipPath(disc)
-      ..clipPath(shade)
+      ..clipPath(Path()..addOval(shadeArea))
       ..drawPath(symbol, Paint()..color = AppColors.text)
       ..restore();
   }
