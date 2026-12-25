@@ -19,7 +19,7 @@ final class LyricsPositionTicked extends LyricsEvent {
   const LyricsPositionTicked();
 }
 
-/// A new frame: only how much of the line is sung moves.
+/// A new frame: the current line and how much of it is sung.
 final class LyricsGlowTicked extends LyricsEvent {
   const LyricsGlowTicked();
 }

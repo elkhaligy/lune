@@ -40,7 +40,7 @@ void main() {
     expect(bloc.state.uiState.currentLineIndex, 2);
   });
 
-  test('a new frame moves the glow, not the line', () async {
+  test('a new frame moves the glow and the line', () async {
     player.positionSeconds = 1;
     await add(const LyricsPositionTicked());
     final share = bloc.state.uiState.sungShare;
@@ -49,6 +49,15 @@ void main() {
     expect(bloc.state.uiState.sungShare, greaterThan(share));
     player.positionSeconds = 9;
     await add(const LyricsGlowTicked());
+    expect(bloc.state.uiState.currentLineIndex, 2);
+  });
+
+  test('a new frame leaves repeating to the slower tick', () async {
+    await add(const LyricsPositionTicked());
+    await add(const LyricsLoopToggled());
+    player.positionSeconds = 4.1;
+    await add(const LyricsGlowTicked());
+    expect(player.played, isEmpty);
     expect(bloc.state.uiState.currentLineIndex, 0);
   });
 

@@ -111,18 +111,10 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
     Emitter<LyricsState> emit,
   ) => _emitSinging(emit);
 
+  // Repeating a looped line is left to the slower tick.
   void _onGlowTicked(LyricsGlowTicked event, Emitter<LyricsState> emit) {
     final singing = _buildSinging();
-    // Moving to another line is the slower tick's job.
-    if (singing == null ||
-        singing.lineIndex != state.uiState.currentLineIndex) {
-      return;
-    }
-    emit(
-      state.copyWith(
-        uiState: state.uiState.copyWith(sungShare: singing.sungShare),
-      ),
-    );
+    if (singing != null) _emitLine(emit, singing);
   }
 
   void _onLineSelected(LyricsLineSelected event, Emitter<LyricsState> emit) =>
@@ -184,19 +176,21 @@ class LyricsBloc extends Bloc<LyricsEvent, LyricsState> {
   void _emitSinging(Emitter<LyricsState> emit) {
     final singing = _buildSinging();
     if (singing == null) return;
-    emit(
-      state.copyWith(
-        uiState: state.uiState.copyWith(
-          currentLineIndex: () => singing.lineIndex,
-          sungShare: singing.sungShare,
-        ),
-      ),
-    );
+    _emitLine(emit, singing);
     final repeatFromSeconds = singing.repeatFromSeconds;
     if (repeatFromSeconds != null) {
       _playbackService.playFrom(repeatFromSeconds);
     }
   }
+
+  void _emitLine(Emitter<LyricsState> emit, SingingThinModel singing) => emit(
+    state.copyWith(
+      uiState: state.uiState.copyWith(
+        currentLineIndex: () => singing.lineIndex,
+        sungShare: singing.sungShare,
+      ),
+    ),
+  );
 
   void _emitLyrics(Emitter<LyricsState> emit, LyricsThinModel lyrics) {
     emit(
