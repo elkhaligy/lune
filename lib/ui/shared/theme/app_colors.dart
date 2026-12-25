@@ -21,6 +21,7 @@ abstract final class AppColors {
   static const selected = Colors.white24;
   static const gleam = Colors.white54; // light caught on a record
 
+  static const label = Color(0x99000000); // behind words on the cover
   static const shadow = Color(0x80000000);
   // Darkest at the sides, where the cover and the window's edge are.
   static const scrim = [

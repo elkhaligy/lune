@@ -6,6 +6,7 @@ abstract interface class PlayerRepository {
   bool get isPlaying;
   PlayerTrackResponse? get currentTrack;
   double get positionSeconds;
+  double get volume; // from 0 to 1
 
   /// Fires when the track, play state or position jumps.
   Stream<void> get changes;
@@ -14,4 +15,5 @@ abstract interface class PlayerRepository {
   void nextTrack();
   void previousTrack();
   void playFrom(double positionSeconds);
+  void setVolume(double volume);
 }

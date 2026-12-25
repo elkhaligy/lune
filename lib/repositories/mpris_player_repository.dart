@@ -56,6 +56,8 @@ class MprisPlayerRepository implements PlayerRepository {
   @override
   PlayerTrackResponse? currentTrack;
   @override
+  double volume = 0;
+  @override
   double get positionSeconds => _clock.positionSeconds;
   @override
   Stream<void> get changes => _changes.stream;
@@ -81,6 +83,26 @@ class MprisPlayerRepository implements PlayerRepository {
     ]);
     if (!isPlaying) _send('Play');
     _changes.add(null);
+  }
+
+  @override
+  void setVolume(double newVolume) {
+    if (!isRunning) return;
+    volume = newVolume;
+    _sendVolume(newVolume);
+    _changes.add(null);
+  }
+
+  Future<void> _sendVolume(double newVolume) async {
+    try {
+      await _spotify.setProperty(
+        _playerInterface,
+        'Volume',
+        DBusDouble(newVolume),
+      );
+    } on DBusMethodResponseException {
+      // the next read shows what Spotify really does
+    }
   }
 
   Future<void> dispose() async {
@@ -117,6 +139,7 @@ class MprisPlayerRepository implements PlayerRepository {
         ? null
         : trackFromMetadata(metadata.asStringVariantDict());
     isPlaying = properties?['PlaybackStatus']?.asString() == 'Playing';
+    volume = properties?['Volume']?.asDouble() ?? volume;
     _clock.setRunning(isPlaying);
     if (currentTrack?.id != previousId) _clock.setPosition(0);
     _changes.add(null);

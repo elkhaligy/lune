@@ -55,6 +55,7 @@ Open Spotify, play a song, then open **Paroles** from your app menu.
 | Step a line back or forward | Press the arrows in the **Line** bar |
 | Hide or show the English | Press the translate button. Hidden, it shows when you point at a line |
 | Change song, pause | Use the large buttons |
+| Change the volume | Scroll or drag up and down on the cover |
 | Move in the song | Click the progress bar |
 | Read ahead | Scroll, then press **Sync** to follow again |
 

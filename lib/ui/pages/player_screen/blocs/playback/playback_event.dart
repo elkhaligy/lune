@@ -24,6 +24,11 @@ final class PlaybackTrackSkipped extends PlaybackEvent {
   final bool isForward;
 }
 
+final class PlaybackVolumeChanged extends PlaybackEvent {
+  const PlaybackVolumeChanged(this.change);
+  final double change; // of the whole range, which is 1
+}
+
 final class PlaybackPositionSelected extends PlaybackEvent {
   const PlaybackPositionSelected(this.positionSeconds);
   final double positionSeconds;

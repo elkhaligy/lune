@@ -12,6 +12,8 @@ class UnsupportedPlayerRepository implements PlayerRepository {
   @override
   double get positionSeconds => 0;
   @override
+  double get volume => 0;
+  @override
   Stream<void> get changes => const Stream.empty();
   @override
   void togglePlayback() {}
@@ -21,4 +23,6 @@ class UnsupportedPlayerRepository implements PlayerRepository {
   void previousTrack() {}
   @override
   void playFrom(double positionSeconds) {}
+  @override
+  void setVolume(double volume) {}
 }

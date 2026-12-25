@@ -13,6 +13,9 @@ abstract final class AppMotion {
   /// How often the progress line is brought up to date and looping checked.
   /// The words and the current line follow every frame.
   static const positionInterval = Duration(milliseconds: 100);
+
+  /// How long the volume stays on screen after the last change.
+  static const volumeShown = Duration(milliseconds: 1100);
   static const moonTurn = Duration(milliseconds: 1400);
   static const moonGlow = Duration(seconds: 3); // one way, in or out
   static const settle = Cubic(.2, .9, .2, 1);
