@@ -13,6 +13,7 @@ import 'package:paroles/repositories/translate_api_repository.dart';
 import 'package:paroles/services/lyrics/stored_lyrics_codec.dart';
 import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
 import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
+import 'package:paroles/services/thin_models/word_start_thin_model.dart';
 
 const track = PlayerTrackResponse(
   id: 'song',
@@ -38,6 +39,7 @@ final storedLyrics = LyricsThinModel(
         words[index].$1,
         startSeconds: index * 4,
         translation: words[index].$2,
+        wordStarts: [WordStartThinModel(0, index * 4)],
       ),
   ],
   isTimed: true,

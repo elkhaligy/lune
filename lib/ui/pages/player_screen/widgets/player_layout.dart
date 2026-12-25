@@ -45,7 +45,7 @@ class PlayerLayout extends StatelessWidget {
               clipBehavior: Clip.none,
               padding: const EdgeInsets.symmetric(vertical: 24),
               // Leaves room for the title and buttons in a low window.
-              child: SongPanel(coverSize: box.maxHeight - 320),
+              child: SongPanel(coverSize: box.maxHeight - 350),
             ),
           ),
         ),
@@ -69,7 +69,7 @@ class PlayerLayout extends StatelessWidget {
             child: Center(
               child: SingleChildScrollView(
                 clipBehavior: Clip.none,
-                child: SongPanel(coverSize: size.height - 340 - 40 * scale),
+                child: SongPanel(coverSize: size.height - 370 - 40 * scale),
               ),
             ),
           ),
