@@ -77,6 +77,7 @@ class _VolumeRingState extends State<VolumeRing> {
       child: MouseRegion(
         cursor: SystemMouseCursors.resizeUpDown,
         child: Listener(
+          behavior: HitTestBehavior.opaque,
           onPointerSignal: _handleScroll,
           child: GestureDetector(
             onVerticalDragUpdate: (details) =>
