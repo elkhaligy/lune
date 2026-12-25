@@ -48,7 +48,7 @@ make test            # agent docs, analyze and all tests
 ## Git
 
 - Branch from up-to-date `main` (`feat/…`, `fix/…`, `chore/…`). Conventional Commits, max 72 characters.
-- The repo is public. Never commit real song lyrics, personal details, keys or local paths.
+- The repo is public. Never commit real song lyrics, personal details, keys or local paths. The one exception is `docs/screenshot.png`, the demo picture.
 - Commit with the GitHub noreply address set in this repo. No tags or releases unless asked.
 - A UI change's PR carries screenshots, and a video or frame strip when it animates.
 
