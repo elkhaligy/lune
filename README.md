@@ -108,14 +108,36 @@ make test    # analyze and test
 make build   # release build
 ```
 
+### Architecture
+
+Each layer only knows the one to its right, and a test fails the build otherwise.
+
+```mermaid
+flowchart LR
+    ui --> blocs --> services --> repositories --> outside["Spotify, LRCLIB,<br>Google, disk"]
+```
+
 | Folder in `lib` | What it does |
 | --- | --- |
-| `domain` | Songs, lyrics, song matching and word timing |
-| `services` | The steps the app takes, and the interfaces it needs (`ports.dart`) |
-| `blocs` | Turns events into the state of the screen |
-| `repositories` | Talks to Spotify, LRCLIB, Google Translate and the disk |
-| `ui` | Shows the window and reports what you click |
-| `main.dart` | Creates everything and connects it |
+| `ui` | Draws the window and reports what you click |
+| `ui/pages/*/blocs` | Turns events into the state of the screen: one bloc for playback, one for lyrics |
+| `services` | All the logic: finding, translating and timing lyrics |
+| `repositories` | Fetches and saves, nothing more |
+| `core` | `Result`, `AppFailure` and logging, for every layer |
+| `app` | Creates everything and connects it |
+
+When a song starts:
+
+```mermaid
+flowchart LR
+    spotify["Spotify changes song"] --> playback["Playback bloc<br>title and cover"]
+    spotify --> lyrics["Lyrics bloc"]
+    lyrics --> saved{"Saved?"}
+    saved -- yes --> show["Show lyrics"]
+    saved -- no --> find["Ask LRCLIB"] --> show --> translate["Add English"]
+```
+
+While it plays, every frame moves the glow on the words. A slower timer, ten times a second, moves the progress bar and the current line.
 
 The rules for the code are in [`AGENTS.md`](AGENTS.md).
 
