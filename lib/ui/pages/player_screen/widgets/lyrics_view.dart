@@ -155,12 +155,18 @@ class _LyricsViewState extends State<LyricsView>
           _size = box.biggest;
           _followAfterLayout();
         }
-        final scrolling = NotificationListener<ScrollStartNotification>(
+        final scrolling = NotificationListener<Notification>(
           onNotification: (notification) {
             // A finger or touchpad, not one of the scrolls started here.
-            if (notification.dragDetails != null) {
+            if (notification case ScrollStartNotification(
+              dragDetails: != null,
+            )) {
               _spring.stop();
               _stopFollowing();
+            }
+            // Lines growing as their translations arrive move the current one.
+            if (notification is ScrollMetricsNotification) {
+              _followAfterLayout();
             }
             return false;
           },

@@ -116,28 +116,22 @@ class _LyricLineViewState extends State<LyricLineView> {
                         tapsWords: isCurrent,
                         onMissedWords: widget.onSelected,
                       ),
-                      if (widget.translation.isNotEmpty)
-                        AnimatedOpacity(
-                          opacity: widget.showsTranslation || _isHovered
-                              ? 1
-                              : 0,
-                          duration: AppMotion.slow,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(
-                              widget.translation,
-                              style: TextStyle(
-                                fontSize: isCurrent ? 21 : 19,
-                                height: 1.35,
-                                fontWeight: FontWeight.w500,
-                                fontVariations: const [
-                                  FontVariation('wght', 500),
-                                ],
-                                color: AppColors.translation,
-                              ),
-                            ),
-                          ),
+                      // A translation can arrive after its line: it makes room
+                      // and fades in. One that is there from the start is
+                      // simply there.
+                      AnimatedSize(
+                        duration: duration,
+                        curve: AppMotion.settle,
+                        alignment: Alignment.topLeft,
+                        child: AnimatedSwitcher(
+                          duration: duration,
+                          layoutBuilder: (current, previous) =>
+                              Stack(children: [...previous, ?current]),
+                          child: widget.translation.isEmpty
+                              ? const SizedBox(width: double.infinity)
+                              : _translation(isCurrent),
                         ),
+                      ),
                     ],
                   ),
                 ),
@@ -148,4 +142,26 @@ class _LyricLineViewState extends State<LyricLineView> {
       ),
     );
   }
+
+  Widget _translation(bool isCurrent) => SizedBox(
+    key: const ValueKey('translation'),
+    width: double.infinity,
+    child: AnimatedOpacity(
+      opacity: widget.showsTranslation || _isHovered ? 1 : 0,
+      duration: AppMotion.slow,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(
+          widget.translation,
+          style: TextStyle(
+            fontSize: isCurrent ? 21 : 19,
+            height: 1.35,
+            fontWeight: FontWeight.w500,
+            fontVariations: const [FontVariation('wght', 500)],
+            color: AppColors.translation,
+          ),
+        ),
+      ),
+    ),
+  );
 }
