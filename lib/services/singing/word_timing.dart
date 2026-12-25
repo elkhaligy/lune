@@ -19,6 +19,8 @@ const _leastSecondsPerSyllable = .12;
 const _leastLineSeconds = .1;
 // A shorter silence between words is not worth stopping for.
 const _shortestRestSeconds = .1;
+// With more of its words faster than that, a line's times are not believed.
+const _mostRushedShare = .25;
 
 final _word = RegExp(r'\S+');
 final _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
@@ -58,6 +60,23 @@ double secondsPerSyllable(LyricsThinModel lyrics) {
   );
 }
 
+/// Whether the line has word times that somebody could have sung.
+///
+/// Some uploads bunch several words into a moment, which would race the fill
+/// through the line.
+bool hasUsableWordTimes(LyricLineThinModel line) {
+  final starts = line.wordStarts;
+  var rushed = 0;
+  for (var index = 0; index + 1 < starts.length; index++) {
+    final syllables = _syllablesOf(
+      line.text.substring(starts[index].letter, starts[index + 1].letter),
+    );
+    final seconds = starts[index + 1].seconds - starts[index].seconds;
+    if (seconds < syllables * _leastSecondsPerSyllable) rushed++;
+  }
+  return starts.isNotEmpty && rushed <= (starts.length - 1) * _mostRushedShare;
+}
+
 /// The share of the line's letters already sung, from 0 to 1.
 double sungShare(
   LyricLineThinModel line, {
@@ -70,7 +89,7 @@ double sungShare(
   final start = line.startSeconds!;
   final length = line.text.length;
 
-  if (line.wordStarts.isNotEmpty) {
+  if (hasUsableWordTimes(line)) {
     if (positionSeconds < line.wordStarts.first.seconds) return 0;
     final curve = _voiceCurve(line, lineEndSeconds, secondsPerSyllable);
     return curve.letterAt(positionSeconds) / length;
@@ -154,6 +173,9 @@ VoiceCurve _voiceCurve(
   }
   return VoiceCurve(seconds, reached);
 }
+
+double _syllablesOf(String text) =>
+    _wordsOf(text).fold(0.0, (sum, word) => sum + word.syllables);
 
 class _Word {
   const _Word(this.start, this.end, this.syllables, this.weight);
