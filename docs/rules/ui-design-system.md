@@ -8,5 +8,5 @@
 - **Type**: Plus Jakarta Sans. Lyrics and titles are its heavy face (`display`).
 - **Colours, durations, curves, springs** come from `lib/ui/shared/theme/`.
 - **Sizes**: cover and type grow with a large window; nothing moves other lines when the current one changes.
-- **Accessibility**: every icon button has a tooltip, text scales, reduced motion turns movement off, and nothing is said by colour alone.
+- **Accessibility**: every icon button has a name for screen readers, and a tooltip unless its symbol is as known as play or skip, text scales, reduced motion turns movement off, and nothing is said by colour alone.
 - **Check** a narrow, a normal and a large window, with a colourful, a white and a black-and-white cover.

@@ -49,8 +49,13 @@ class _SongControlsState extends State<SongControls>
     Widget skip(IconData icon, String name, VoidCallback onPressed) =>
         IconButton(
           onPressed: onPressed,
-          tooltip: name,
-          icon: Icon(icon, size: 34, color: AppColors.text),
+          // No tooltip: the symbol is known. The name is for screen readers.
+          icon: Icon(
+            icon,
+            size: 34,
+            color: AppColors.text,
+            semanticLabel: name,
+          ),
         );
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,

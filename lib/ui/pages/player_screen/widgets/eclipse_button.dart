@@ -67,20 +67,22 @@ class _EclipseButtonState extends State<EclipseButton>
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: widget.onPressed,
-      tooltip: widget.isPlaying ? 'Pause' : 'Play',
       padding: EdgeInsets.zero,
-      icon: TweenAnimationBuilder<double>(
-        tween: Tween(end: widget.isPlaying ? 1 : 0),
-        duration: _isCalm ? Duration.zero : AppMotion.slow,
-        curve: AppMotion.settle,
-        builder: (context, playing, _) => RepaintBoundary(
-          child: CustomPaint(
-            size: const Size.square(_diameter),
-            painter: _MoonPainter(
-              playing: playing,
-              glow: _glow,
-              sweep: widget.sweep,
-              sweepDirection: widget.sweepDirection,
+      icon: Semantics(
+        label: widget.isPlaying ? 'Pause' : 'Play',
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: widget.isPlaying ? 1 : 0),
+          duration: _isCalm ? Duration.zero : AppMotion.slow,
+          curve: AppMotion.settle,
+          builder: (context, playing, _) => RepaintBoundary(
+            child: CustomPaint(
+              size: const Size.square(_diameter),
+              painter: _MoonPainter(
+                playing: playing,
+                glow: _glow,
+                sweep: widget.sweep,
+                sweepDirection: widget.sweepDirection,
+              ),
             ),
           ),
         ),
