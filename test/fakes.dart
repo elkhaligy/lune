@@ -1,12 +1,20 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:paroles/domain/lyrics.dart';
-import 'package:paroles/domain/song_matching.dart';
-import 'package:paroles/domain/track.dart';
-import 'package:paroles/services/ports.dart';
+import 'package:paroles/repositories/cover_api_repository.dart';
+import 'package:paroles/repositories/cover_local_repository.dart';
+import 'package:paroles/repositories/lrclib_api_repository.dart';
+import 'package:paroles/repositories/lyrics_local_repository.dart';
+import 'package:paroles/repositories/player_repository.dart';
+import 'package:paroles/repositories/responses/lrclib_record_response.dart';
+import 'package:paroles/repositories/responses/player_track_response.dart';
+import 'package:paroles/repositories/responses/translation_response.dart';
+import 'package:paroles/repositories/translate_api_repository.dart';
+import 'package:paroles/services/lyrics/stored_lyrics_codec.dart';
+import 'package:paroles/services/thin_models/lyric_line_thin_model.dart';
+import 'package:paroles/services/thin_models/lyrics_thin_model.dart';
 
-const track = Track(
+const track = PlayerTrackResponse(
   id: 'song',
   title: 'Les Fenêtres',
   artist: 'Invented song',
@@ -23,32 +31,36 @@ const words = [
   ('sans me dire bonsoir', 'without saying goodnight'),
 ];
 
-final storedLyrics = Lyrics([
-  for (var index = 0; index < words.length; index++)
-    LyricLine(
-      words[index].$1,
-      startSeconds: index * 4,
-      translation: words[index].$2,
-    ),
-], isTranslated: true);
+final storedLyrics = LyricsThinModel(
+  [
+    for (var index = 0; index < words.length; index++)
+      LyricLineThinModel(
+        words[index].$1,
+        startSeconds: index * 4,
+        translation: words[index].$2,
+      ),
+  ],
+  isTimed: true,
+  isTranslated: true,
+);
 
-class FakePlayer implements MusicPlayer {
+class FakePlayerRepository implements PlayerRepository {
   final controller = StreamController<void>.broadcast();
   @override
   bool isRunning = true;
   @override
   bool isPlaying = true;
   @override
-  Track? currentTrack = track;
+  PlayerTrackResponse? currentTrack = track;
   @override
   double positionSeconds = 0;
   final played = <double>[];
+  final skipped = <int>[];
 
   @override
   Stream<void> get changes => controller.stream;
   @override
   void togglePlayback() => isPlaying = !isPlaying;
-  final skipped = <int>[];
   @override
   void nextTrack() => skipped.add(1);
   @override
@@ -58,37 +70,63 @@ class FakePlayer implements MusicPlayer {
     played.add(seconds);
     positionSeconds = seconds;
   }
-
-  @override
-  Future<void> dispose() => controller.close();
 }
 
-class FakeStorage implements LyricsStorage {
-  FakeStorage(this.lyrics);
-  Lyrics? lyrics;
+class FakeLrclibApiRepository implements LrclibApiRepository {
+  LrclibRecordResponse? exact;
+  Object? error;
+
   @override
-  Future<Lyrics?> load(Track track) async => lyrics;
+  Future<LrclibRecordResponse?> findExact({
+    required String title,
+    required String artist,
+    required String album,
+    required int durationSeconds,
+  }) async {
+    if (error != null) throw error!;
+    return exact;
+  }
+
   @override
-  Future<void> save(Track track, Lyrics lyrics) async => this.lyrics = lyrics;
+  Future<List<LrclibRecordResponse>> search({
+    required String title,
+    required String artist,
+  }) async => const [];
 }
 
-class FakeLibrary implements LyricsLibrary {
+class FakeTranslateApiRepository implements TranslateApiRepository {
+  FakeTranslateApiRepository([this.answer]);
+  String Function(String)? answer;
+
   @override
-  Future<LyricsCandidate?> findExact(Track track) async => null;
-  @override
-  Future<List<LyricsCandidate>> search(String title, String artist) async => [];
+  Future<TranslationResponse> translate(String text, String language) async =>
+      TranslationResponse(answer?.call(text) ?? text, 'fr');
 }
 
-class FakeTranslator implements TextTranslator {
-  FakeTranslator(this.answer);
-  final String Function(String) answer;
+class FakeLyricsLocalRepository implements LyricsLocalRepository {
+  FakeLyricsLocalRepository([LyricsThinModel? lyrics])
+    : content = lyrics == null ? null : encodeLyrics(lyrics);
+  String? content;
+
   @override
-  Future<TranslatedText> translate(String text, String language) async =>
-      TranslatedText(answer(text), 'fr');
+  Future<String?> read(String trackId) async => content;
+  @override
+  Future<void> write(String trackId, String content) async =>
+      this.content = content;
 }
 
-class FakeCovers implements CoverLibrary {
+class FakeCoverApiRepository implements CoverApiRepository {
+  FakeCoverApiRepository([this.bytes]);
+  final Uint8List? bytes;
+
   @override
-  Future<Uint8List> load(String coverUrl) async =>
-      throw const ServiceUnavailable('no cover');
+  Future<Uint8List> download(String coverUrl) async =>
+      bytes ?? (throw const FormatException('no cover'));
+}
+
+class FakeCoverLocalRepository implements CoverLocalRepository {
+  @override
+  Future<Uint8List?> read(String coverUrl) async => null;
+  @override
+  Future<void> write(String coverUrl, Uint8List bytes) async {}
 }

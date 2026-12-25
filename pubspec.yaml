@@ -42,6 +42,8 @@ dependencies:
   path: ^1.9.1
   window_manager: ^0.5.1
   yaml: ^3.1.4
+  get_it: ^9.3.0
+  bloc_concurrency: ^0.3.1
 
 dev_dependencies:
   flutter_test:
