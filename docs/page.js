@@ -1,64 +1,165 @@
-const SECONDS_PER_LINE = 2.8;
+const isCalm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hasMouse = matchMedia("(pointer: fine)").matches;
+const all = (selector) => [...document.querySelectorAll(selector)];
+gsap.registerPlugin(ScrollTrigger);
 
-// ---------- the lyrics at the top ----------
+// ---------- smooth scrolling ----------
 
-const lyrics = document.getElementById("lyrics");
-const lineButtons = [...lyrics.querySelectorAll("button")];
-const playButton = document.getElementById("play");
-const englishButton = document.getElementById("english");
-let currentLine = 2;
-let lineTimer = null;
-
-function showCurrentLine(index) {
-  currentLine = index;
-  lineButtons.forEach((button, position) => button.classList.toggle("current", position === index));
+if (!isCalm) {
+  const lenis = new Lenis({ lerp: .1, anchors: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((seconds) => lenis.raf(seconds * 1000));
+  gsap.ticker.lagSmoothing(0);
 }
 
-function setPlaying(isPlaying) {
-  clearInterval(lineTimer);
-  lineTimer = isPlaying
-    ? setInterval(() => showCurrentLine((currentLine + 1) % lineButtons.length), SECONDS_PER_LINE * 1000)
-    : null;
-  playButton.textContent = isPlaying ? "Pause" : "Play";
-}
+// ---------- the moon, travelling down the page ----------
 
-playButton.addEventListener("click", () => setPlaying(lineTimer === null));
-englishButton.addEventListener("click", () => {
-  const isShown = lyrics.classList.toggle("all-english");
-  englishButton.setAttribute("aria-pressed", isShown);
+const moonbox = document.getElementById("moonbox");
+const drawMoon = makeMoon(document.getElementById("moon"));
+const narrow = () => innerWidth < 832;
+// Where the moon is in each part of the page, in shares of the window.
+const STOPS = {
+  "#top": () => ({ x: narrow() ? .84 : .74, y: narrow() ? .16 : .48, scale: narrow() ? .7 : 1, phase: .2, alpha: 1 }),
+  "#sing": () => ({ x: .86, y: .2, scale: .45, phase: .55, alpha: .9 }),
+  "#how": () => ({ x: .9, y: .14, scale: .32, phase: .75, alpha: .8 }),
+  ".shot": () => ({ x: .08, y: .8, scale: .5, phase: .85, alpha: .7 }),
+  "#install": () => ({ x: .5, y: .5, scale: 1.45, phase: 1, alpha: .22 }),
+};
+const moon = { ...STOPS["#top"]() };
+const names = Object.keys(STOPS);
+names.slice(1).forEach((name, index) => {
+  gsap.fromTo(moon, { ...STOPS[names[index]]() }, {
+    ...STOPS[name](), ease: "none", immediateRender: false,
+    scrollTrigger: { trigger: name, start: "top bottom", end: "top 20%", scrub: isCalm ? true : 1 },
+  });
 });
-lineButtons.forEach((button, index) => button.addEventListener("click", () => {
-  lineButtons.forEach((other) => other.classList.toggle("revealed", other === button));
-  showCurrentLine(index);
-  if (lineTimer !== null) setPlaying(true); // the clicked line gets its full time
+
+const pointer = { x: 0, y: 0 };
+let drawn = "";
+gsap.ticker.add((seconds) => {
+  const x = moon.x * innerWidth + pointer.x * 14;
+  const y = moon.y * innerHeight + pointer.y * 14 + (isCalm ? 0 : Math.sin(seconds) * 8);
+  moonbox.style.transform = `translate(${x}px, ${y}px) scale(${moon.scale})`;
+  moonbox.style.opacity = moon.alpha;
+  const spin = isCalm ? 0 : seconds / 90 + pointer.x * .03;
+  const next = `${moon.phase.toFixed(3)} ${spin.toFixed(3)}`;
+  if (next !== drawn) drawMoon(moon.phase, spin), (drawn = next);
+});
+
+// ---------- stars ----------
+
+const sky = document.getElementById("stars");
+const skyContext = sky.getContext("2d");
+let stars = [];
+function makeStars() {
+  sky.width = innerWidth;
+  sky.height = innerHeight;
+  stars = Array.from({ length: Math.round(innerWidth * innerHeight / 7000) }, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight, size: Math.random() * 1.6 + .3, depth: Math.random(), beat: Math.random() * 6,
+  }));
+}
+function drawStars(seconds) {
+  skyContext.clearRect(0, 0, sky.width, sky.height);
+  skyContext.fillStyle = "#fff";
+  for (const star of stars) {
+    const y = (star.y - scrollY * star.depth * .25) % sky.height;
+    skyContext.globalAlpha = .25 + .6 * Math.abs(Math.sin(seconds * .7 + star.beat));
+    skyContext.fillRect(star.x + pointer.x * star.depth * 18, (y + sky.height) % sky.height, star.size, star.size);
+  }
+}
+makeStars();
+addEventListener("resize", makeStars);
+isCalm ? drawStars(1) : gsap.ticker.add(drawStars);
+
+// ---------- arriving ----------
+
+const loader = document.getElementById("loader");
+if (isCalm) loader.remove();
+else {
+  gsap.timeline({ delay: .9 })
+    .to(loader, { yPercent: -100, duration: .7, ease: "power4.inOut", onComplete: () => loader.remove() })
+    .from("h1 .word", { yPercent: 70, opacity: 0, rotate: 6, stagger: .12, duration: .9, ease: "back.out(1.8)" }, "-=.25")
+    .fromTo("h1 .marked", { "--mark": "0%" }, { "--mark": "100%", duration: .6, ease: "power3.inOut" }, "-=.4")
+    .from(".hello, .lead, .actions", { y: 30, opacity: 0, stagger: .08 }, "-=.7")
+    .from(".chip", { scale: 0, stagger: .09, ease: "back.out(2.5)" }, "-=.5")
+    .from(".moonbox canvas", { scale: .3, rotate: -90, duration: 1.4, ease: "expo.out" }, "-=1.6");
+}
+
+// ---------- the pointer ----------
+
+const tag = document.getElementById("tag");
+const tagX = gsap.quickTo(tag, "x", { duration: .35, ease: "power3" });
+const tagY = gsap.quickTo(tag, "y", { duration: .35, ease: "power3" });
+const chips = all(".chip").map((chip) => ({
+  depth: Number(chip.dataset.depth),
+  x: gsap.quickTo(chip, "x", { duration: .8, ease: "power3" }),
+  y: gsap.quickTo(chip, "y", { duration: .8, ease: "power3" }),
 }));
-lineButtons[currentLine].classList.add("revealed");
-showCurrentLine(currentLine);
-
-// ---------- the line around the page ----------
-
-const progressLine = document.querySelector(".page-progress path");
-
-function drawBorder() {
-  const right = document.documentElement.clientWidth - 2;
-  const bottom = window.innerHeight - 2;
-  progressLine.setAttribute("d", `M${right / 2} 2H${right}V${bottom}H2V2Z`);
-  showProgress();
+if (hasMouse && !isCalm) {
+  addEventListener("pointermove", (event) => {
+    pointer.x = event.clientX / innerWidth - .5;
+    pointer.y = event.clientY / innerHeight - .5;
+    tag.style.opacity = 1;
+    tagX(event.clientX + 14);
+    tagY(event.clientY + 18);
+    chips.forEach((chip) => (chip.x(pointer.x * chip.depth * 2), chip.y(pointer.y * chip.depth * 2)));
+  });
+  addEventListener("pointerover", (event) => {
+    tag.textContent = event.target.closest(".chip, .flip, .wall button") ? "tap it" : "you";
+  });
+  all(".magnet").forEach((element) => {
+    const x = gsap.quickTo(element, "x", { duration: .4, ease: "power3" });
+    const y = gsap.quickTo(element, "y", { duration: .4, ease: "power3" });
+    element.addEventListener("pointermove", (event) => {
+      const box = element.getBoundingClientRect();
+      x((event.clientX - box.left - box.width / 2) * .35);
+      y((event.clientY - box.top - box.height / 2) * .35);
+    });
+    element.addEventListener("pointerleave", () => gsap.to(element, { x: 0, y: 0, duration: .7, ease: "elastic.out(1, .4)" }));
+  });
 }
 
-function showProgress() {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const share = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
-  progressLine.style.strokeDasharray = `${share} 2`;
-}
+// ---------- the toys ----------
 
-window.addEventListener("scroll", showProgress, { passive: true });
-window.addEventListener("resize", drawBorder);
-drawBorder();
+all(".chip").forEach((chip) => chip.addEventListener("click", () => {
+  const next = chip.dataset.flip;
+  chip.dataset.flip = chip.textContent;
+  chip.textContent = next;
+  if (!isCalm) gsap.fromTo(chip, { scale: .6 }, { scale: 1, duration: .5, ease: "back.out(4)" });
+}));
+
+document.querySelector(".flip").addEventListener("click", (event) => event.currentTarget.classList.toggle("turned"));
+
+all(".wall button").forEach((button) => button.addEventListener("click", () => {
+  button.classList.toggle("saved");
+  document.getElementById("count").textContent = all(".wall .saved").length;
+}));
+
+// ---------- what scrolling does ----------
+
+const words = all(".karaoke span");
+const sing = (share) => words.forEach((word, index) => word.classList.toggle("sung", index < share * words.length));
+if (isCalm) sing(1);
+else {
+  ScrollTrigger.create({
+    trigger: "#sing", start: "top top", end: "+=1400", pin: true,
+    onUpdate: (self) => sing(self.progress * 1.1),
+  });
+  gsap.from(".tilt img", {
+    rotateX: 42, scale: .8, ease: "none",
+    scrollTrigger: { trigger: ".shot", start: "top bottom", end: "center center", scrub: 1 },
+  });
+  gsap.from(".note", {
+    scale: 0, ease: "back.out(3)", stagger: .2,
+    scrollTrigger: { trigger: ".shot", start: "center 60%", toggleActions: "play none none reverse" },
+  });
+}
+document.querySelector(".ribbon p").textContent = document.querySelector(".ribbon p").textContent.repeat(4);
+ScrollTrigger.refresh();
 
 // ---------- copying commands ----------
 
-document.querySelectorAll(".copy").forEach((button) => button.addEventListener("click", async () => {
+all(".copy").forEach((button) => button.addEventListener("click", async () => {
   const commands = button.parentElement.querySelector("code");
   try {
     await navigator.clipboard.writeText(commands.textContent);
