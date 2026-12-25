@@ -1,3 +1,4 @@
+import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// A short line above the lyrics when something about them is missing.
@@ -27,7 +28,10 @@ class LyricsNotice extends StatelessWidget {
         spacing: 12,
         children: [
           Expanded(
-            child: Text(notice, style: const TextStyle(color: Colors.white70)),
+            child: Text(
+              notice,
+              style: const TextStyle(color: AppColors.textSoft),
+            ),
           ),
           if (hasTranslationFailed)
             TextButton(onPressed: onRetry, child: const Text('Try again')),

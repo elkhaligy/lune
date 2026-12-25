@@ -1,3 +1,4 @@
+import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// The line being sung: go back, repeat it, go on, and show its English.
@@ -32,15 +33,15 @@ class LineControls extends StatelessWidget {
       isSelected: isOn,
       icon: Icon(icon, size: 20),
       style: IconButton.styleFrom(
-        foregroundColor: isOn ? Colors.white : Colors.white70,
-        backgroundColor: isOn ? Colors.white24 : Colors.transparent,
+        foregroundColor: isOn ? AppColors.text : AppColors.textSoft,
+        backgroundColor: isOn ? AppColors.selected : Colors.transparent,
       ),
     );
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: .08),
+          color: AppColors.glass,
           borderRadius: BorderRadius.circular(30),
         ),
         child: Padding(
@@ -51,7 +52,7 @@ class LineControls extends StatelessWidget {
             children: [
               const Text(
                 'Line',
-                style: TextStyle(fontSize: 12, color: Colors.white60),
+                style: TextStyle(fontSize: 12, color: AppColors.textQuiet),
               ),
               const SizedBox(width: 4),
               button(Icons.chevron_left_rounded, 'Previous line', onPrevious),

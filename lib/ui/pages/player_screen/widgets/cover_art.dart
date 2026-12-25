@@ -2,7 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 /// The album cover, which shrinks while paused and leans toward the pointer.
 class CoverArt extends StatefulWidget {
@@ -42,7 +43,7 @@ class _CoverArtState extends State<CoverArt> {
             child: TweenAnimationBuilder<Offset>(
               tween: Tween(end: _lean),
               duration: AppMotion.slow,
-              curve: Curves.easeOut,
+              curve: AppMotion.easeOut,
               builder: (context, lean, child) => Transform(
                 alignment: Alignment.center,
                 transform: Matrix4.identity()
@@ -56,7 +57,7 @@ class _CoverArtState extends State<CoverArt> {
                   borderRadius: BorderRadius.all(Radius.circular(14)),
                   boxShadow: [
                     BoxShadow(
-                      color: Color(0x80000000),
+                      color: AppColors.shadow,
                       blurRadius: 60,
                       spreadRadius: -12,
                       offset: Offset(0, 30),
@@ -69,7 +70,7 @@ class _CoverArtState extends State<CoverArt> {
                     duration: AppMotion.cover,
                     child: cover == null
                         ? const ColoredBox(
-                            color: Colors.white10,
+                            color: AppColors.faint,
                             child: Center(
                               child: Icon(Icons.music_note_rounded, size: 56),
                             ),

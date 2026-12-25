@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
 
 /// The whole song: previous, play or pause, next.
 class SongControls extends StatelessWidget {
@@ -23,7 +23,7 @@ class SongControls extends StatelessWidget {
         IconButton(
           onPressed: onPressed,
           tooltip: name,
-          icon: Icon(icon, size: 34, color: Colors.white),
+          icon: Icon(icon, size: 34, color: AppColors.text),
         );
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -34,7 +34,7 @@ class SongControls extends StatelessWidget {
           onPressed: onPlay,
           tooltip: isPlaying ? 'Pause' : 'Play',
           style: IconButton.styleFrom(
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.solid,
             foregroundColor: AppColors.ink,
             fixedSize: const Size.square(64),
           ),

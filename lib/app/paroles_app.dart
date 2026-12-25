@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:paroles/ui/pages/player_screen/player_screen.dart';
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_theme.dart';
 import 'package:paroles/ui/shared/widgets/window_frame.dart';
 
 class ParolesApp extends StatelessWidget {

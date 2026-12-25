@@ -4,9 +4,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import 'package:paroles/ui/shared/theme/theme.dart';
+import 'package:paroles/ui/shared/theme/app_colors.dart';
+import 'package:paroles/ui/shared/theme/app_motion.dart';
+import 'package:paroles/ui/shared/theme/app_typography.dart';
 
-const _unsung = Color(0x6BFFFFFF);
 // Width of the soft edge between sung and unsung, in text sizes.
 const _edgePerFontSize = 1.1;
 // The glow that travels with the voice.
@@ -81,7 +82,14 @@ class _SungPainter extends CustomPainter {
     required this.direction,
     required this.maxWidth,
     required this.share,
-  }) : _unsungText = _layOut(text, style, _unsung, scaler, direction, maxWidth);
+  }) : _unsungText = _layOut(
+         text,
+         style,
+         AppColors.unsung,
+         scaler,
+         direction,
+         maxWidth,
+       );
 
   final String text;
   final TextStyle style;
@@ -116,7 +124,7 @@ class _SungPainter extends CustomPainter {
     final sung = _layOut(
       text,
       style,
-      Colors.white,
+      AppColors.text,
       scaler,
       direction,
       maxWidth,
@@ -161,7 +169,11 @@ class _SungPainter extends CustomPainter {
             ..shader = ui.Gradient.linear(
               Offset(from, 0),
               Offset(from + edge, 0),
-              const [Colors.white, Color(0xB0FFFFFF), Color(0x00FFFFFF)],
+              const [
+                AppColors.maskShown,
+                AppColors.maskEdge,
+                AppColors.maskHidden,
+              ],
               const [0, .45, 1],
             ),
         );
@@ -203,16 +215,16 @@ class _SungPainter extends CustomPainter {
     final glow = _layOut(
       text.substring(row.start, row.end),
       style.copyWith(
-        shadows: [const Shadow(color: Colors.white, blurRadius: _glowRadius)],
+        shadows: [const Shadow(color: AppColors.text, blurRadius: _glowRadius)],
       ),
-      Colors.white,
+      AppColors.text,
       scaler,
       direction,
       double.infinity,
     );
     canvas.saveLayer(
       area,
-      Paint()..color = Colors.white.withValues(alpha: strength),
+      Paint()..color = AppColors.solid.withValues(alpha: strength),
     );
     glow.paint(canvas, Offset(0, top));
     // An oval, clear at its rim, which stretches a circle sideways.
@@ -225,7 +237,7 @@ class _SungPainter extends CustomPainter {
         ..shader = ui.Gradient.radial(
           centre,
           halfHeight,
-          const [Color(0xE6FFFFFF), Color(0x99FFFFFF), Color(0x00FFFFFF)],
+          AppColors.maskGlow,
           const [0, .45, 1],
           TileMode.clamp,
           Float64List.fromList([
