@@ -29,9 +29,19 @@ Paroles shows the lyrics of the song playing in Spotify, in time with the music,
 
 ## Install
 
-You need Linux, the [Spotify desktop app](https://www.spotify.com/download/linux/) and the [Flutter SDK](https://docs.flutter.dev/get-started/install/linux). There are no packaged downloads yet.
+You need Linux and the [Spotify desktop app](https://www.spotify.com/download/linux/).
 
-On Debian or Ubuntu:
+On Debian 13, Ubuntu 24.04 or newer, download the `.deb` from the [latest release](https://github.com/elkhaligy/paroles/releases/latest), then:
+
+```bash
+sudo apt install ./paroles_*_amd64.deb
+```
+
+On other distributions, unpack the `.tar.gz` from the same page and run `./paroles`.
+
+### From source
+
+You also need the [Flutter SDK](https://docs.flutter.dev/get-started/install/linux).
 
 ```bash
 sudo apt install git make clang cmake ninja-build pkg-config libgtk-3-dev
