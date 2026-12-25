@@ -11,13 +11,17 @@ import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_event.dar
 import 'package:paroles/ui/pages/player_screen/blocs/playback/playback_state.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/words/words_event.dart';
+import 'package:paroles/ui/pages/player_screen/blocs/words/words_state.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/behind_wall.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/my_words_button.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/my_words_wall.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_background.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/player_layout.dart';
 import 'package:paroles/ui/shared/theme/app_motion.dart';
 
 class PlayerScreen extends StatelessWidget {
   const PlayerScreen({super.key, this.windowBar});
-  final Widget Function(String? songId)? windowBar;
+  final Widget Function(String? songId, Widget actions)? windowBar;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +38,7 @@ class PlayerScreen extends StatelessWidget {
 
 class _PlayerScreenBody extends StatefulWidget {
   const _PlayerScreenBody({this.windowBar});
-  final Widget Function(String? songId)? windowBar;
+  final Widget Function(String? songId, Widget actions)? windowBar;
 
   @override
   State<_PlayerScreenBody> createState() => _PlayerScreenBodyState();
@@ -48,6 +52,7 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
   );
   // Far less often, for everything else that follows the song.
   Timer? _positionTimer;
+  bool _isWallOpen = false;
 
   @override
   void dispose() {
@@ -75,6 +80,18 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
       (_) => _updatePosition(),
     );
   }
+
+  void _toggleWall() {
+    // A card left open would hang over the wall.
+    context.read<WordsBloc>().add(const WordsLookupClosed());
+    setState(() => _isWallOpen = !_isWallOpen);
+  }
+
+  Widget _myWordsButton() => BlocSelector<WordsBloc, WordsState, int>(
+    selector: (state) => state.screenData.savedWords.length,
+    builder: (context, count) =>
+        MyWordsButton(count: count, onPressed: _toggleWall),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -104,9 +121,16 @@ class _PlayerScreenBodyState extends State<_PlayerScreenBody>
                 if (widget.windowBar case final windowBar?)
                   BlocSelector<PlaybackBloc, PlaybackState, String?>(
                     selector: (state) => state.screenData.track?.id,
-                    builder: (context, songId) => windowBar(songId),
+                    builder: (context, songId) =>
+                        windowBar(songId, _myWordsButton()),
                   ),
-                const Expanded(child: PlayerLayout()),
+                Expanded(
+                  child: BehindWall(
+                    isOpen: _isWallOpen,
+                    wall: MyWordsWall(onClosed: _toggleWall),
+                    child: const PlayerLayout(),
+                  ),
+                ),
               ],
             ),
           ],

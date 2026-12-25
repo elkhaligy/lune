@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:paroles/core/clean_word.dart';
 import 'package:paroles/core/guard_request.dart';
 import 'package:paroles/core/result.dart';
+import 'package:paroles/repositories/export_local_repository.dart';
 import 'package:paroles/repositories/saved_words_local_repository.dart';
 import 'package:paroles/repositories/translate_api_repository.dart';
 import 'package:paroles/services/thin_models/saved_word_thin_model.dart';
@@ -16,9 +17,11 @@ class WordService {
   const WordService(
     this._translateApiRepository,
     this._savedWordsLocalRepository,
+    this._exportLocalRepository,
   );
   final TranslateApiRepository _translateApiRepository;
   final SavedWordsLocalRepository _savedWordsLocalRepository;
+  final ExportLocalRepository _exportLocalRepository;
 
   /// The word in a piece of a line, or empty when it holds none.
   String buildWord(String token) => cleanWord(token);
@@ -42,7 +45,13 @@ class WordService {
             'word': final String word,
             'meaning': final String meaning,
           })
-            SavedWordThinModel(word, meaning),
+            SavedWordThinModel(
+              word,
+              meaning,
+              // Words saved before these were kept have neither.
+              line: entry['line'] as String? ?? '',
+              song: entry['song'] as String? ?? '',
+            ),
       ];
     } on FormatException {
       return const [];
@@ -56,18 +65,50 @@ class WordService {
     SavedWordThinModel word,
   ) async {
     final saved = await loadSavedWords();
-    final changed = saved.any((other) => other.word == word.word)
-        ? [
-            for (final other in saved)
-              if (other.word != word.word) other,
-          ]
-        : [...saved, word];
+    return saved.any((other) => other.word == word.word)
+        ? forgetWord(word.word)
+        : _store([...saved, word]);
+  }
+
+  Future<List<SavedWordThinModel>> forgetWord(String word) async {
+    final saved = await loadSavedWords();
+    return _store([
+      for (final other in saved)
+        if (other.word != word) other,
+    ]);
+  }
+
+  /// Writes the words as plain text, and returns where.
+  Future<Result<String>> exportWords(List<SavedWordThinModel> words) =>
+      guardRequest(
+        () => _exportLocalRepository.write(
+          'paroles-words',
+          'txt',
+          [for (final word in words) _describe(word)].join('\n'),
+        ),
+      );
+
+  String _describe(SavedWordThinModel word) => [
+    '${word.word} - ${word.meaning}',
+    if (word.line.isNotEmpty) '    ${word.line}',
+    if (word.song.isNotEmpty) '    ${word.song}',
+    '',
+  ].join('\n');
+
+  Future<List<SavedWordThinModel>> _store(
+    List<SavedWordThinModel> words,
+  ) async {
     await _savedWordsLocalRepository.write(
       jsonEncode([
-        for (final each in changed)
-          {'word': each.word, 'meaning': each.meaning},
+        for (final each in words)
+          {
+            'word': each.word,
+            'meaning': each.meaning,
+            'line': each.line,
+            'song': each.song,
+          },
       ]),
     );
-    return changed;
+    return words;
   }
 }

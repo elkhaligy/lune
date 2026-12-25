@@ -19,5 +19,10 @@ Future<void> bootstrap() async {
     windowManager.show,
   );
   setupServiceLocator();
-  runApp(ParolesApp(windowBar: (songId) => WindowBar(songId: songId)));
+  runApp(
+    ParolesApp(
+      windowBar: (songId, actions) =>
+          WindowBar(songId: songId, actions: actions),
+    ),
+  );
 }

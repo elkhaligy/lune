@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as path;
 import 'package:paroles/repositories/cover_api_repository.dart';
 import 'package:paroles/repositories/cover_local_repository.dart';
+import 'package:paroles/repositories/export_local_repository.dart';
 import 'package:paroles/repositories/lrclib_api_repository.dart';
 import 'package:paroles/repositories/lyrics_local_repository.dart';
 import 'package:paroles/repositories/mpris_player_repository.dart';
@@ -33,6 +34,7 @@ void setupServiceLocator({
   CoverApiRepository? coverApiRepository,
   CoverLocalRepository? coverLocalRepository,
   SavedWordsLocalRepository? savedWordsLocalRepository,
+  ExportLocalRepository? exportLocalRepository,
 }) {
   final client = http.Client();
   final folder = defaultStorageFolder();
@@ -66,7 +68,11 @@ void setupServiceLocator({
           savedWordsLocalRepository ??
           SavedWordsLocalRepository(defaultDataFolder()),
     )
-    ..registerLazySingleton(() => WordService(getIt(), getIt()))
+    ..registerLazySingleton(
+      () =>
+          exportLocalRepository ?? ExportLocalRepository(defaultExportFolder()),
+    )
+    ..registerLazySingleton(() => WordService(getIt(), getIt(), getIt()))
     ..registerFactory(
       () => WordsBloc(wordService: getIt(), playbackService: getIt()),
     )

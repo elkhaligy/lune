@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:paroles/core/app_failure.dart';
 import 'package:paroles/services/playback_service.dart';
 import 'package:paroles/services/word_service.dart';
 import 'package:paroles/ui/pages/player_screen/blocs/words/words_bloc.dart';
@@ -11,15 +12,18 @@ Future<void> settle() => Future<void>.delayed(Duration.zero);
 void main() {
   late FakePlayerRepository player;
   late FakeSavedWordsLocalRepository storage;
+  late FakeExportLocalRepository exports;
   late WordsBloc bloc;
 
   setUp(() async {
     player = FakePlayerRepository();
     storage = FakeSavedWordsLocalRepository();
+    exports = FakeExportLocalRepository();
     bloc = WordsBloc(
       wordService: WordService(
         FakeTranslateApiRepository((word) => 'meaning of $word'),
         storage,
+        exports,
       ),
       playbackService: PlaybackService(player),
     );
@@ -75,5 +79,30 @@ void main() {
     expect(storage.content, contains('meaning of pluie'));
     await add(const WordsSaveToggled());
     expect(bloc.state.screenData.savedWords, isEmpty);
+  });
+
+  test('keeps the line and song, forgets and exports words', () async {
+    await add(
+      const WordsWordTapped(
+        'pluie',
+        pausesSong: false,
+        line: 'La pluie dessine',
+      ),
+    );
+    await add(const WordsSaveToggled());
+    await add(const WordsExportRequested());
+    expect(bloc.state.uiState.exportedPath, '/exports/paroles-words.txt');
+    expect(
+      exports.content,
+      'pluie - meaning of pluie\n    La pluie dessine\n    Les Fenêtres\n',
+    );
+    await add(const WordsWordForgotten('pluie'));
+    expect(bloc.state.screenData.savedWords, isEmpty);
+  });
+
+  test('says when the file cannot be written', () async {
+    exports.fails = true;
+    await add(const WordsExportRequested());
+    expect(bloc.state.uiState.exportError, const StorageFailure());
   });
 }

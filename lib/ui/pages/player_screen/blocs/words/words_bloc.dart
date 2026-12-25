@@ -20,6 +20,8 @@ class WordsBloc extends Bloc<WordsEvent, WordsState> {
     on<WordsStarted>(_onStarted);
     on<WordsWordTapped>(_onWordTapped, transformer: restartable());
     on<WordsSaveToggled>(_onSaveToggled);
+    on<WordsWordForgotten>(_onWordForgotten);
+    on<WordsExportRequested>(_onExportRequested);
     on<WordsLookupClosed>(_onLookupClosed);
     on<WordsSongChanged>(_onSongChanged);
     on<WordsLineSelected>(_onLineSelected);
@@ -58,7 +60,11 @@ class WordsBloc extends Bloc<WordsEvent, WordsState> {
     emit(
       state.copyWith(
         screenData: state.screenData.copyWith(meaning: () => saved?.meaning),
-        formInput: WordsFormInput(word: word),
+        formInput: WordsFormInput(
+          word: word,
+          line: event.line,
+          song: _playbackService.buildSong().track?.title ?? '',
+        ),
         uiState: WordsUiState(shouldResume: shouldResume),
       ),
     );
@@ -89,13 +95,58 @@ class WordsBloc extends Bloc<WordsEvent, WordsState> {
     final meaning = state.screenData.meaning;
     if (word == null || meaning == null) return;
     final savedWords = await _wordService.toggleSavedWord(
-      SavedWordThinModel(word, meaning),
+      SavedWordThinModel(
+        word,
+        meaning,
+        line: state.formInput.line,
+        song: state.formInput.song,
+      ),
     );
     emit(
       state.copyWith(
         screenData: state.screenData.copyWith(savedWords: savedWords),
       ),
     );
+  }
+
+  Future<void> _onWordForgotten(
+    WordsWordForgotten event,
+    Emitter<WordsState> emit,
+  ) async {
+    final savedWords = await _wordService.forgetWord(event.word);
+    emit(
+      state.copyWith(
+        screenData: state.screenData.copyWith(savedWords: savedWords),
+        uiState: state.uiState.copyWith(exportedPath: () => null),
+      ),
+    );
+  }
+
+  Future<void> _onExportRequested(
+    WordsExportRequested event,
+    Emitter<WordsState> emit,
+  ) async {
+    final exportResult = await _wordService.exportWords(
+      state.screenData.savedWords,
+    );
+    switch (exportResult) {
+      case Success(:final data):
+        emit(
+          state.copyWith(
+            uiState: state.uiState.copyWith(
+              exportedPath: () => data,
+              exportError: () => null,
+            ),
+          ),
+        );
+      case Failure(:final failure):
+        logWarning('Words not exported: $failure');
+        emit(
+          state.copyWith(
+            uiState: state.uiState.copyWith(exportError: () => failure),
+          ),
+        );
+    }
   }
 
   void _onLookupClosed(WordsLookupClosed event, Emitter<WordsState> emit) {

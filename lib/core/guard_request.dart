@@ -11,6 +11,8 @@ import 'package:paroles/core/result.dart';
 Future<Result<T>> guardRequest<T>(Future<T> Function() request) async {
   try {
     return Success(await request());
+  } on FileSystemException {
+    return const Failure(StorageFailure());
   } on IOException {
     return const Failure(NetworkFailure());
   } on TimeoutException {

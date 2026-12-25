@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:paroles/repositories/cover_api_repository.dart';
 import 'package:paroles/repositories/cover_local_repository.dart';
+import 'package:paroles/repositories/export_local_repository.dart';
 import 'package:paroles/repositories/lrclib_api_repository.dart';
 import 'package:paroles/repositories/lyrics_local_repository.dart';
 import 'package:paroles/repositories/player_repository.dart';
@@ -148,4 +150,16 @@ class FakeSavedWordsLocalRepository implements SavedWordsLocalRepository {
   Future<String?> read() async => content;
   @override
   Future<void> write(String content) async => this.content = content;
+}
+
+class FakeExportLocalRepository implements ExportLocalRepository {
+  String? content;
+  bool fails = false;
+
+  @override
+  Future<String> write(String name, String extension, String content) async {
+    if (fails) throw const FileSystemException('read only');
+    this.content = content;
+    return '/exports/$name.$extension';
+  }
 }

@@ -33,6 +33,7 @@ void main() {
       coverApiRepository: FakeCoverApiRepository(),
       coverLocalRepository: FakeCoverLocalRepository(),
       savedWordsLocalRepository: FakeSavedWordsLocalRepository(),
+      exportLocalRepository: FakeExportLocalRepository(),
     );
     await tester.pumpWidget(const ParolesApp());
     await tester.pump();

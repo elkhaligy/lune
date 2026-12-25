@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:paroles/app/paroles_app.dart';
 import 'package:paroles/app/service_locator.dart';
+import 'package:paroles/ui/shared/widgets/window_bar.dart';
 
 import '../fakes.dart';
 
@@ -32,8 +33,14 @@ void main() {
       coverApiRepository: FakeCoverApiRepository(),
       coverLocalRepository: FakeCoverLocalRepository(),
       savedWordsLocalRepository: FakeSavedWordsLocalRepository(),
+      exportLocalRepository: FakeExportLocalRepository(),
     );
-    await tester.pumpWidget(const ParolesApp());
+    await tester.pumpWidget(
+      ParolesApp(
+        windowBar: (songId, actions) =>
+            WindowBar(songId: songId, actions: actions),
+      ),
+    );
     await settle(tester);
   }
 
@@ -79,6 +86,26 @@ void main() {
     await settle(tester);
     expect(shownMeaning(tester), isNull);
     expect(player.played, [4]);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('shows saved words on a wall, and removes them', (tester) async {
+    await open(tester);
+    await tester.tapAt(firstWordOf(tester, 'one for every time'));
+    await settle(tester);
+    await tester.tap(find.text('Save word'));
+    await settle(tester);
+
+    await tester.tap(find.byTooltip('My words'));
+    await settle(tester);
+    expect(find.text('1 word from your songs'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close_rounded).last);
+    await settle(tester);
+    expect(find.text('0 words from your songs'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back to the song'));
+    await settle(tester);
+    expect(find.text('My words'), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 }

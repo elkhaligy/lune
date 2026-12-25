@@ -6,7 +6,10 @@ import 'package:paroles/ui/shared/widgets/window_buttons.dart';
 
 /// The app's own title bar: drag it to move, double click it to maximize.
 class WindowBar extends StatelessWidget {
-  const WindowBar({super.key, this.songId});
+  const WindowBar({super.key, this.songId, this.actions});
+
+  /// The screen's own buttons, before the window's.
+  final Widget? actions;
 
   /// The moon in the logo turns when this changes.
   final String? songId;
@@ -34,6 +37,8 @@ class WindowBar extends StatelessWidget {
               ),
             ),
           ),
+          ?actions,
+          const SizedBox(width: 10),
           WindowButtons(
             onMinimize: windowManager.minimize,
             onMaximize: _toggleMaximized,
