@@ -137,7 +137,7 @@ flowchart LR
     saved -- no --> find["Ask LRCLIB"] --> show --> translate["Add English"]
 ```
 
-While it plays, every frame moves the glow on the words. A slower timer, ten times a second, moves the progress bar and the current line.
+While it plays, every frame moves the glow and picks the current line. A slower timer, ten times a second, moves the progress bar and repeats a looped line.
 
 The rules for the code are in [`AGENTS.md`](AGENTS.md).
 

@@ -39,7 +39,7 @@ class _PlayerScreenBody extends StatefulWidget {
 
 class _PlayerScreenBodyState extends State<_PlayerScreenBody>
     with SingleTickerProviderStateMixin {
-  // Every frame, so the glow on the words slides.
+  // Every frame, so the glow slides and a new line is on time.
   late final Ticker _glowTicker = createTicker(
     (_) => context.read<LyricsBloc>().add(const LyricsGlowTicked()),
   );
