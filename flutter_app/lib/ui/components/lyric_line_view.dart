@@ -1,0 +1,137 @@
+import 'dart:math';
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../theme.dart';
+import 'sung_text.dart';
+
+const _instrumentalSymbol = '♪';
+
+/// One line of lyrics with its translation underneath.
+class LyricLineView extends StatefulWidget {
+  const LyricLineView({
+    super.key,
+    required this.text,
+    required this.translation,
+    required this.distance,
+    required this.progress,
+    required this.isSung,
+    required this.showsTranslation,
+    required this.onSelected,
+  });
+
+  final String text;
+  final String translation;
+
+  /// Lines between this one and the current one. Null when no line is current.
+  final int? distance;
+
+  /// How much of the current line has passed, from 0 to 1. Null on other lines.
+  final ValueListenable<double>? progress;
+
+  /// Whether the singer is past this line, or the song has no timing.
+  final bool isSung;
+
+  final bool showsTranslation;
+  final VoidCallback? onSelected;
+
+  @override
+  State<LyricLineView> createState() => _LyricLineViewState();
+}
+
+class _LyricLineViewState extends State<LyricLineView> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final distance = widget.distance;
+    final isCurrent = distance == 0;
+    final isClear = isCurrent || _isHovered || distance == null;
+    // Lines ahead have unlit letters, which already makes them faint.
+    final opacity = isClear
+        ? 1.0
+        : widget.isSung
+        ? max(.3, .72 - distance * .12)
+        : max(.55, 1 - distance * .09);
+    final blur = isClear ? 0.0 : min(max(distance - 1, 0) * .8, 2.5).toDouble();
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : AppMotion.line;
+    final text = widget.text.isEmpty ? _instrumentalSymbol : widget.text;
+    return Semantics(
+      button: widget.onSelected != null,
+      child: MouseRegion(
+        cursor: widget.onSelected == null
+            ? MouseCursor.defer
+            : SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _isHovered = true),
+        onExit: (_) => setState(() => _isHovered = false),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: widget.onSelected,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 13),
+            child: AnimatedOpacity(
+              opacity: opacity,
+              duration: duration,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: blur),
+                duration: duration,
+                builder: (context, sigma, child) => ImageFiltered(
+                  enabled: sigma > .05,
+                  imageFilter: ImageFilter.blur(
+                    sigmaX: sigma,
+                    sigmaY: sigma,
+                    tileMode: TileMode.decal,
+                  ),
+                  child: child,
+                ),
+                // Scaling only the drawing keeps every other line where it is.
+                child: AnimatedScale(
+                  scale: isClear && distance != null && !_isHovered ? 1 : .86,
+                  alignment: Alignment.centerLeft,
+                  duration: duration,
+                  curve: AppMotion.settle,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SungText(
+                        text: text,
+                        progress: widget.progress,
+                        isSung: widget.isSung,
+                      ),
+                      if (widget.translation.isNotEmpty)
+                        AnimatedOpacity(
+                          opacity: widget.showsTranslation || _isHovered
+                              ? 1
+                              : 0,
+                          duration: AppMotion.slow,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text(
+                              widget.translation,
+                              style: TextStyle(
+                                fontSize: isCurrent ? 21 : 19,
+                                height: 1.35,
+                                fontWeight: FontWeight.w500,
+                                fontVariations: const [
+                                  FontVariation('wght', 500),
+                                ],
+                                color: AppColors.translation,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
