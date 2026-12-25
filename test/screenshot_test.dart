@@ -102,12 +102,16 @@ void main() {
         coverApiRepository: FakeCoverApiRepository(bytes),
         coverLocalRepository: FakeCoverLocalRepository(),
         savedWordsLocalRepository: FakeSavedWordsLocalRepository(),
+        exportLocalRepository: FakeExportLocalRepository(),
       );
       final key = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
           key: key,
-          child: ParolesApp(windowBar: (songId) => WindowBar(songId: songId)),
+          child: ParolesApp(
+            windowBar: (songId, actions) =>
+                WindowBar(songId: songId, actions: actions),
+          ),
         ),
       );
       // Images decode outside the test's clock.

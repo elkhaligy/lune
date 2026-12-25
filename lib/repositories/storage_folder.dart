@@ -15,6 +15,13 @@ Directory defaultDataFolder() {
   return Directory(path.join(base, 'paroles'));
 }
 
+/// Where files made for the reader to open are put.
+Directory defaultExportFolder() {
+  final environment = Platform.environment;
+  final home = environment['HOME'] ?? environment['USERPROFILE'] ?? '.';
+  return Directory(path.join(home, 'Downloads'));
+}
+
 Directory defaultStorageFolder() {
   final environment = Platform.environment;
   final home = environment['HOME'] ?? environment['USERPROFILE'] ?? '.';

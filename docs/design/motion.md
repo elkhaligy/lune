@@ -19,6 +19,7 @@
 | Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
 | A line becomes current | Scales and sharpens; other lines keep their places |
 | Cover, play and pause | Shrinks a little while paused, leans toward the pointer |
+| My words | Pours out of the star button and goes back into it, the player blurring behind |
 | New song | The background cross-fades, the new cover comes forward as the old steps back, and the logo's moon turns once, as it does under the pointer |
 | The logo, always | A slow glow, painted apart so nothing else repaints |
 

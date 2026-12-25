@@ -29,7 +29,12 @@ class LyricsView extends StatefulWidget {
   });
 
   final Set<String> savedWords;
-  final void Function(String token, Offset position, bool pausesSong)?
+  final void Function(
+    String token,
+    Offset position,
+    bool pausesSong,
+    String line,
+  )?
   onWordTapped;
 
   final LyricsThinModel lyrics;
@@ -198,7 +203,15 @@ class _LyricsViewState extends State<LyricsView>
                                 : null,
                             showsTranslation: widget.showsTranslation,
                             savedWords: widget.savedWords,
-                            onWordTapped: widget.onWordTapped,
+                            onWordTapped: widget.onWordTapped == null
+                                ? null
+                                : (token, position, pausesSong) =>
+                                      widget.onWordTapped!(
+                                        token,
+                                        position,
+                                        pausesSong,
+                                        lines[index].text,
+                                      ),
                             onSelected: widget.lyrics.isTimed
                                 ? () {
                                     setState(() => _isFollowing = true);

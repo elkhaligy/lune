@@ -17,7 +17,9 @@ test:
 
 build:
 	# DESTDIR is for install: CMake would read it and put the bundle there.
-	env -u DESTDIR -u MAKEFLAGS flutter build linux --release
+	# The whole icon font: an incremental build can keep a stale subset of it,
+	# and icons added since then show as nothing.
+	env -u DESTDIR -u MAKEFLAGS flutter build linux --release --no-tree-shake-icons
 
 install: build
 	install -d "$(DESTDIR)$(LIB)" "$(DESTDIR)$(BIN)" "$(DESTDIR)$(SHARE)/applications"

@@ -23,6 +23,11 @@ final class NotFoundFailure extends AppFailure {
   const NotFoundFailure();
 }
 
+/// A file could not be written.
+final class StorageFailure extends AppFailure {
+  const StorageFailure();
+}
+
 final class UnknownFailure extends AppFailure {
   const UnknownFailure();
 }
