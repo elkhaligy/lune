@@ -56,6 +56,8 @@ class FakePlayerRepository implements PlayerRepository {
   PlayerTrackResponse? currentTrack = track;
   @override
   double positionSeconds = 0;
+  @override
+  double volume = .5;
   final played = <double>[];
   final skipped = <int>[];
 
@@ -65,6 +67,8 @@ class FakePlayerRepository implements PlayerRepository {
   void togglePlayback() => isPlaying = !isPlaying;
   @override
   void nextTrack() => skipped.add(1);
+  @override
+  void setVolume(double newVolume) => volume = newVolume;
   @override
   void previousTrack() => skipped.add(-1);
   @override

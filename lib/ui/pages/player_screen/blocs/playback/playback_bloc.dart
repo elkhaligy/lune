@@ -19,6 +19,7 @@ class PlaybackBloc extends Bloc<PlaybackEvent, PlaybackState> {
     on<PlaybackToggled>(_onToggled);
     on<PlaybackTrackSkipped>(_onTrackSkipped);
     on<PlaybackPositionSelected>(_onPositionSelected);
+    on<PlaybackVolumeChanged>(_onVolumeChanged);
     _playerSubscription = _playbackService.changes.listen(
       (_) => add(const PlaybackPlayerChanged()),
     );
@@ -47,6 +48,7 @@ class PlaybackBloc extends Bloc<PlaybackEvent, PlaybackState> {
         uiState: state.uiState.copyWith(
           isPlaying: playback.isPlaying,
           positionSeconds: playback.positionSeconds,
+          volume: playback.volume,
         ),
       ),
     );
@@ -94,6 +96,20 @@ class PlaybackBloc extends Bloc<PlaybackEvent, PlaybackState> {
   ) {
     _playbackService.playFrom(event.positionSeconds);
     _emitPosition(emit);
+  }
+
+  void _onVolumeChanged(
+    PlaybackVolumeChanged event,
+    Emitter<PlaybackState> emit,
+  ) {
+    _playbackService.changeVolume(event.change);
+    emit(
+      state.copyWith(
+        uiState: state.uiState.copyWith(
+          volume: _playbackService.buildPlayback().volume,
+        ),
+      ),
+    );
   }
 
   void _emitPosition(Emitter<PlaybackState> emit) => emit(

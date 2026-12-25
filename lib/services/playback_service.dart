@@ -25,6 +25,12 @@ class PlaybackService {
     track: _buildTrack(_playerRepository.currentTrack),
     isPlaying: _playerRepository.isPlaying,
     positionSeconds: _playerRepository.positionSeconds,
+    volume: _playerRepository.volume,
+  );
+
+  /// Louder for a positive change, quieter for a negative one.
+  void changeVolume(double change) => _playerRepository.setVolume(
+    (_playerRepository.volume + change).clamp(0.0, 1.0),
   );
 
   void togglePlayback() => _playerRepository.togglePlayback();

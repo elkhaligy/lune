@@ -6,12 +6,14 @@ class PlaybackThinModel extends Equatable {
     this.track,
     this.isPlaying = false,
     this.positionSeconds = 0,
+    this.volume = 0,
   });
 
   final TrackThinModel? track;
   final bool isPlaying;
   final double positionSeconds;
+  final double volume; // from 0 to 1
 
   @override
-  List<Object?> get props => [track, isPlaying, positionSeconds];
+  List<Object?> get props => [track, isPlaying, positionSeconds, volume];
 }

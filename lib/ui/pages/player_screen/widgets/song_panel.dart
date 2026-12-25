@@ -9,6 +9,7 @@ import 'package:paroles/ui/pages/player_screen/widgets/cover_art.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/line_controls.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/seek_bar.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/song_controls.dart';
+import 'package:paroles/ui/pages/player_screen/widgets/volume_ring.dart';
 import 'package:paroles/ui/pages/player_screen/widgets/word_sync_badge.dart';
 import 'package:paroles/ui/shared/theme/app_colors.dart';
 import 'package:paroles/ui/shared/theme/app_typography.dart';
@@ -43,7 +44,16 @@ class SongPanel extends StatelessWidget {
       children: [
         ConstrainedBox(
           constraints: BoxConstraints(maxWidth: coverSize.clamp(120, 640)),
-          child: CoverArt(cover: cover, isPlaying: isPlaying),
+          // Only this rebuilds as the volume moves.
+          child: BlocSelector<PlaybackBloc, PlaybackState, double>(
+            selector: (state) => state.uiState.volume,
+            builder: (context, volume) => VolumeRing(
+              volume: volume,
+              onChanged: (change) =>
+                  playbackBloc.add(PlaybackVolumeChanged(change)),
+              child: CoverArt(cover: cover, isPlaying: isPlaying),
+            ),
+          ),
         ),
         const SizedBox(height: 24),
         Text(
