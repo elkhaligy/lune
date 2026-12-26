@@ -18,8 +18,6 @@ import 'package:lune/ui/pages/player_screen/widgets/sync_button.dart';
 const _followAlignment = .4;
 // The list clips at its edges, so lines keep clear of them for their glow.
 const _glowRoom = 40.0;
-// Lines this near the current one are on screen, and are always drawn sampled.
-const _sampledLines = 6;
 
 /// The scrolling lyrics, which keep the current line in view.
 class LyricsView extends StatefulWidget {
@@ -247,17 +245,9 @@ class _LyricsViewState extends State<LyricsView> with TickerProviderStateMixin {
                           key: _keys[index],
                           child: ValueListenableBuilder(
                             valueListenable: _wave.shiftOf(index),
-                            // Sampled, so it can sit between pixels. At rest
-                            // too: drawn the other way a line lands a pixel
-                            // or two off, and jumps as it stops.
                             builder: (context, shift, child) =>
                                 Transform.translate(
                                   offset: Offset(0, shift),
-                                  filterQuality:
-                                      (index - (current ?? 0)).abs() <=
-                                          _sampledLines
-                                      ? FilterQuality.medium
-                                      : null,
                                   child: child,
                                 ),
                             // Painted apart, so one line moving leaves the

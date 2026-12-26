@@ -37,6 +37,10 @@ abstract final class AppMotion {
   );
   static const waveStep = Duration(milliseconds: 45);
 
+  /// Text moves in whole pixels, so a line creeping slower than this, a pixel
+  /// a frame, hops after it has seemed to settle.
+  static const slowestLinePerSecond = 60.0;
+
   /// A line growing as it becomes current, in time with the wave.
   static const wake = Duration(milliseconds: 600);
   static const waking = Cubic(.34, 1.15, .4, 1);

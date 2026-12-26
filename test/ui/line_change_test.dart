@@ -64,16 +64,6 @@ void main() {
     expect(moved[1], lessThan(moved[0] / 2));
 
     await tester.pumpAndSettle();
-    // A line at rest is drawn the same way as a moving one.
-    final transforms = tester.widgetList<Transform>(
-      find.ancestor(
-        of: find.byWidgetPredicate(
-          (widget) => widget is LyricLineView && widget.text.endsWith(' 6'),
-        ),
-        matching: find.byType(Transform),
-      ),
-    );
-    expect(transforms.map((t) => t.filterQuality), contains(isNotNull));
     expect(before[0] - topOf(5), closeTo(before[1] - topOf(10), 1));
   });
 }

@@ -14,7 +14,7 @@
 
 | Change | How |
 |---|---|
-| Following the song | A wave: each line sets off a moment after the one ahead of it, keeps its speed when interrupted, and is drawn between pixels |
+| Following the song | A wave: each line sets off a moment after the one ahead of it, keeps its speed when interrupted, and covers its last pixels one a frame |
 | Mouse wheel | A stiffer spring toward the summed steps |
 | Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
 | A line becomes current | Scales and sharpens; other lines keep their places |
@@ -33,7 +33,7 @@
 | A glow swells from letter to letter | It was drawn per letter. Draw one light and move it |
 | A glow or shadow ends in a hard edge | Something clips it. Let it fade out by itself |
 | A drawn shape has jagged edges on Linux | Impeller does not smooth paths. Use a glyph, a circle or a rounded box |
-| A line shifts a pixel or two as it stops | Its way of drawing changed at rest. Keep the same one moving and still |
+| A line shifts a pixel or two as it stops | Text moves in whole pixels, so a slow end hops. Do not creep, and do not change how it is drawn at rest |
 | The fill jitters once a second | The player's report snapped the clock. Ease small differences |
 
 ## Check

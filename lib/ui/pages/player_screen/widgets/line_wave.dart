@@ -7,9 +7,8 @@ import 'package:lune/ui/shared/theme/app_motion.dart';
 // Lines this far down the wave set off together.
 const _longestWaveSteps = 7;
 const _stepSeconds = .004;
-// Nearer and slower than this, a line has arrived.
-const _restPixels = .4;
-const _restPixelsPerSecond = 15.0;
+// This near, a line that has slowed down covers the rest at an even speed.
+const _lastPixels = 12.0;
 
 /// How far each line is from its place while the lyrics follow the song.
 class LineWave {
@@ -73,11 +72,17 @@ class _Line {
         continue;
       }
       speed += (-spring.stiffness * at - spring.damping * speed) * step;
-      at += speed * step;
-    }
-    if (at.abs() < _restPixels && speed.abs() < _restPixelsPerSecond) {
-      at = 0;
-      speed = 0;
+      const slowest = AppMotion.slowestLinePerSecond;
+      if (at.abs() > _lastPixels || speed.abs() > slowest) {
+        at += speed * step;
+      } else if (at.abs() > slowest * step) {
+        speed = -at.sign * slowest;
+        at += speed * step;
+      } else {
+        at = 0;
+        speed = 0;
+        break;
+      }
     }
     shift.value = at;
   }
