@@ -22,25 +22,13 @@ Lune shows the lyrics of the song playing in Spotify, in time with the music, wi
 
 ## Features
 
+- **Moves smoothly.** The lyrics flow from line to line in a soft wave.
 - **Lights up the words.** Each word glows as it is sung, using word timing where the lyrics have it.
 - **Translates every line.** Keep the English visible, or hide it and guess first.
 - **Repeats what you missed.** Loop a line, step between lines, or click one to hear it.
 - **Takes its look from the song.** The window is painted from the album cover.
 - **Remembers your songs.** Lyrics and translations you have seen load from your computer.
 - **Needs no account.** There is no login and no API key.
-
-## How it moves
-
-Smooth motion is part of the app, and it follows a few rules:
-
-- **Start fast, land softly.** The lyrics ride a spring that settles without a bump.
-- **Nothing jumps.** What changes moves, fills or fades.
-- **One change, one movement.** Size, place and light move together.
-- **A wave, not a block.** Each line sets off 45 ms after the one ahead of it.
-- **Letters never wobble.** A moving line is drawn as a picture, so it can sit between pixels.
-- **Reduced motion is respected.**
-
-The [website](https://elkhaligy.github.io/lune/#motion) lets you feel the difference. The details are in [docs/design/motion.md](docs/design/motion.md).
 
 ## Install
 
