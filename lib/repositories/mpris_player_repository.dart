@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:dbus/dbus.dart';
 
@@ -62,6 +63,8 @@ class MprisPlayerRepository implements PlayerRepository {
   @override
   Stream<void> get changes => _changes.stream;
 
+  @override
+  Future<Uint8List?> readCover(String coverUrl) async => null;
   @override
   void togglePlayback() {
     if (!isRunning) return;

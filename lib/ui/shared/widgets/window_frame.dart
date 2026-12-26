@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -11,7 +13,9 @@ class WindowFrame extends StatefulWidget {
 }
 
 class _WindowFrameState extends State<WindowFrame> with WindowListener {
-  static const _cornerRadius = 18.0;
+  // Only the Linux window is see-through behind its corners. Elsewhere they
+  // would show black, and Windows 11 rounds windows itself.
+  static final _cornerRadius = Platform.isLinux ? 18.0 : 0.0;
   bool _isMaximized = false;
 
   @override

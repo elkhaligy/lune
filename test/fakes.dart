@@ -67,6 +67,8 @@ class FakePlayerRepository implements PlayerRepository {
   @override
   Stream<void> get changes => controller.stream;
   @override
+  Future<Uint8List?> readCover(String coverUrl) async => null;
+  @override
   void togglePlayback() => isPlaying = !isPlaying;
   @override
   void nextTrack() => skipped.add(1);
