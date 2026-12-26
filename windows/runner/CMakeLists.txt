@@ -21,6 +21,9 @@ add_executable(${BINARY_NAME} WIN32
 # that need different build settings.
 apply_standard_settings(${BINARY_NAME})
 
+# Under C++17, C++/WinRT reaches for coroutine headers the compiler now rejects.
+target_compile_features(${BINARY_NAME} PRIVATE cxx_std_20)
+
 # C++/WinRT reports errors by throwing, which the standard settings turn off.
 get_target_property(RUNNER_DEFINITIONS ${BINARY_NAME} COMPILE_DEFINITIONS)
 list(REMOVE_ITEM RUNNER_DEFINITIONS "_HAS_EXCEPTIONS=0")
