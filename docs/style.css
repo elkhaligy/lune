@@ -89,14 +89,6 @@ h1 .marked { padding: 0 .08em; color: var(--ink); background: linear-gradient(va
 .motion { padding: 6rem 5vw 8rem; }
 .motion h2 { font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1; letter-spacing: -.04em; }
 .intro { max-width: 34rem; margin-top: 1rem; color: var(--soft); font-size: 1.25rem; }
-.stage { margin-top: 2.5rem; padding: 1.5rem; border-radius: 2rem; background: var(--ink); }
-.switch { display: flex; flex-wrap: wrap; gap: .6rem; }
-.switch button { padding: .35rem 1.1rem; border: 2px solid var(--violet); border-radius: 99px; background: none; font-weight: 800; }
-.switch [aria-pressed="true"] { background: var(--violet); color: var(--ink); }
-.switch #next { border-color: var(--soft); }
-.rail { position: relative; height: 22rem; margin: 1rem 0 0; padding: 0; overflow: hidden; list-style: none; mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent); }
-.rail li { position: absolute; top: 0; left: .5rem; font-size: clamp(1.25rem, 4.6vw, 2.4rem); font-weight: 800; white-space: nowrap; color: rgb(246 241 255 / .28); transform-origin: left; transition: color .5s, scale .6s cubic-bezier(.34, 1.15, .4, 1); scale: .86; will-change: transform; }
-.rail li.now { color: var(--paper); scale: 1; }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
 .principles li { padding: 1.25rem 1.4rem; border-radius: 1.2rem; border: 1px solid rgb(255 255 255 / .14); background: rgb(21 16 46 / .7); color: var(--soft); }
 .principles b { display: block; margin-bottom: .35rem; color: var(--paper); }
