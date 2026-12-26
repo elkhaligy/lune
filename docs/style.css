@@ -86,6 +86,13 @@ h1 .marked { padding: 0 .08em; color: var(--ink); background: linear-gradient(va
 .note.one { left: 4vw; top: 5rem; rotate: -5deg; }
 .note.two { right: 5vw; bottom: 4.5rem; rotate: 4deg; background: var(--mint); }
 
+.motion { padding: 6rem 5vw 8rem; }
+.motion h2 { font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1; letter-spacing: -.04em; }
+.intro { max-width: 34rem; margin-top: 1rem; color: var(--soft); font-size: 1.25rem; }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.principles li { padding: 1.25rem 1.4rem; border-radius: 1.2rem; border: 1px solid rgb(255 255 255 / .14); background: rgb(21 16 46 / .7); color: var(--soft); }
+.principles b { display: block; margin-bottom: .35rem; color: var(--paper); }
+
 .ribbon { rotate: -3deg; margin: 2rem -3vw; overflow: hidden; background: var(--sun); color: var(--ink); font-size: 2.4rem; font-weight: 800; padding: .8rem 0; white-space: nowrap; }
 .ribbon p { display: inline-block; animation: slide 22s linear infinite; }
 @keyframes slide { to { transform: translateX(-50%); } }
@@ -114,6 +121,7 @@ footer { padding: 2rem 6vw 3rem; background: var(--ink); font-size: .95rem; }
   .card { position: static; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
   .note { display: none; }
   .know dl { grid-template-columns: 1fr; }
+  .principles { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { animation: none !important; transition: none !important; }

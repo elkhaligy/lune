@@ -23,6 +23,7 @@ const STOPS = {
   "#sing": () => ({ x: .86, y: .2, scale: .45, phase: .55, alpha: .9 }),
   "#how": () => ({ x: .9, y: .14, scale: .32, phase: .75, alpha: .8 }),
   ".shot": () => ({ x: .08, y: .8, scale: .5, phase: .85, alpha: .7 }),
+  "#motion": () => ({ x: .93, y: .14, scale: .28, phase: .92, alpha: .7 }),
   "#install": () => ({ x: .5, y: .5, scale: 1.45, phase: 1, alpha: .22 }),
 };
 const moon = { ...STOPS["#top"]() };
