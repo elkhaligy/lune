@@ -34,6 +34,7 @@
 | A glow or shadow ends in a hard edge | Something clips it. Let it fade out by itself |
 | A drawn shape has jagged edges on Linux | Impeller does not smooth paths. Use a glyph, a circle or a rounded box |
 | A line shifts a pixel or two as it stops | Text moves in whole pixels, so a slow end hops. Do not creep, and do not change how it is drawn at rest |
+| Letters are spaced unevenly or crawl in scaled text | Glyphs are rounded to pixels one by one. Scale a picture of the text (`ScaledPicture`) |
 | The fill jitters once a second | The player's report snapped the clock. Ease small differences |
 
 ## Check

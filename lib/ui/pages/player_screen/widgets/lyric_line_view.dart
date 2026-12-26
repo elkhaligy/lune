@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/pages/player_screen/widgets/scaled_picture.dart';
 import 'package:lune/ui/pages/player_screen/widgets/sung_text.dart';
 
 const _instrumentalSymbol = '♪';
@@ -103,38 +104,50 @@ class _LyricLineViewState extends State<LyricLineView> {
                       ? duration
                       : AppMotion.wake,
                   curve: AppMotion.waking,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SungText(
-                        text: text,
-                        progress: widget.progress,
-                        isSung: widget.isSung,
-                        savedWords: widget.savedWords,
-                        onWordTapped: widget.onWordTapped,
-                        // A click on the line being sung picks a word. Other
-                        // lines keep their click for playing from there.
-                        tapsWords: isCurrent,
-                        onMissedWords: widget.onSelected,
-                      ),
-                      // A translation can arrive after its line: it makes room
-                      // and fades in. One that is there from the start is
-                      // simply there.
-                      AnimatedSwitcher(
-                        duration: duration,
-                        switchInCurve: AppMotion.settle,
-                        transitionBuilder: (child, arrival) => SizeTransition(
-                          sizeFactor: arrival,
-                          alignment: Alignment.topLeft,
-                          child: FadeTransition(opacity: arrival, child: child),
+                  child: ScaledPicture(
+                    isFullSize: isCurrent,
+                    content: (
+                      widget.isSung,
+                      widget.showsTranslation || _isHovered,
+                      widget.translation,
+                      widget.savedWords.join(' '),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SungText(
+                          text: text,
+                          progress: widget.progress,
+                          isSung: widget.isSung,
+                          savedWords: widget.savedWords,
+                          onWordTapped: widget.onWordTapped,
+                          // A click on the line being sung picks a word. Other
+                          // lines keep their click for playing from there.
+                          tapsWords: isCurrent,
+                          onMissedWords: widget.onSelected,
                         ),
-                        layoutBuilder: (current, previous) =>
-                            Stack(children: [...previous, ?current]),
-                        child: widget.translation.isEmpty
-                            ? const SizedBox(width: double.infinity)
-                            : _translation(),
-                      ),
-                    ],
+                        // A translation can arrive after its line: it makes room
+                        // and fades in. One that is there from the start is
+                        // simply there.
+                        AnimatedSwitcher(
+                          duration: duration,
+                          switchInCurve: AppMotion.settle,
+                          transitionBuilder: (child, arrival) => SizeTransition(
+                            sizeFactor: arrival,
+                            alignment: Alignment.topLeft,
+                            child: FadeTransition(
+                              opacity: arrival,
+                              child: child,
+                            ),
+                          ),
+                          layoutBuilder: (current, previous) =>
+                              Stack(children: [...previous, ?current]),
+                          child: widget.translation.isEmpty
+                              ? const SizedBox(width: double.infinity)
+                              : _translation(),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
