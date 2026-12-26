@@ -5,7 +5,9 @@ abstract final class AppMotion {
   static const slow = Duration(milliseconds: 300);
   static const line = Duration(milliseconds: 500);
   static const cover = Duration(milliseconds: 700);
-  static const turn = Duration(seconds: 70);
+
+  /// Once around the paths the background's colours drift on.
+  static const drift = Duration(seconds: 60);
 
   /// One turn of a record, at 33 a minute.
   static const spin = Duration(milliseconds: 1800);

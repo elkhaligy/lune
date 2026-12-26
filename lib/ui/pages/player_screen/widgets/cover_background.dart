@@ -5,8 +5,11 @@ import 'package:flutter/material.dart';
 
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/pages/player_screen/widgets/cover_palette.dart';
+import 'package:lune/ui/pages/player_screen/widgets/grain.dart';
+import 'package:lune/ui/pages/player_screen/widgets/liquid_painter.dart';
 
-/// The cover itself, melted into slowly turning fields of colour.
+/// The cover's colours, adrift like liquid.
 class CoverBackground extends StatefulWidget {
   const CoverBackground({super.key, required this.cover});
   final Uint8List? cover;
@@ -17,79 +20,78 @@ class CoverBackground extends StatefulWidget {
 
 class _CoverBackgroundState extends State<CoverBackground>
     with SingleTickerProviderStateMixin {
-  late final _turn = AnimationController(vsync: this, duration: AppMotion.turn);
-  ui.Image? _melted;
+  late final _drift = AnimationController(
+    vsync: this,
+    duration: AppMotion.drift,
+  );
+  List<Color>? _colors;
+  ui.Image? _grain;
 
   @override
   void initState() {
     super.initState();
-    _melt();
+    _pickColors();
+    makeGrain().then((grain) {
+      if (!mounted) return grain.dispose();
+      setState(() => _grain = grain);
+    });
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    MediaQuery.disableAnimationsOf(context) ? _turn.stop() : _turn.repeat();
+    MediaQuery.disableAnimationsOf(context) ? _drift.stop() : _drift.repeat();
   }
 
   @override
   void didUpdateWidget(CoverBackground old) {
     super.didUpdateWidget(old);
-    if (old.cover != widget.cover) _melt();
+    if (old.cover != widget.cover) _pickColors();
   }
 
-  /// Blurred once per song, so turning it costs next to nothing.
-  Future<void> _melt() async {
+  Future<void> _pickColors() async {
     final cover = widget.cover;
-    ui.Image? melted;
+    List<Color>? colors;
     if (cover != null) {
       try {
-        melted = await meltCover(cover);
+        colors = await coverPalette(cover);
       } on Exception {
-        melted = null; // not a readable image
+        colors = null; // not a readable image
       }
     }
-    if (!mounted || cover != widget.cover) return melted?.dispose();
-    setState(() => _melted = melted);
+    if (!mounted || cover != widget.cover) return;
+    setState(() => _colors = colors);
   }
 
   @override
   void dispose() {
-    _turn.dispose();
+    _drift.dispose();
+    _grain?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = _colors;
     return Stack(
       fit: StackFit.expand,
       children: [
         const ColoredBox(color: AppColors.night),
         AnimatedSwitcher(
           duration: AppMotion.cover,
-          child: _melted == null
+          child: colors == null
               ? const SizedBox.expand()
-              : LayoutBuilder(
-                  key: ObjectKey(_melted),
-                  builder: (context, box) {
-                    // A square this wide covers the window at every angle.
-                    final side = box.biggest.longestSide * 1.5;
-                    return ClipRect(
-                      child: OverflowBox(
-                        maxWidth: side,
-                        maxHeight: side,
-                        child: RotationTransition(
-                          turns: _turn,
-                          child: RawImage(
-                            image: _melted,
-                            width: side,
-                            height: side,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+              // Painted apart, so the drifting repaints nothing else.
+              : RepaintBoundary(
+                  key: ObjectKey(colors),
+                  child: CustomPaint(
+                    size: Size.infinite,
+                    painter: LiquidPainter(
+                      colors: colors,
+                      drift: _drift,
+                      grain: _grain,
+                    ),
+                  ),
                 ),
         ),
         const DecoratedBox(
@@ -104,49 +106,4 @@ class _CoverBackgroundState extends State<CoverBackground>
       ],
     );
   }
-}
-
-Future<ui.Image> meltCover(Uint8List bytes) async {
-  const size = 256.0;
-  final codec = await ui.instantiateImageCodec(bytes, targetWidth: 64);
-  final cover = (await codec.getNextFrame()).image;
-  final recorder = ui.PictureRecorder();
-  const saturation = 1.9, brightness = .78;
-  const red = .2126, green = .7152, blue = .0722;
-  const keep = saturation, mix = 1 - saturation;
-  Canvas(recorder).drawImageRect(
-    cover,
-    Rect.fromLTWH(0, 0, cover.width.toDouble(), cover.height.toDouble()),
-    const Rect.fromLTWH(0, 0, size, size),
-    Paint()
-      ..filterQuality = FilterQuality.medium
-      ..imageFilter = ui.ImageFilter.blur(
-        sigmaX: 24,
-        sigmaY: 24,
-        tileMode: TileMode.mirror,
-      )
-      ..colorFilter = const ColorFilter.matrix([
-        (mix * red + keep) * brightness,
-        mix * green * brightness,
-        mix * blue * brightness,
-        0,
-        0, //
-        mix * red * brightness,
-        (mix * green + keep) * brightness,
-        mix * blue * brightness,
-        0,
-        0, //
-        mix * red * brightness,
-        mix * green * brightness,
-        (mix * blue + keep) * brightness,
-        0,
-        0, //
-        0, 0, 0, 1, 0,
-      ]),
-  );
-  final picture = recorder.endRecording();
-  final melted = await picture.toImage(size.toInt(), size.toInt());
-  picture.dispose();
-  cover.dispose();
-  return melted;
 }
