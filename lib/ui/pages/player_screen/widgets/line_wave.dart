@@ -7,14 +7,18 @@ import 'package:lune/ui/shared/theme/app_motion.dart';
 // Lines this far down the wave set off together.
 const _longestWaveSteps = 7;
 const _stepSeconds = .004;
-// This near, a line that has slowed down covers the rest at an even speed.
-const _lastPixels = 12.0;
+// Nearer and slower than this, a line has arrived: too little to be seen.
+const _restPixels = .05;
+const _restPixelsPerSecond = 2.0;
 
 /// How far each line is from its place while the lyrics follow the song.
 class LineWave {
   final _lines = <_Line>[];
 
   ValueListenable<double> shiftOf(int index) => _lines[index].shift;
+
+  /// Changes only as a line sets off and arrives.
+  ValueListenable<bool> isMoving(int index) => _lines[index].isMoving;
 
   void resize(int count) {
     while (_lines.length < count) {
@@ -36,6 +40,7 @@ class LineWave {
             1000;
       }
       line.shift.value += distance;
+      line.isMoving.value = line.shift.value != 0;
     }
   }
 
@@ -53,12 +58,14 @@ class LineWave {
   void dispose() {
     for (final line in _lines) {
       line.shift.dispose();
+      line.isMoving.dispose();
     }
   }
 }
 
 class _Line {
   final shift = ValueNotifier<double>(0);
+  final isMoving = ValueNotifier(false);
   double speed = 0;
   double waitSeconds = 0;
 
@@ -72,17 +79,12 @@ class _Line {
         continue;
       }
       speed += (-spring.stiffness * at - spring.damping * speed) * step;
-      const slowest = AppMotion.slowestLinePerSecond;
-      if (at.abs() > _lastPixels || speed.abs() > slowest) {
-        at += speed * step;
-      } else if (at.abs() > slowest * step) {
-        speed = -at.sign * slowest;
-        at += speed * step;
-      } else {
-        at = 0;
-        speed = 0;
-        break;
-      }
+      at += speed * step;
+    }
+    if (at.abs() < _restPixels && speed.abs() < _restPixelsPerSecond) {
+      at = 0;
+      speed = 0;
+      isMoving.value = false;
     }
     shift.value = at;
   }

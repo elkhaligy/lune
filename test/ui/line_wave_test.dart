@@ -2,24 +2,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lune/ui/pages/player_screen/widgets/line_wave.dart';
 
 void main() {
-  test('a line ends at a pixel a frame, without creeping', () {
+  test('a line slows all the way into its place', () {
     for (final distance in [180.0, -180.0]) {
       final wave = LineWave()
         ..resize(1)
         ..push(distance, 0);
       final shift = wave.shiftOf(0);
+      final steps = <double>[];
       var last = shift.value;
-      var frames = 0;
       while (wave.advance(const Duration(microseconds: 16667))) {
-        // Near the end, every frame but the landing moves about a pixel.
-        if (shift.value.abs() < 8) {
-          expect((shift.value - last).abs(), greaterThan(.95));
-        }
+        steps.add((shift.value - last).abs());
         last = shift.value;
-        frames++;
       }
       expect(shift.value, 0);
-      expect(frames, lessThan(90));
+      expect(wave.isMoving(0).value, isFalse);
+      expect(steps.length, lessThan(120));
+      // No dead stop: the last steps are too small to see.
+      expect(steps.sublist(steps.length - 5), everyElement(lessThan(.15)));
     }
   });
 }

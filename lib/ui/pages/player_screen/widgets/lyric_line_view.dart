@@ -10,6 +10,7 @@ import 'package:lune/ui/pages/player_screen/widgets/scaled_picture.dart';
 import 'package:lune/ui/pages/player_screen/widgets/sung_text.dart';
 
 const _instrumentalSymbol = '♪';
+final _still = ValueNotifier(false);
 
 /// One line of lyrics with its translation underneath.
 class LyricLineView extends StatefulWidget {
@@ -24,7 +25,11 @@ class LyricLineView extends StatefulWidget {
     required this.onSelected,
     this.savedWords = const {},
     this.onWordTapped,
+    this.isMoving,
   });
+
+  /// Whether the line is on its way to its place.
+  final ValueListenable<bool>? isMoving;
 
   final Set<String> savedWords;
   final void Function(String token, Offset position, bool pausesSong)?
@@ -104,13 +109,18 @@ class _LyricLineViewState extends State<LyricLineView> {
                       ? duration
                       : AppMotion.wake,
                   curve: AppMotion.waking,
-                  child: ScaledPicture(
-                    isFullSize: isCurrent,
-                    content: (
-                      widget.isSung,
-                      widget.showsTranslation || _isHovered,
-                      widget.translation,
-                      widget.savedWords.join(' '),
+                  child: ValueListenableBuilder(
+                    valueListenable: widget.isMoving ?? _still,
+                    builder: (context, isMoving, child) => ScaledPicture(
+                      isFullSize: isCurrent,
+                      isMoving: isMoving,
+                      content: (
+                        widget.isSung,
+                        widget.showsTranslation || _isHovered,
+                        widget.translation,
+                        widget.savedWords.join(' '),
+                      ),
+                      child: child!,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

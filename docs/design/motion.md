@@ -14,7 +14,7 @@
 
 | Change | How |
 |---|---|
-| Following the song | A wave: each line sets off a moment after the one ahead of it, keeps its speed when interrupted, and covers its last pixels one a frame |
+| Following the song | A wave: each line sets off a moment after the one ahead of it, keeps its speed when interrupted, and lands softly: lines travel as pictures, which can sit between pixels |
 | Mouse wheel | A stiffer spring toward the summed steps |
 | Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
 | A line becomes current | Scales and sharpens; other lines keep their places |
@@ -33,7 +33,7 @@
 | A glow swells from letter to letter | It was drawn per letter. Draw one light and move it |
 | A glow or shadow ends in a hard edge | Something clips it. Let it fade out by itself |
 | A drawn shape has jagged edges on Linux | Impeller does not smooth paths. Use a glyph, a circle or a rounded box |
-| A line shifts a pixel or two as it stops | Text moves in whole pixels, so a slow end hops. Do not creep, and do not change how it is drawn at rest |
+| A line hops or stops dead as it lands | Text moves in whole pixels. Move a picture of it, and switch to text once still, on a whole pixel |
 | Letters are spaced unevenly or crawl in scaled text | Glyphs are rounded to pixels one by one. Scale a picture of the text (`ScaledPicture`) |
 | The fill jitters once a second | The player's report snapped the clock. Ease small differences |
 

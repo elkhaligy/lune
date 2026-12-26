@@ -127,10 +127,15 @@ class _LyricsViewState extends State<LyricsView> with TickerProviderStateMixin {
     final line = index == null ? null : _keys[index].currentContext;
     if (line == null) return null;
     final object = line.findRenderObject()!;
-    return RenderAbstractViewport.of(object)
+    var target = RenderAbstractViewport.of(object)
         .getOffsetToReveal(object, _followAlignment)
-        .offset
-        .clamp(0.0, _scroll.position.maxScrollExtent);
+        .offset;
+    // Land the line on a whole pixel, where its picture and its text agree.
+    final pixels = MediaQuery.devicePixelRatioOf(context);
+    final top = (object as RenderBox).localToGlobal(Offset.zero).dy;
+    final landing = (top + _scroll.offset - target) * pixels;
+    target += (landing - landing.roundToDouble()) / pixels;
+    return target.clamp(0.0, _scroll.position.maxScrollExtent);
   }
 
   /// Keeps the current line still while the lines around it grow. A spring
@@ -254,6 +259,7 @@ class _LyricsViewState extends State<LyricsView> with TickerProviderStateMixin {
                             // rest alone.
                             child: RepaintBoundary(
                               child: LyricLineView(
+                                isMoving: _wave.isMoving(index),
                                 text: lines[index].text,
                                 translation: lines[index].translation,
                                 // Before the first line, everything is still ahead.
