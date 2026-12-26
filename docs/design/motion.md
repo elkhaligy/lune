@@ -23,6 +23,7 @@
 | Play and pause | The button is a moon: it glows while playing, a shadow leaves a crescent while paused, and one symbol grows out of the other |
 | A translation arriving | Its line makes room and it fades in, the current line staying in view |
 | Skipping a song | The shadow crosses the button toward the side pressed |
+| The background, always | Four fields of the cover's colours, each on its own path, looping without a jump |
 | New song | The background cross-fades, the new cover comes forward as the old steps back, and the logo's moon turns once, as it does under the pointer |
 | The logo, always | A slow glow, painted apart so nothing else repaints |
 

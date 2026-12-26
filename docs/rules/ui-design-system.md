@@ -1,6 +1,6 @@
 # Design System
 
-- **The window is painted from the cover.** The cover is blurred, darkened and turned slowly behind everything, so anything on top is white or see-through white.
+- **The window is painted from the cover.** Its colours drift slowly behind everything, darkened at the sides, so anything on top is white or see-through white.
 - **No other accent colours** inside the window. The eclipse's colours belong to the app icon only.
 - **One winner**: the line being sung. Everything else is smaller and quieter.
 - **Glass, not boxes**: a control group sits in a capsule of faint white. No cards, lines or borders for their own sake.
