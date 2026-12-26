@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
+import 'package:lune/ui/pages/player_screen/widgets/scaled_picture.dart';
 import 'package:lune/ui/pages/player_screen/widgets/sung_text.dart';
 
 const _instrumentalSymbol = '♪';
+final _still = ValueNotifier(false);
 
 /// One line of lyrics with its translation underneath.
 class LyricLineView extends StatefulWidget {
@@ -23,7 +25,11 @@ class LyricLineView extends StatefulWidget {
     required this.onSelected,
     this.savedWords = const {},
     this.onWordTapped,
+    this.isMoving,
   });
+
+  /// Whether the line is on its way to its place.
+  final ValueListenable<bool>? isMoving;
 
   final Set<String> savedWords;
   final void Function(String token, Offset position, bool pausesSong)?
@@ -50,7 +56,6 @@ class LyricLineView extends StatefulWidget {
 
 class _LyricLineViewState extends State<LyricLineView> {
   bool _isHovered = false;
-
   @override
   Widget build(BuildContext context) {
     final distance = widget.distance;
@@ -100,45 +105,59 @@ class _LyricLineViewState extends State<LyricLineView> {
                   // Only the line being sung is large: pointing changes no sizes.
                   scale: isCurrent ? 1 : .86,
                   alignment: Alignment.centerLeft,
-                  duration: duration,
-                  curve: AppMotion.settle,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SungText(
-                        text: text,
-                        progress: widget.progress,
-                        isSung: widget.isSung,
-                        savedWords: widget.savedWords,
-                        onWordTapped: widget.onWordTapped,
-                        // A click on the line being sung picks a word. Other
-                        // lines keep their click for playing from there.
-                        tapsWords: isCurrent,
-                        onMissedWords: widget.onSelected,
+                  duration: duration == Duration.zero
+                      ? duration
+                      : AppMotion.wake,
+                  curve: AppMotion.waking,
+                  child: ValueListenableBuilder(
+                    valueListenable: widget.isMoving ?? _still,
+                    builder: (context, isMoving, child) => ScaledPicture(
+                      isFullSize: isCurrent,
+                      isMoving: isMoving,
+                      content: (
+                        widget.isSung,
+                        widget.showsTranslation || _isHovered,
+                        widget.translation,
+                        widget.savedWords.join(' '),
                       ),
-                      if (widget.translation.isNotEmpty)
-                        AnimatedOpacity(
-                          opacity: widget.showsTranslation || _isHovered
-                              ? 1
-                              : 0,
-                          duration: AppMotion.slow,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(
-                              widget.translation,
-                              style: TextStyle(
-                                fontSize: isCurrent ? 21 : 19,
-                                height: 1.35,
-                                fontWeight: FontWeight.w500,
-                                fontVariations: const [
-                                  FontVariation('wght', 500),
-                                ],
-                                color: AppColors.translation,
-                              ),
+                      child: child!,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SungText(
+                          text: text,
+                          progress: widget.progress,
+                          isSung: widget.isSung,
+                          savedWords: widget.savedWords,
+                          onWordTapped: widget.onWordTapped,
+                          // A click on the line being sung picks a word. Other
+                          // lines keep their click for playing from there.
+                          tapsWords: isCurrent,
+                          onMissedWords: widget.onSelected,
+                        ),
+                        // A translation can arrive after its line: it makes room
+                        // and fades in. One that is there from the start is
+                        // simply there.
+                        AnimatedSwitcher(
+                          duration: duration,
+                          switchInCurve: AppMotion.settle,
+                          transitionBuilder: (child, arrival) => SizeTransition(
+                            sizeFactor: arrival,
+                            alignment: Alignment.topLeft,
+                            child: FadeTransition(
+                              opacity: arrival,
+                              child: child,
                             ),
                           ),
+                          layoutBuilder: (current, previous) =>
+                              Stack(children: [...previous, ?current]),
+                          child: widget.translation.isEmpty
+                              ? const SizedBox(width: double.infinity)
+                              : _translation(),
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -148,4 +167,27 @@ class _LyricLineViewState extends State<LyricLineView> {
       ),
     );
   }
+
+  // One size: it grows with its line, so nothing around it has to move.
+  Widget _translation() => SizedBox(
+    key: const ValueKey('translation'),
+    width: double.infinity,
+    child: AnimatedOpacity(
+      opacity: widget.showsTranslation || _isHovered ? 1 : 0,
+      duration: AppMotion.slow,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(
+          widget.translation,
+          style: TextStyle(
+            fontSize: 21,
+            height: 1.35,
+            fontWeight: FontWeight.w500,
+            fontVariations: const [FontVariation('wght', 500)],
+            color: AppColors.translation,
+          ),
+        ),
+      ),
+    ),
+  );
 }

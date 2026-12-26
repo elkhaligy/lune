@@ -28,14 +28,20 @@ abstract final class AppMotion {
   static const easeOut = Curves.easeOut;
   static const breath = Curves.easeInOut;
 
-  // Critically damped: they start fast and settle without bouncing.
-  /// Following the song, slow enough to read along.
-  static final follow = SpringDescription.withDampingRatio(
+  /// Following the song: each line sets off [waveStep] after the one ahead of
+  /// it, and eases into place. Any overshoot a reader can see reads as a shift.
+  static final wave = SpringDescription.withDampingRatio(
     mass: 1,
-    stiffness: 55,
+    stiffness: 70,
+    ratio: .92,
   );
+  static const waveStep = Duration(milliseconds: 45);
 
-  /// Answering the mouse wheel.
+  /// A line growing as it becomes current, in time with the wave.
+  static const wake = Duration(milliseconds: 600);
+  static const waking = Cubic(.34, 1.15, .4, 1);
+
+  /// Answering the mouse wheel: critically damped, so it never bounces.
   static final wheel = SpringDescription.withDampingRatio(
     mass: 1,
     stiffness: 220,
