@@ -29,11 +29,11 @@ abstract final class AppMotion {
   static const breath = Curves.easeInOut;
 
   /// Following the song: each line sets off [waveStep] after the one ahead of
-  /// it, and eases into place with the barest overshoot.
+  /// it, and eases into place. Any overshoot a reader can see reads as a shift.
   static final wave = SpringDescription.withDampingRatio(
     mass: 1,
     stiffness: 70,
-    ratio: .82,
+    ratio: .92,
   );
   static const waveStep = Duration(milliseconds: 45);
 

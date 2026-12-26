@@ -4,7 +4,7 @@
 
 ## Principles
 
-1. **Starts fast, settles softly.** No ease-in on arrival and no visible bounce: the wave overshoots by a hair.
+1. **Starts fast, settles softly.** No ease-in on arrival and no visible bounce or overshoot.
 2. **Nothing jumps.** What changes moves, fills or fades from old to new.
 3. **One change, one movement**, on one clock.
 4. **Motion explains.** It shows where the voice is or where a thing came from.
@@ -33,6 +33,7 @@
 | A glow swells from letter to letter | It was drawn per letter. Draw one light and move it |
 | A glow or shadow ends in a hard edge | Something clips it. Let it fade out by itself |
 | A drawn shape has jagged edges on Linux | Impeller does not smooth paths. Use a glyph, a circle or a rounded box |
+| A line shifts a pixel or two as it stops | Its way of drawing changed at rest. Keep the same one moving and still |
 | The fill jitters once a second | The player's report snapped the clock. Ease small differences |
 
 ## Check
