@@ -17,11 +17,12 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byTooltip('Previous song'));
-    await tester.tap(find.byTooltip('Play'));
-    await tester.tap(find.byTooltip('Next song'));
+    await tester.tap(find.bySemanticsLabel('Previous song'));
+    await tester.tap(find.bySemanticsLabel('Play'));
+    await tester.tap(find.bySemanticsLabel('Next song'));
     // A paused moon holds still once the shadow has passed.
     await tester.pumpAndSettle();
     expect(pressed, ['previous', 'play', 'next']);
+    expect(find.byType(Tooltip), findsNothing);
   });
 }
