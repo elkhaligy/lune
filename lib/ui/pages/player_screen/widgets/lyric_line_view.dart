@@ -50,7 +50,6 @@ class LyricLineView extends StatefulWidget {
 
 class _LyricLineViewState extends State<LyricLineView> {
   bool _isHovered = false;
-
   @override
   Widget build(BuildContext context) {
     final distance = widget.distance;
@@ -118,19 +117,22 @@ class _LyricLineViewState extends State<LyricLineView> {
                       ),
                       // A translation can arrive after its line: it makes room
                       // and fades in. One that is there from the start is
-                      // simply there.
-                      AnimatedSize(
+                      // simply there. Only the arrival is animated: the current
+                      // line's larger type changes size at once, as the scroll
+                      // is aimed at where it will end up.
+                      AnimatedSwitcher(
                         duration: duration,
-                        curve: AppMotion.settle,
-                        alignment: Alignment.topLeft,
-                        child: AnimatedSwitcher(
-                          duration: duration,
-                          layoutBuilder: (current, previous) =>
-                              Stack(children: [...previous, ?current]),
-                          child: widget.translation.isEmpty
-                              ? const SizedBox(width: double.infinity)
-                              : _translation(isCurrent),
+                        switchInCurve: AppMotion.settle,
+                        transitionBuilder: (child, arrival) => SizeTransition(
+                          sizeFactor: arrival,
+                          alignment: Alignment.topLeft,
+                          child: FadeTransition(opacity: arrival, child: child),
                         ),
+                        layoutBuilder: (current, previous) =>
+                            Stack(children: [...previous, ?current]),
+                        child: widget.translation.isEmpty
+                            ? const SizedBox(width: double.infinity)
+                            : _translation(isCurrent),
                       ),
                     ],
                   ),

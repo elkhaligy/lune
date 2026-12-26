@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -58,6 +60,8 @@ class _LyricsViewState extends State<LyricsView>
   bool _isFollowing = true;
   double _wheelTarget = 0;
   Size? _size;
+  // Set while translations that came late are still making their lines grow.
+  Timer? _growth;
 
   @override
   void initState() {
@@ -70,6 +74,11 @@ class _LyricsViewState extends State<LyricsView>
   void didUpdateWidget(LyricsView old) {
     super.didUpdateWidget(old);
     if (old.lyrics.lines.length != widget.lyrics.lines.length) _createKeys();
+    if (!old.lyrics.isTranslated && widget.lyrics.isTranslated) {
+      _growth?.cancel();
+      // A little longer than the growth itself, to catch its last frame.
+      _growth = Timer(AppMotion.line * 1.2, () => _growth = null);
+    }
     if (old.currentLineIndex != widget.currentLineIndex ||
         old.lyrics != widget.lyrics) {
       _followAfterLayout();
@@ -83,16 +92,29 @@ class _LyricsViewState extends State<LyricsView>
       WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
 
   void _follow() {
-    if (!mounted || !_scroll.hasClients || !_isFollowing) return;
+    final target = _followTarget();
+    if (target != null) _scrollTo(target, AppMotion.follow);
+  }
+
+  /// Where the list has to be for the current line, unless it is not followed.
+  double? _followTarget() {
+    if (!mounted || !_scroll.hasClients || !_isFollowing) return null;
     final index = widget.currentLineIndex;
     final line = index == null ? null : _keys[index].currentContext;
-    if (line == null) return;
+    if (line == null) return null;
     final object = line.findRenderObject()!;
-    final target = RenderAbstractViewport.of(object)
+    return RenderAbstractViewport.of(object)
         .getOffsetToReveal(object, _followAlignment)
         .offset
         .clamp(0.0, _scroll.position.maxScrollExtent);
-    _scrollTo(target, AppMotion.follow);
+  }
+
+  /// Keeps the current line still while the lines around it grow. A spring
+  /// started again on every frame would never get moving.
+  void _hold() {
+    if (_spring.isAnimating) return;
+    final target = _followTarget();
+    if (target != null) _scroll.jumpTo(target);
   }
 
   void _scrollTo(double target, SpringDescription spring) {
@@ -140,6 +162,7 @@ class _LyricsViewState extends State<LyricsView>
 
   @override
   void dispose() {
+    _growth?.cancel();
     _spring.dispose();
     _scroll.dispose();
     super.dispose();
@@ -165,8 +188,8 @@ class _LyricsViewState extends State<LyricsView>
               _stopFollowing();
             }
             // Lines growing as their translations arrive move the current one.
-            if (notification is ScrollMetricsNotification) {
-              _followAfterLayout();
+            if (notification is ScrollMetricsNotification && _growth != null) {
+              WidgetsBinding.instance.addPostFrameCallback((_) => _hold());
             }
             return false;
           },
