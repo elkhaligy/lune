@@ -4,7 +4,7 @@
 
 ## Principles
 
-1. **Starts fast, settles softly.** No bounce, no ease-in on arrival.
+1. **Starts fast, settles softly.** No ease-in on arrival and no visible bounce: the wave overshoots by a hair.
 2. **Nothing jumps.** What changes moves, fills or fades from old to new.
 3. **One change, one movement**, on one clock.
 4. **Motion explains.** It shows where the voice is or where a thing came from.
@@ -14,7 +14,7 @@
 
 | Change | How |
 |---|---|
-| Following the song | A critically damped spring that keeps its speed when interrupted, and covers its last pixels evenly |
+| Following the song | A wave: each line sets off a moment after the one ahead of it, keeps its speed when interrupted, and is drawn between pixels |
 | Mouse wheel | A stiffer spring toward the summed steps |
 | Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
 | A line becomes current | Scales and sharpens; other lines keep their places |

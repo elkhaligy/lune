@@ -99,8 +99,10 @@ class _LyricLineViewState extends State<LyricLineView> {
                   // Only the line being sung is large: pointing changes no sizes.
                   scale: isCurrent ? 1 : .86,
                   alignment: Alignment.centerLeft,
-                  duration: duration,
-                  curve: AppMotion.settle,
+                  duration: duration == Duration.zero
+                      ? duration
+                      : AppMotion.wake,
+                  curve: AppMotion.waking,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -117,9 +119,7 @@ class _LyricLineViewState extends State<LyricLineView> {
                       ),
                       // A translation can arrive after its line: it makes room
                       // and fades in. One that is there from the start is
-                      // simply there. Only the arrival is animated: the current
-                      // line's larger type changes size at once, as the scroll
-                      // is aimed at where it will end up.
+                      // simply there.
                       AnimatedSwitcher(
                         duration: duration,
                         switchInCurve: AppMotion.settle,
@@ -132,7 +132,7 @@ class _LyricLineViewState extends State<LyricLineView> {
                             Stack(children: [...previous, ?current]),
                         child: widget.translation.isEmpty
                             ? const SizedBox(width: double.infinity)
-                            : _translation(isCurrent),
+                            : _translation(),
                       ),
                     ],
                   ),
@@ -145,7 +145,8 @@ class _LyricLineViewState extends State<LyricLineView> {
     );
   }
 
-  Widget _translation(bool isCurrent) => SizedBox(
+  // One size: it grows with its line, so nothing around it has to move.
+  Widget _translation() => SizedBox(
     key: const ValueKey('translation'),
     width: double.infinity,
     child: AnimatedOpacity(
@@ -156,7 +157,7 @@ class _LyricLineViewState extends State<LyricLineView> {
         child: Text(
           widget.translation,
           style: TextStyle(
-            fontSize: isCurrent ? 21 : 19,
+            fontSize: 21,
             height: 1.35,
             fontWeight: FontWeight.w500,
             fontVariations: const [FontVariation('wght', 500)],

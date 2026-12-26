@@ -3,13 +3,15 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 
 import 'package:lune/services/thin_models/lyrics_thin_model.dart';
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
 import 'package:lune/ui/pages/player_screen/widgets/lyric_line_view.dart';
-import 'package:lune/ui/pages/player_screen/widgets/settling_spring.dart';
+import 'package:lune/ui/pages/player_screen/widgets/line_wave.dart';
 import 'package:lune/ui/pages/player_screen/widgets/sync_button.dart';
 
 // Slightly above the middle, to show more of what comes next.
@@ -49,13 +51,17 @@ class LyricsView extends StatefulWidget {
   State<LyricsView> createState() => _LyricsViewState();
 }
 
-class _LyricsViewState extends State<LyricsView>
-    with SingleTickerProviderStateMixin {
+class _LyricsViewState extends State<LyricsView> with TickerProviderStateMixin {
   final _scroll = ScrollController();
   late final AnimationController _spring =
       AnimationController.unbounded(vsync: this)..addListener(() {
         if (_scroll.hasClients) _scroll.jumpTo(_spring.value);
       });
+  // The list jumps to where it is going, and each line is drawn behind, where
+  // it was, until it catches up.
+  final _wave = LineWave();
+  late final Ticker _waveTicker = createTicker(_moveWave);
+  Duration _waveTime = Duration.zero;
   List<GlobalKey> _keys = [];
   bool _isFollowing = true;
   double _wheelTarget = 0;
@@ -85,15 +91,33 @@ class _LyricsViewState extends State<LyricsView>
     }
   }
 
-  void _createKeys() =>
-      _keys = [for (final _ in widget.lyrics.lines) GlobalKey()];
+  void _createKeys() {
+    _keys = [for (final _ in widget.lyrics.lines) GlobalKey()];
+    _wave.resize(widget.lyrics.lines.length);
+  }
 
   void _followAfterLayout() =>
       WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
 
   void _follow() {
     final target = _followTarget();
-    if (target != null) _scrollTo(target, AppMotion.follow);
+    if (target == null) return;
+    _spring.stop();
+    final distance = target - _scroll.offset;
+    if (distance.abs() < .5) return;
+    _scroll.jumpTo(target);
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    _wave.push(distance, widget.currentLineIndex!);
+    if (!_waveTicker.isActive) {
+      _waveTime = Duration.zero;
+      _waveTicker.start();
+    }
+  }
+
+  void _moveWave(Duration elapsed) {
+    final isMoving = _wave.advance(elapsed - _waveTime);
+    _waveTime = elapsed;
+    if (!isMoving) _waveTicker.stop();
   }
 
   /// Where the list has to be for the current line, unless it is not followed.
@@ -126,7 +150,13 @@ class _LyricsViewState extends State<LyricsView>
     // Starting at the current speed keeps a scroll that is interrupted smooth.
     final velocity = _spring.isAnimating ? _spring.velocity : 0.0;
     _spring.animateWith(
-      SettlingSpring(spring, _scroll.offset, target, velocity),
+      SpringSimulation(
+        spring,
+        _scroll.offset,
+        target,
+        velocity,
+        snapToEnd: true,
+      ),
     );
   }
 
@@ -157,6 +187,8 @@ class _LyricsViewState extends State<LyricsView>
   @override
   void dispose() {
     _growth?.cancel();
+    _waveTicker.dispose();
+    _wave.dispose();
     _spring.dispose();
     _scroll.dispose();
     super.dispose();
@@ -170,7 +202,8 @@ class _LyricsViewState extends State<LyricsView>
       builder: (context, box) {
         if (_size != box.biggest) {
           _size = box.biggest;
-          _followAfterLayout();
+          // A window being resized moves with the pointer, without a wave.
+          WidgetsBinding.instance.addPostFrameCallback((_) => _hold());
         }
         final scrolling = NotificationListener<Notification>(
           onNotification: (notification) {
@@ -208,39 +241,55 @@ class _LyricsViewState extends State<LyricsView>
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (var index = 0; index < lines.length; index++)
-                        // Painted apart, so one line moving leaves the rest alone.
-                        RepaintBoundary(
+                        KeyedSubtree(
                           key: _keys[index],
-                          child: LyricLineView(
-                            text: lines[index].text,
-                            translation: lines[index].translation,
-                            // Before the first line, everything is still ahead.
-                            distance: widget.lyrics.isTimed
-                                ? (index - (current ?? -1)).abs()
-                                : null,
-                            isSung:
-                                !widget.lyrics.isTimed ||
-                                (current != null && index < current),
-                            progress: index == current
-                                ? widget.lineProgress
-                                : null,
-                            showsTranslation: widget.showsTranslation,
-                            savedWords: widget.savedWords,
-                            onWordTapped: widget.onWordTapped == null
-                                ? null
-                                : (token, position, pausesSong) =>
-                                      widget.onWordTapped!(
-                                        token,
-                                        position,
-                                        pausesSong,
-                                        lines[index].text,
-                                      ),
-                            onSelected: widget.lyrics.isTimed
-                                ? () {
-                                    setState(() => _isFollowing = true);
-                                    widget.onLineSelected(index);
-                                  }
-                                : null,
+                          child: ValueListenableBuilder(
+                            valueListenable: _wave.shiftOf(index),
+                            // Sampled between pixels while it moves, so a slow
+                            // landing does not hop from one to the next.
+                            builder: (context, shift, child) =>
+                                Transform.translate(
+                                  offset: Offset(0, shift),
+                                  filterQuality: shift == 0
+                                      ? null
+                                      : FilterQuality.medium,
+                                  child: child,
+                                ),
+                            // Painted apart, so one line moving leaves the
+                            // rest alone.
+                            child: RepaintBoundary(
+                              child: LyricLineView(
+                                text: lines[index].text,
+                                translation: lines[index].translation,
+                                // Before the first line, everything is still ahead.
+                                distance: widget.lyrics.isTimed
+                                    ? (index - (current ?? -1)).abs()
+                                    : null,
+                                isSung:
+                                    !widget.lyrics.isTimed ||
+                                    (current != null && index < current),
+                                progress: index == current
+                                    ? widget.lineProgress
+                                    : null,
+                                showsTranslation: widget.showsTranslation,
+                                savedWords: widget.savedWords,
+                                onWordTapped: widget.onWordTapped == null
+                                    ? null
+                                    : (token, position, pausesSong) =>
+                                          widget.onWordTapped!(
+                                            token,
+                                            position,
+                                            pausesSong,
+                                            lines[index].text,
+                                          ),
+                                onSelected: widget.lyrics.isTimed
+                                    ? () {
+                                        setState(() => _isFollowing = true);
+                                        widget.onLineSelected(index);
+                                      }
+                                    : null,
+                              ),
+                            ),
                           ),
                         ),
                     ],

@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
 import 'package:lune/services/thin_models/lyrics_thin_model.dart';
+import 'package:lune/ui/pages/player_screen/widgets/lyric_line_view.dart';
 import 'package:lune/ui/pages/player_screen/widgets/lyrics_view.dart';
 
 void main() {
-  testWidgets('glides to the next line, moving on every frame', (tester) async {
+  testWidgets('the next line arrives as a wave, one line after another', (
+    tester,
+  ) async {
     final lyrics = LyricsThinModel(
       [
         for (var index = 0; index < 20; index++)
@@ -38,20 +41,29 @@ void main() {
     );
     await show(5);
     await tester.pumpAndSettle();
-    final position = tester
-        .state<ScrollableState>(find.byType(Scrollable))
-        .position;
+    double topOf(int index) => tester
+        .getTopLeft(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is LyricLineView && widget.text.endsWith(' $index'),
+          ),
+        )
+        .dy;
+    final before = [topOf(5), topOf(10)];
 
     await show(6);
-    final steps = <double>[];
-    var last = position.pixels;
-    for (var frame = 0; frame < 20; frame++) {
+    await tester.pump();
+    // Nothing has moved on the frame of the change.
+    expect(topOf(5), closeTo(before[0], 1));
+    for (var frame = 0; frame < 8; frame++) {
       await tester.pump(const Duration(milliseconds: 16));
-      steps.add(position.pixels - last);
-      last = position.pixels;
     }
-    // ignore: avoid_print
-    print(steps.map((step) => step.toStringAsFixed(1)).join(' '));
-    expect(steps.skip(2).where((step) => step < .5), isEmpty);
+    // The line above has set off; a line further down has barely.
+    final moved = [before[0] - topOf(5), before[1] - topOf(10)];
+    expect(moved[0], greaterThan(20));
+    expect(moved[1], lessThan(moved[0] / 2));
+
+    await tester.pumpAndSettle();
+    expect(before[0] - topOf(5), closeTo(before[1] - topOf(10), 1));
   });
 }
