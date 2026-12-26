@@ -14,7 +14,7 @@
 
 | Change | How |
 |---|---|
-| Following the song | A critically damped spring that keeps its speed when interrupted |
+| Following the song | A critically damped spring that keeps its speed when interrupted, and covers its last pixels evenly |
 | Mouse wheel | A stiffer spring toward the summed steps |
 | Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
 | A line becomes current | Scales and sharpens; other lines keep their places |

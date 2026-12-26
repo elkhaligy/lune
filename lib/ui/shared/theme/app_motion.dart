@@ -29,6 +29,10 @@ abstract final class AppMotion {
   static const breath = Curves.easeInOut;
 
   // Critically damped: they start fast and settle without bouncing.
+  /// Text lands on whole pixels, so a scroll creeping slower than this, a
+  /// pixel a frame, ends in separate hops.
+  static const slowestScrollPerSecond = 60.0;
+
   /// Following the song, slow enough to read along.
   static final follow = SpringDescription.withDampingRatio(
     mass: 1,

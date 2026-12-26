@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 
 import 'package:lune/services/thin_models/lyrics_thin_model.dart';
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
 import 'package:lune/ui/pages/player_screen/widgets/lyric_line_view.dart';
+import 'package:lune/ui/pages/player_screen/widgets/settling_spring.dart';
 import 'package:lune/ui/pages/player_screen/widgets/sync_button.dart';
 
 // Slightly above the middle, to show more of what comes next.
@@ -126,13 +126,7 @@ class _LyricsViewState extends State<LyricsView>
     // Starting at the current speed keeps a scroll that is interrupted smooth.
     final velocity = _spring.isAnimating ? _spring.velocity : 0.0;
     _spring.animateWith(
-      SpringSimulation(
-        spring,
-        _scroll.offset,
-        target,
-        velocity,
-        snapToEnd: true,
-      ),
+      SettlingSpring(spring, _scroll.offset, target, velocity),
     );
   }
 
