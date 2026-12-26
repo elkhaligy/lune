@@ -11,7 +11,7 @@
 Lune shows the lyrics of the song playing in Spotify, in time with the music, with an English translation under each line.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey.svg)
 ![Flutter](https://img.shields.io/badge/Flutter-desktop-02569B.svg)
 
 [Website](https://elkhaligy.github.io/lune/) · [Install](#install) · [Use](#use) · [Questions](#questions) · [Privacy](#privacy) · [Development](#development)
@@ -37,9 +37,11 @@ Lune shows the lyrics of the song playing in Spotify, in time with the music, wi
 - **Highlighted saved words.** Words you saved stand out when they appear in other songs.
 - **Song history.** See the songs you have played.
 - **A progress bar in the music bar.**
-- **More platforms.** A player for Windows and macOS.
+- **More platforms.** A player for macOS.
 
 ## Install
+
+### Linux
 
 You need Linux and the [Spotify desktop app](https://www.spotify.com/download/linux/).
 
@@ -51,7 +53,7 @@ sudo apt install ./lune_*_amd64.deb
 
 On other distributions, unpack the `.tar.gz` from the same page and run `./lune`.
 
-### From source
+#### From source
 
 You also need the [Flutter SDK](https://docs.flutter.dev/get-started/install/linux).
 
@@ -64,7 +66,13 @@ make install PREFIX="$HOME/.local"
 
 To update, run `git pull` and `make install` again. To remove it, run `make uninstall PREFIX="$HOME/.local"`.
 
-Windows and macOS project files exist, but the app can't see Spotify there yet.
+### Windows
+
+Windows support is new. You need Windows 10 (1809) or newer and the Spotify desktop app. Unzip `lune-*-windows-x64.zip` from the [latest release](https://github.com/elkhaligy/lune/releases/latest) and run `lune.exe`. The app is not signed, so Windows may warn you: choose **More info**, then **Run anyway**.
+
+The volume on the cover moves Spotify's slider in the Windows volume mixer, not the one inside Spotify.
+
+macOS project files exist, but the app can't see Spotify there yet.
 
 ## Use
 
@@ -176,7 +184,9 @@ The rules for the code are in [`AGENTS.md`](AGENTS.md).
 | | | `package` | Builds the `.deb` and `.tar.gz` |
 | | | `publish` | Creates the GitHub release with both |
 
-`main` is protected: changes arrive by pull request, and `test` and `build` must pass. CI uses the Flutter version in [`.flutter-version`](.flutter-version).
+`main` is protected: changes arrive by pull request, and `test` and `build` must pass. The Windows app is built by the `windows` job (`check.yml`) and `package-windows` (`release.yml`).
+
+CI uses the Flutter version in [`.flutter-version`](.flutter-version).
 
 ## Thanks
 

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:lune/repositories/player_repository.dart';
 import 'package:lune/repositories/responses/player_track_response.dart';
 
@@ -15,6 +17,8 @@ class UnsupportedPlayerRepository implements PlayerRepository {
   double get volume => 0;
   @override
   Stream<void> get changes => const Stream.empty();
+  @override
+  Future<Uint8List?> readCover(String coverUrl) async => null;
   @override
   void togglePlayback() {}
   @override
