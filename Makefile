@@ -3,6 +3,10 @@ PREFIX ?= /usr/local
 BIN     = $(PREFIX)/bin
 LIB     = $(PREFIX)/lib/lune
 SHARE   = $(PREFIX)/share
+ICONS   = $(SHARE)/icons/hicolor
+# A folder of icons with a cache is only searched through it, so a new icon is
+# not found until the cache is rebuilt. Packages have their own step for this.
+ICON_CACHE = if [ -z "$(DESTDIR)" ] && [ -f "$(ICONS)/icon-theme.cache" ]; then gtk-update-icon-cache -q -t -f "$(ICONS)"; fi
 BUNDLE  = build/linux/x64/release/bundle
 
 .PHONY: run test build install uninstall
@@ -29,6 +33,7 @@ install: build
 	chmod 644 "$(DESTDIR)$(SHARE)/applications/$(ID).desktop"
 	install -Dm644 data/$(ID).svg "$(DESTDIR)$(SHARE)/icons/hicolor/scalable/apps/$(ID).svg"
 	install -Dm644 data/$(ID).metainfo.xml "$(DESTDIR)$(SHARE)/metainfo/$(ID).metainfo.xml"
+	$(ICON_CACHE)
 
 # Removes only what install created.
 uninstall:
@@ -37,3 +42,4 @@ uninstall:
 	rm -f "$(DESTDIR)$(SHARE)/applications/$(ID).desktop"
 	rm -f "$(DESTDIR)$(SHARE)/icons/hicolor/scalable/apps/$(ID).svg"
 	rm -f "$(DESTDIR)$(SHARE)/metainfo/$(ID).metainfo.xml"
+	$(ICON_CACHE)

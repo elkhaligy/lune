@@ -26,6 +26,11 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="2.2.0" date="2026-12-26">
+      <description>
+        <p>Lyrics follow the song in a smooth wave, smaller lines are evenly spaced, late translations fade in, and the icon shows after installing.</p>
+      </description>
+    </release>
     <release version="2.1.0" date="2026-12-26">
       <description>
         <p>Paroles is now Lune. Play and pause are drawn as the eclipse and respond on the click.</p>
