@@ -30,6 +30,15 @@ Lune shows the lyrics of the song playing in Spotify, in time with the music, wi
 - **Remembers your songs.** Lyrics and translations you have seen load from your computer.
 - **Needs no account.** There is no login and no API key.
 
+## Coming features
+
+- **Word history.** Looking up a word again keeps the songs it came from and counts how many times you clicked it.
+- **Words in their own language.** Saved words are kept with the language they are in.
+- **Highlighted saved words.** Words you saved stand out when they appear in other songs.
+- **Song history.** See the songs you have played.
+- **A progress bar in the music bar.**
+- **More platforms.** A player for Windows and macOS.
+
 ## Install
 
 You need Linux and the [Spotify desktop app](https://www.spotify.com/download/linux/).
