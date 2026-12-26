@@ -8,7 +8,7 @@ Canonical rules for any AI agent working here. `CLAUDE.md` symlinks to this file
 
 ## Project
 
-A desktop app (Flutter) that shows synced Spotify lyrics with English under each line, for people learning French from songs. Linux has a player; Windows and macOS do not yet. The app's own text is English.
+A desktop app (Flutter) that shows synced Spotify lyrics with English under each line, for people learning a language from songs. Looking up a word assumes French. Linux has a player; Windows and macOS do not yet. The app's own text is English.
 
 `docs/` also holds the website (`index.html`, `style.css`, `page.js`, `moon.js`, libraries in `vendor/`), served by GitHub Pages from `main`.
 

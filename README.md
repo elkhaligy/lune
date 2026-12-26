@@ -4,7 +4,7 @@
 
 # Lune
 
-*Lune*, French for moon: French lyrics with English under them.
+*Lune*, French for moon. Lyrics in any language, with English under them.
 
 **Learn a language from the songs you love.**
 
@@ -68,7 +68,7 @@ Open Spotify, play a song, then open **Lune** from your app menu.
 | Hide or show the English | Press the translate button. Hidden, it shows when you point at a line |
 | Change song, pause | Use the large buttons |
 | Change the volume | Scroll or drag up and down on the cover |
-| See what a word means | Click it in the line being sung, or right-click any word |
+| See what a word means (French songs for now) | Click it in the line being sung, or right-click any word |
 | See your saved words | Press the star in the title bar. **Export as a file** writes them to `~/Downloads` |
 | Move in the song | Click the progress bar |
 | Read ahead | Scroll, then press **Sync** to follow again |
