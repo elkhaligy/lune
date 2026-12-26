@@ -26,6 +26,11 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="2.3.0" date="2026-12-26">
+      <description>
+        <p>The background is now the cover's colours, drifting like liquid.</p>
+      </description>
+    </release>
     <release version="2.2.0" date="2026-12-26">
       <description>
         <p>Lyrics follow the song in a smooth wave, smaller lines are evenly spaced, late translations fade in, and the icon shows after installing.</p>
