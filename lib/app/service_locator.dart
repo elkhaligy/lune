@@ -11,6 +11,7 @@ import 'package:lune/repositories/lyrics_local_repository.dart';
 import 'package:lune/repositories/mpris_player_repository.dart';
 import 'package:lune/repositories/player_repository.dart';
 import 'package:lune/repositories/saved_words_local_repository.dart';
+import 'package:lune/repositories/smtc_player_repository.dart';
 import 'package:lune/repositories/storage_folder.dart';
 import 'package:lune/repositories/translate_api_repository.dart';
 import 'package:lune/repositories/unsupported_player_repository.dart';
@@ -44,6 +45,8 @@ void setupServiceLocator({
           playerRepository ??
           (Platform.isLinux
               ? MprisPlayerRepository()
+              : Platform.isWindows
+              ? SmtcPlayerRepository()
               : UnsupportedPlayerRepository()),
     )
     ..registerLazySingleton(
@@ -77,7 +80,7 @@ void setupServiceLocator({
       () => WordsBloc(wordService: getIt(), playbackService: getIt()),
     )
     ..registerLazySingleton(() => PlaybackService(getIt()))
-    ..registerLazySingleton(() => CoverService(getIt(), getIt()))
+    ..registerLazySingleton(() => CoverService(getIt(), getIt(), getIt()))
     ..registerLazySingleton(() => LyricsService(getIt(), getIt(), getIt()))
     ..registerLazySingleton(SingingService.new)
     ..registerFactory(

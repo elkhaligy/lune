@@ -48,3 +48,23 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: make build
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: flutter
+        shell: bash
+        run: echo "version=$(cat .flutter-version)" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ steps.flutter.outputs.version }}
+          cache: true
+      - run: flutter pub get
+      - run: ./packaging/package.ps1
+      # To try on a Windows computer without building it there.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lune-windows
+          path: dist/*.zip
