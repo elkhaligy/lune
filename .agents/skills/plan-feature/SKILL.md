@@ -41,13 +41,10 @@ Skip this step for a brand-new flow with no current screen.
 Read `docs/rules/bloc-and-layers.md` and `docs/rules/errors-and-logging.md`. Keep the plan **short and scannable without losing key details**—the **flow is the most important part**:
 
 1. **Flow first**: show the end-to-end event/data flow across layers in a few crisp lines or a compact diagram (trigger → bloc → service/repository/API/storage → emitted state → UI, including error/edge branches).
-2. **Bottom-up file & type list** (1–2 tight bullets per layer; omit unchanged layers):
-   - Core helpers (`lib/core/`)
-   - Repositories and responses (`lib/repositories/`)
-   - Services and thin models (`lib/services/`, `lib/services/thin_models/`): rules, mapping, `guardRequest`
-   - Blocs (`_bloc`, `_event`, `_state`, `_screen_data`, `_form_input`, `_ui_state`)
-   - Screen and section widgets (`lib/ui/pages/`), plus `lib/app/service_locator.dart`
-   - Service, bloc, and widget tests (`test/`) plus visual/motion verification cases
-3. **Guardrails**: brief notes on rules at risk (and how the plan meets them), any intentional deviation (requiring a docs update in the same PR), out-of-scope items, and open questions.
+2. **Guardrails**: brief bullets on rules at risk (and how the plan meets them), any intentional deviation (requiring a docs update in the same PR), out-of-scope items, and open questions.
+3. **Proposed file changes** *(always at the end, short and skimmable)*: a compact table listing every file to create or edit, ordered bottom-up across layers (`lib/core/`, `lib/repositories/`, `lib/services/`, `lib/ui/pages/` blocs & widgets, `lib/app/service_locator.dart`, `test/`):
+
+| Layer | File path | Action | Change (≤12 words) |
+| --- | --- | --- | --- |
 
 **Stop.** Wait for approval, then build with `implement-feature`.
