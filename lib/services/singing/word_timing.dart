@@ -3,6 +3,7 @@ library;
 
 import 'dart:math';
 
+import 'package:lune/core/text_script.dart';
 import 'package:lune/services/singing/voice_curve.dart';
 import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
 import 'package:lune/services/thin_models/lyrics_thin_model.dart';
@@ -26,23 +27,25 @@ final _word = RegExp(r'\S+');
 final _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
 final _latinVowels = RegExp('[aeiouyàâäáéèêëíîïóôöúùûüœæ]+');
 final _cyrillicVowels = RegExp('[аеёиоуыэюя]');
-final _arabicLetters = RegExp(r'[\u0621-\u064A\u0671-\u06D3]');
+final _syllabicChars = RegExp(r'[\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]');
 final _silentEnding = RegExp(r'[^aeiouyé]es?$');
-final _pause = RegExp(r'[,;:.!?…،؛؟]$');
+final _pause = RegExp(r'[,;:.!?…،؛؟。、！？]$');
 
 /// Estimates spoken syllables for Latin (leaving out French silent "e"),
-/// Cyrillic (each vowel letter) and Arabic (roughly two letters per syllable).
+/// Cyrillic (vowel letters), CJK/Kana/Hangul (syllabic characters), and other
+/// non-Latin scripts such as Arabic or Hebrew (roughly two letters per syllable).
 int countSyllables(String word) {
   final letters = word
       .replaceAll('\u0640', '')
       .toLowerCase()
       .replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
-  if (_arabicLetters.hasMatch(letters)) {
-    final arabicCount = _arabicLetters.allMatches(letters).length;
-    return max((arabicCount + 1) ~/ 2, 1);
-  }
+  final syllabicCount = _syllabicChars.allMatches(letters).length;
+  if (syllabicCount > 0) return syllabicCount;
   final cyrillicCount = _cyrillicVowels.allMatches(letters).length;
   if (cyrillicCount > 0) return cyrillicCount;
+  if (containsNonLatinLetters(letters)) {
+    return max((letters.length + 1) ~/ 2, 1);
+  }
   var count = _latinVowels.allMatches(letters).length;
   if (count > 1 && _silentEnding.hasMatch(letters)) count--;
   return max(count, 1);
