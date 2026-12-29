@@ -1,14 +1,16 @@
 <div align="center">
 
+<img src="docs/demo.gif" width="720" alt="Animated drawing of Lune: a French line lighting up word by word, on a desktop card and a phone">
+
 <img src="data/io.github.elkhaligy.Lune.svg" width="96" alt="">
 
 # Lune
 
 *Lune*, French for moon. Lyrics in any language, with English under them.
 
-**Learn a language from the songs you love.**
+**Learn any language from the songs you love.**
 
-Lune shows the lyrics of the song playing in Spotify, in time with the music, with an English translation under each line.
+Lune is a desktop Spotify client for lyrics: it follows the song playing in Spotify and shows each line in time with the music, with English under it. There is also a [web version](https://lune.elkhaligy.net) ([source](https://github.com/elkhaligy/lune-web)).
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
@@ -135,21 +137,30 @@ make build   # release build
 
 ### Architecture
 
-Each layer only knows the one to its right, and a test fails the build otherwise.
+A layered BLoC design where dependencies point one way. The rules are executable: [`test/layers_test.dart`](test/layers_test.dart) reads every import and fails the build when a layer reaches where it shouldn't.
 
 ```mermaid
 flowchart LR
     ui --> blocs --> services --> repositories --> outside["Spotify, LRCLIB,<br>Google, disk"]
 ```
 
-| Folder in `lib` | What it does |
-| --- | --- |
-| `ui` | Draws the window and reports what you click |
-| `ui/pages/*/blocs` | Turns events into the state of the screen: one bloc for playback, one for lyrics |
-| `services` | All the logic: finding, translating and timing lyrics |
-| `repositories` | Fetches and saves, nothing more |
-| `core` | `Result`, `AppFailure` and logging, for every layer |
-| `app` | Creates everything and connects it |
+| Folder in `lib` | Responsibility | May import |
+| --- | --- | --- |
+| `ui` | Draws the window, sends what you do as events | blocs, thin models, `core` |
+| `ui/pages/*/blocs` | Events in, screen state out. No business logic. One bloc each for playback, lyrics and words | services, thin models, `core` |
+| `services` | All the logic: matching, parsing, translating and timing lyrics | repositories, thin models, `core` |
+| `repositories` | One class per outside source. Fetches and saves, nothing more | `core` |
+| `core` | `Result`, `AppFailure` and logging | nothing else |
+| `app` | Composition root: creates everything and connects it | everything |
+
+Decisions behind it:
+
+- **Errors are values.** A service operation returns `Result<T>` and does not throw, so a bloc has to handle the failure.
+- **Outside formats stay outside.** A service maps each response to a small immutable model, so a change in an API stops at the service layer.
+- **Services don't call each other**, and blocs don't know each other. The test checks the first.
+- **One interface, only where it pays.** `PlayerRepository` has an MPRIS implementation for Linux and an SMTC one for Windows. Nothing above it knows which is running.
+- **Testable by construction.** Tests pass fake repositories to the service locator and never touch the network or Spotify.
+- **Design tokens are enforced too.** The same test rejects colours and curves written outside the theme.
 
 When a song starts:
 
