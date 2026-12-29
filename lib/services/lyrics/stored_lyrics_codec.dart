@@ -5,11 +5,12 @@ import 'package:lune/services/thin_models/lyrics_thin_model.dart';
 import 'package:lune/services/thin_models/word_start_thin_model.dart';
 
 // Raise it when the saved form changes: older files are downloaded again.
-const _version = 3;
+const _version = 4;
 
 String encodeLyrics(LyricsThinModel lyrics) => jsonEncode({
   'version': _version,
   'isTranslated': lyrics.isTranslated,
+  'language': lyrics.language,
   'lines': [
     for (final line in lyrics.lines)
       {
@@ -38,6 +39,7 @@ LyricsThinModel? decodeLyrics(String content) {
       lines,
       isTimed: lines.isNotEmpty && lines.first.startSeconds != null,
       isTranslated: stored['isTranslated'] as bool,
+      language: stored['language'] as String? ?? '',
     );
   } on FormatException {
     return null;

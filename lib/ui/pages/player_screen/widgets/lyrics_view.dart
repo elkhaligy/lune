@@ -239,7 +239,7 @@ class _LyricsViewState extends State<LyricsView> with TickerProviderStateMixin {
                   padding: EdgeInsets.fromLTRB(
                     _glowRoom,
                     box.maxHeight * .35,
-                    28,
+                    _glowRoom,
                     box.maxHeight * .55,
                   ),
                   child: Column(

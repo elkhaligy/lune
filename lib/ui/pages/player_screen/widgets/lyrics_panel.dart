@@ -30,9 +30,16 @@ class _LyricsPanelState extends State<LyricsPanel> {
 
   void _pickWord(String token, Offset position, bool pausesSong, String line) {
     final box = context.findRenderObject()! as RenderBox;
+    final language =
+        context.read<LyricsBloc>().state.screenData.lyrics?.language ?? '';
     setState(() => _wordAnchor = box.globalToLocal(position));
     context.read<WordsBloc>().add(
-      WordsWordTapped(token, pausesSong: pausesSong, line: line),
+      WordsWordTapped(
+        token,
+        pausesSong: pausesSong,
+        line: line,
+        language: language,
+      ),
     );
   }
 

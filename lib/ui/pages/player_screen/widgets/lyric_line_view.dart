@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'package:lune/core/text_script.dart';
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
 import 'package:lune/ui/pages/player_screen/widgets/scaled_picture.dart';
@@ -72,6 +73,7 @@ class _LyricLineViewState extends State<LyricLineView> {
         ? Duration.zero
         : AppMotion.line;
     final text = widget.text.isEmpty ? _instrumentalSymbol : widget.text;
+    final isRtl = isRightToLeftText(text);
     return Semantics(
       button: widget.onSelected != null,
       child: MouseRegion(
@@ -104,7 +106,9 @@ class _LyricLineViewState extends State<LyricLineView> {
                 child: AnimatedScale(
                   // Only the line being sung is large: pointing changes no sizes.
                   scale: isCurrent ? 1 : .86,
-                  alignment: Alignment.centerLeft,
+                  alignment: isRtl
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
                   duration: duration == Duration.zero
                       ? duration
                       : AppMotion.wake,
@@ -144,7 +148,9 @@ class _LyricLineViewState extends State<LyricLineView> {
                           switchInCurve: AppMotion.settle,
                           transitionBuilder: (child, arrival) => SizeTransition(
                             sizeFactor: arrival,
-                            alignment: Alignment.topLeft,
+                            alignment: isRtl
+                                ? Alignment.topRight
+                                : Alignment.topLeft,
                             child: FadeTransition(
                               opacity: arrival,
                               child: child,
@@ -154,7 +160,7 @@ class _LyricLineViewState extends State<LyricLineView> {
                               Stack(children: [...previous, ?current]),
                           child: widget.translation.isEmpty
                               ? const SizedBox(width: double.infinity)
-                              : _translation(),
+                              : _translation(isRtl: isRtl),
                         ),
                       ],
                     ),
@@ -169,7 +175,7 @@ class _LyricLineViewState extends State<LyricLineView> {
   }
 
   // One size: it grows with its line, so nothing around it has to move.
-  Widget _translation() => SizedBox(
+  Widget _translation({required bool isRtl}) => SizedBox(
     key: const ValueKey('translation'),
     width: double.infinity,
     child: AnimatedOpacity(
@@ -179,6 +185,10 @@ class _LyricLineViewState extends State<LyricLineView> {
         padding: const EdgeInsets.only(top: 8),
         child: Text(
           widget.translation,
+          textAlign: isRtl ? TextAlign.right : TextAlign.left,
+          textDirection: isRightToLeftText(widget.translation)
+              ? TextDirection.rtl
+              : TextDirection.ltr,
           style: TextStyle(
             fontSize: 21,
             height: 1.35,

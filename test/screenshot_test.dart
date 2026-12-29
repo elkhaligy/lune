@@ -59,6 +59,10 @@ Future<void> loadFonts() async {
       ..addFont(rootBundle.load('assets/fonts/$family.ttf'));
     await loader.load();
   }
+  await (FontLoader('IBM Plex Sans Arabic')
+        ..addFont(rootBundle.load('assets/fonts/IBMPlexSansArabic-Regular.ttf'))
+        ..addFont(rootBundle.load('assets/fonts/IBMPlexSansArabic-Bold.ttf')))
+      .load();
   final icons = File(
     '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   );

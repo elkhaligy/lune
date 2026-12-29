@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lune/core/app_failure.dart';
 import 'package:lune/core/result.dart';
 import 'package:lune/repositories/responses/lrclib_record_response.dart';
+import 'package:lune/repositories/responses/translation_response.dart';
 import 'package:lune/services/lyrics_service.dart';
 import 'package:lune/services/thin_models/lyric_line_thin_model.dart';
 import 'package:lune/services/thin_models/lyrics_thin_model.dart';
@@ -77,4 +78,106 @@ void main() {
       ['xun', 'xdeux'],
     );
   });
+
+  test(
+    'translates French, Russian and Arabic and persists detected language',
+    () async {
+      for (final (lang, line, english) in [
+        ('fr', 'La pluie dessine', 'The rain draws'),
+        ('ru', 'Ветер несёт голоса', 'The wind carries voices'),
+        ('ar', 'يا ليل يا سهران', 'Oh sleepless night'),
+      ]) {
+        translator.respond = (text, target, source) =>
+            TranslationResponse('$english\n', lang);
+        final track = TrackThinModel(
+          id: 'id-$lang',
+          title: 'Title',
+          artist: 'Artist',
+          durationSeconds: 120,
+        );
+        final result = await service.translateLyrics(
+          track,
+          LyricsThinModel([LyricLineThinModel(line)]),
+        );
+        final lyrics = (result as Success<LyricsThinModel>).data;
+        expect(lyrics.language, lang);
+        expect(lyrics.lines.single.translation, english);
+        expect((await service.loadStoredLyrics(track))?.language, lang);
+      }
+    },
+  );
+
+  test(
+    'translates Russian and Arabic lines inside a mostly-English batch',
+    () async {
+      translator.respond = (text, target, source) {
+        if (text.contains('Tell me why')) {
+          return TranslationResponse(text, 'en');
+        }
+        if (text.contains('Я тебя')) {
+          return const TranslationResponse('I will never forget you', 'ru');
+        }
+        if (text.contains('يا حبيبي')) {
+          return const TranslationResponse('Oh my love', 'ar');
+        }
+        return TranslationResponse(text, 'en');
+      };
+      final result = await service.translateLyrics(
+        wanted,
+        const LyricsThinModel([
+          LyricLineThinModel('Tell me why you go'),
+          LyricLineThinModel('Я тебя никогда не забуду'),
+          LyricLineThinModel('يا حبيبي تعال هنا'),
+        ]),
+      );
+      final lyrics = (result as Success<LyricsThinModel>).data;
+      expect(lyrics.lines.map((line) => line.translation), [
+        '',
+        'I will never forget you',
+        'Oh my love',
+      ]);
+      expect(lyrics.language, isNotEmpty);
+    },
+  );
+
+  test(
+    'matches Russian ё/е and Arabic Alef/Ta-marbuta/tashkeel track names',
+    () async {
+      library.exact = const LrclibRecordResponse(
+        trackName: 'Звезды',
+        artistName: 'Певец',
+        durationSeconds: 180,
+        syncedLyrics: '[00:01.00] Небо',
+      );
+      final ruTrack = const TrackThinModel(
+        id: 'ru',
+        title: 'Звёзды',
+        artist: 'Певец',
+        durationSeconds: 180,
+      );
+      final ruResult = await service.findLyrics(ruTrack);
+      expect(
+        (ruResult as Success<LyricsThinModel>).data.lines.single.text,
+        'Небо',
+      );
+
+      library.exact = const LrclibRecordResponse(
+        trackName: 'انا والحياة',
+        artistName: 'ليلي',
+        durationSeconds: 200,
+        syncedLyrics: '[00:01.00] يا ليل',
+      );
+      final arTrack = const TrackThinModel(
+        id: 'ar',
+        title: 'أَنَا وَالحَيَاه',
+        artist: 'ليلى',
+        durationSeconds: 200,
+      );
+      final arResult = await service.findLyrics(arTrack);
+      expect(
+        (arResult as Success<LyricsThinModel>).data.lines.single.text,
+        'يا ليل',
+      );
+    },
+  );
 }

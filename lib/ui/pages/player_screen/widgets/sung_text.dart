@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:lune/core/clean_word.dart';
+import 'package:lune/core/text_script.dart';
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
 import 'package:lune/ui/shared/theme/app_typography.dart';
@@ -15,7 +16,8 @@ const _edgePerFontSize = 1.1;
 const _glowRadius = 18.0;
 const _glowWidthPerFontSize = 2.8;
 
-/// A line of lyrics that is filled with light, left to right, as it is sung.
+/// A line of lyrics that is filled with light, along its reading direction
+/// (left to right or right to left), as it is sung.
 ///
 /// The letters are laid out once and only the light moves, pixel by pixel.
 class SungText extends StatelessWidget {
@@ -52,9 +54,12 @@ class SungText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = DefaultTextStyle.of(context).style.merge(display(31));
+    final style = DefaultTextStyle.of(context).style
+        .merge(display(31, text: text));
     final scaler = MediaQuery.textScalerOf(context);
-    final direction = Directionality.of(context);
+    final direction = isRightToLeftText(text)
+        ? TextDirection.rtl
+        : Directionality.of(context);
 
     Widget paint(double share) => LayoutBuilder(
       builder: (context, box) {
@@ -128,6 +133,7 @@ class _SungPainter extends CustomPainter {
          scaler,
          direction,
          maxWidth,
+         minWidth: maxWidth,
        );
 
   final String text;
@@ -180,15 +186,16 @@ class _SungPainter extends CustomPainter {
     Color color,
     TextScaler scaler,
     TextDirection direction,
-    double maxWidth,
-  ) => TextPainter(
+    double maxWidth, {
+    double minWidth = 0,
+  }) => TextPainter(
     text: TextSpan(
       text: text,
       style: style.copyWith(color: color),
     ),
     textScaler: scaler,
     textDirection: direction,
-  )..layout(maxWidth: maxWidth);
+  )..layout(minWidth: minWidth, maxWidth: maxWidth);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -202,12 +209,15 @@ class _SungPainter extends CustomPainter {
       scaler,
       direction,
       maxWidth,
+      minWidth: maxWidth,
     );
     if (share >= 1) return sung.paint(canvas, Offset.zero);
 
+    final isRtl = direction == TextDirection.rtl;
     final rows = sung.computeLineMetrics();
     final edge = scaler.scale(style.fontSize!) * _edgePerFontSize;
-    // Where the voice is, as if the wrapped rows were laid end to end.
+    // Where the voice is, as if the wrapped rows were laid end to end in
+    // reading order (left-to-right for LTR, right-to-left for RTL).
     final letter = share * text.length;
     double flatPosition(int index) {
       final caret = sung.getOffsetForCaret(
@@ -216,10 +226,15 @@ class _SungPainter extends CustomPainter {
       );
       var before = 0.0;
       for (final row in rows) {
-        if (caret.dy < row.baseline) break;
+        if (caret.dy < row.baseline) {
+          final along = isRtl
+              ? row.left + row.width - caret.dx
+              : caret.dx - row.left;
+          return before + along.clamp(0.0, row.width);
+        }
         before += row.width;
       }
-      return before + caret.dx;
+      return before;
     }
 
     final here = flatPosition(letter.floor());
@@ -233,6 +248,9 @@ class _SungPainter extends CustomPainter {
       // The edge starts wholly before the line and ends wholly after it.
       final from = voice - edge * (1 - share) - before;
       if (from + edge > 0) {
+        final rowRight = row.left + row.width;
+        final startX = isRtl ? rowRight - from : row.left + from;
+        final endX = isRtl ? rowRight - (from + edge) : row.left + from + edge;
         canvas.saveLayer(area, Paint());
         canvas.clipRect(area);
         sung.paint(canvas, Offset.zero);
@@ -241,8 +259,8 @@ class _SungPainter extends CustomPainter {
           Paint()
             ..blendMode = BlendMode.dstIn
             ..shader = ui.Gradient.linear(
-              Offset(from, 0),
-              Offset(from + edge, 0),
+              Offset(startX, 0),
+              Offset(endX, 0),
               const [
                 AppColors.maskShown,
                 AppColors.maskEdge,
@@ -259,7 +277,10 @@ class _SungPainter extends CustomPainter {
     before = 0;
     top = 0;
     for (final row in rows) {
-      _paintGlow(canvas, sung, top, voice - before);
+      final voiceX = isRtl
+          ? row.left + row.width - (voice - before)
+          : row.left + (voice - before);
+      _paintGlow(canvas, sung, row, top, voiceX);
       before += row.width;
       top += row.height;
     }
@@ -269,25 +290,38 @@ class _SungPainter extends CustomPainter {
   /// light, so it never swells and shrinks from letter to letter.
   ///
   /// It fades to nothing on every side by itself: nothing may clip it sooner.
-  void _paintGlow(Canvas canvas, TextPainter sung, double top, double voice) {
-    final row = sung.getLineBoundary(
-      sung.getPositionForOffset(Offset(1, top + 1)),
+  void _paintGlow(
+    Canvas canvas,
+    TextPainter sung,
+    ui.LineMetrics row,
+    double top,
+    double voiceX,
+  ) {
+    final boundary = sung.getLineBoundary(
+      sung.getPositionForOffset(
+        Offset(row.left + row.width / 2, top + row.height / 2),
+      ),
     );
+    final rowText = text.substring(boundary.start, boundary.end).trim();
+    if (rowText.isEmpty) return;
     final fontSize = scaler.scale(style.fontSize!);
     final halfWidth = fontSize * _glowWidthPerFontSize / 2;
-    final halfHeight = sung.preferredLineHeight / 2 + _glowRadius * 2;
-    final centre = Offset(voice, top + sung.preferredLineHeight / 2);
+    final halfHeight = row.height / 2 + _glowRadius * 2;
+    final centre = Offset(voiceX, top + row.height / 2);
     final area = Rect.fromCenter(
       center: centre,
       width: halfWidth * 2,
       height: halfHeight * 2,
     );
-    if (area.right < 0 || area.left > maxWidth) return;
+    if (area.right < row.left - _glowRadius * 2 ||
+        area.left > row.left + row.width + _glowRadius * 2) {
+      return;
+    }
     // It rises as the line starts and dies away as it ends.
     final strength = (min(share, 1 - share) * 8).clamp(0.0, 1.0);
     // Only this row's letters, so a wrapped line lights one row at a time.
     final glow = _layOut(
-      text.substring(row.start, row.end),
+      rowText,
       style.copyWith(
         shadows: [const Shadow(color: AppColors.text, blurRadius: _glowRadius)],
       ),
@@ -300,7 +334,7 @@ class _SungPainter extends CustomPainter {
       area,
       Paint()..color = AppColors.solid.withValues(alpha: strength),
     );
-    glow.paint(canvas, Offset(0, top));
+    glow.paint(canvas, Offset(row.left, top));
     // An oval, clear at its rim, which stretches a circle sideways.
     final stretch = halfWidth / halfHeight;
     // Wider than the layer, so that no pixel at its edge stays unmasked.
@@ -332,5 +366,6 @@ class _SungPainter extends CustomPainter {
       old.text != text ||
       old.style != style ||
       old.scaler != scaler ||
+      old.direction != direction ||
       old.maxWidth != maxWidth;
 }

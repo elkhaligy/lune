@@ -10,10 +10,10 @@
 
 **Learn any language from the songs you love.**
 
-Lune is a desktop Spotify client for lyrics: it follows the song playing in Spotify and shows each line in time with the music, with English under it. There is also a [web version](https://lune.elkhaligy.net) ([source](https://github.com/elkhaligy/lune-web)).
+Lune is a Spotify client for lyrics on **Linux**, **Windows**, and the **[web](https://lune.elkhaligy.net)** ([web source](https://github.com/elkhaligy/lune-web)): it follows the song playing in Spotify and shows each line in time with the music, with English under it.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platform: Linux](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey.svg)
+![Platform: Linux | Windows | Web](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20Web-lightgrey.svg)
 ![Flutter](https://img.shields.io/badge/Flutter-desktop-02569B.svg)
 
 [Website](https://elkhaligy.github.io/lune/) · [Install](#install) · [Use](#use) · [Questions](#questions) · [Privacy](#privacy) · [Development](#development)
@@ -25,8 +25,8 @@ Lune is a desktop Spotify client for lyrics: it follows the song playing in Spot
 ## Features
 
 - **Moves smoothly.** The lyrics flow from line to line in a soft wave.
-- **Lights up the words.** Each word glows as it is sung, using word timing where the lyrics have it.
-- **Translates every line.** Keep the English visible, or hide it and guess first.
+- **Lights up the words.** Each word glows as it is sung—left to right or right to left for Arabic—using word timing where the lyrics have it.
+- **Translates every line and word.** Keep the English visible, or hide it and guess first. Click any word to see its meaning in the song's language.
 - **Repeats what you missed.** Loop a line, step between lines, or click one to hear it.
 - **Takes its look from the song.** The window is painted from the album cover.
 - **Remembers your songs.** Lyrics and translations you have seen load from your computer.
@@ -70,9 +70,13 @@ To update, run `git pull` and `make install` again. To remove it, run `make unin
 
 ### Windows
 
-Windows support is new. You need Windows 10 (1809) or newer and the Spotify desktop app. Unzip `lune-*-windows-x64.zip` from the [latest release](https://github.com/elkhaligy/lune/releases/latest) and run `lune.exe`. The app is not signed, so Windows may warn you: choose **More info**, then **Run anyway**.
+You need Windows 10 (1809) or newer and the Spotify desktop app. Unzip `lune-*-windows-x64.zip` from the [latest release](https://github.com/elkhaligy/lune/releases/latest) and run `lune.exe`. The app is not signed, so Windows may warn you: choose **More info**, then **Run anyway**.
 
 The volume on the cover moves Spotify's slider in the Windows volume mixer, not the one inside Spotify.
+
+### Web
+
+Open [lune.elkhaligy.net](https://lune.elkhaligy.net) in any browser—no install needed.
 
 macOS project files exist, but the app can't see Spotify there yet.
 
@@ -88,8 +92,8 @@ Open Spotify, play a song, then open **Lune** from your app menu.
 | Hide or show the English | Press the translate button. Hidden, it shows when you point at a line |
 | Change song, pause | Use the large buttons |
 | Change the volume | Scroll or drag up and down on the cover |
-| See what a word means (French songs for now) | Click it in the line being sung, or right-click any word |
-| See your saved words | Press the star in the title bar. **Export as a file** writes them to `~/Downloads` |
+| See what a word means | Click it in the line being sung, or right-click any word |
+| See your saved words | Press the star in the title bar. **Export as a file** writes them to your `Downloads` folder |
 | Move in the song | Click the progress bar |
 | Read ahead | Scroll, then press **Sync** to follow again |
 
@@ -133,7 +137,7 @@ Lune has no accounts, no tracking and no server of its own.
 | Google Translate | The text of the lyrics, and words you click | To translate them |
 | Spotify's image server | A request for the album cover | To show the cover |
 
-Lyrics, translations and covers are saved in `~/.cache/lune`. You can delete that folder at any time. Words you save are kept in `~/.local/share/lune/saved_words.json`.
+Lyrics, translations and covers are saved in `~/.cache/lune` (Linux) or `%LOCALAPPDATA%\lune` (Windows). You can delete that folder at any time. Words you save are kept in `~/.local/share/lune/saved_words.json` (Linux) or `%APPDATA%\lune\saved_words.json` (Windows).
 
 ## Development
 
@@ -191,9 +195,11 @@ The rules for the code are in [`AGENTS.md`](AGENTS.md).
 | --- | --- | --- | --- |
 | [`check.yml`](.github/workflows/check.yml) | Pull requests, pushes to `main` | `test` | Checks formatting, runs `make test`, uploads pictures of the window |
 | | | `build` | Builds the Linux app |
+| | | `windows` | Builds the Windows app and uploads `lune-windows` |
 | [`release.yml`](.github/workflows/release.yml) | A `v*` tag | `verify` | Checks the tag matches the version in `pubspec.yaml`, runs `make test` |
-| | | `package` | Builds the `.deb` and `.tar.gz` |
-| | | `publish` | Creates the GitHub release with both |
+| | | `package` | Builds the Linux `.deb` and `.tar.gz` |
+| | | `package-windows` | Builds the Windows `.zip` |
+| | | `publish` | Creates the GitHub release with all packages |
 
 `main` is protected: changes arrive by pull request, and `test` and `build` must pass. The Windows app is built by the `windows` job (`check.yml`) and `package-windows` (`release.yml`).
 
@@ -204,6 +210,7 @@ CI uses the Flutter version in [`.flutter-version`](.flutter-version).
 - [LRCLIB](https://lrclib.net) and the people who add lyrics to it
 - [Flutter](https://flutter.dev)
 - [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), under the [OFL](assets/fonts/OFL-Jakarta.txt)
+- [IBM Plex Sans Arabic](https://github.com/IBM/plex), under the [OFL](assets/fonts/OFL-IBMPlexSansArabic.txt)
 
 Lune is not affiliated with Spotify, LRCLIB or Google. Lyrics and album covers belong to their owners.
 

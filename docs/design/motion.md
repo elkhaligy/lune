@@ -16,7 +16,7 @@
 |---|---|
 | Following the song | A wave: each line sets off a moment after the one ahead of it, keeps its speed when interrupted, and lands softly: lines travel as pictures, which can sit between pixels |
 | Mouse wheel | A stiffer spring toward the summed steps |
-| Sung words | A soft edge sliding pixel by pixel, with one glow travelling on it |
+| Sung words | A soft edge sliding pixel by pixel in the line's reading direction (LTR or RTL), with one glow travelling on it |
 | A line becomes current | Scales and sharpens; other lines keep their places |
 | Cover, play and pause | Shrinks a little while paused, leans toward the pointer |
 | My words | Pours out of the star button and goes back into it, the player blurring behind |
@@ -37,6 +37,8 @@
 | A line hops or stops dead as it lands | Text moves in whole pixels. Move a picture of it, and switch to text once still, on a whole pixel |
 | Letters are spaced unevenly or crawl in scaled text | Glyphs are rounded to pixels one by one. Scale a picture of the text (`ScaledPicture`) |
 | The fill jitters once a second | The player's report snapped the clock. Ease small differences |
+| RTL fill or glow runs backwards or shifts left | `TextPainter.layout` omitted `minWidth: maxWidth` (so single lines sit at `x = 0`), or the mask/glow painted from `0` instead of mirroring around `row.left + row.width` |
+| Arabic letters disconnect in display text | Non-zero `letterSpacing` breaks HarfBuzz cursive joining. Use `0` for Arabic |
 
 ## Check
 

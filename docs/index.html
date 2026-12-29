@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lune: learn a language from your songs</title>
-<meta name="description" content="A free Spotify client for Linux and the web that shows the lyrics of the song playing in Spotify, in any language, in time with the music, with an English translation under each line.">
+<meta name="description" content="A free Spotify client for Linux, Windows and the web that shows the lyrics of the song playing in Spotify, in any language, in time with the music, with an English translation under each line.">
 <meta name="theme-color" content="#0e0b22">
 <meta property="og:title" content="Lune">
-<meta property="og:description" content="Spotify lyrics in time with the music, with English under each line. Free, on Linux and the web.">
+<meta property="og:description" content="Spotify lyrics in time with the music, with English under each line. Free, on Linux, Windows and the web.">
 <meta property="og:image" content="https://elkhaligy.github.io/lune/screenshot.png">
 <meta property="og:url" content="https://elkhaligy.github.io/lune/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -31,11 +31,11 @@
   <header class="hero" id="top">
     <p class="hello">psst… your playlist is a language teacher</p>
     <h1><span class="word">Sing it.</span><span class="word marked">Get it.</span></h1>
-    <p class="lead">Lune lights up the words of the song playing in Spotify, in any language, with English under each line. Free, on Linux and in your browser.</p>
+    <p class="lead">Lune lights up the words of the song playing in Spotify, in any language, with English under each line. Free, on Linux, Windows and in your browser.</p>
     <p class="actions"><a class="button magnet" href="#install">Download Lune</a><a class="button ghost magnet" href="https://lune.elkhaligy.net">Open in browser</a><a class="button ghost magnet" href="#sing">Watch it sing ↓</a></p>
     <button type="button" class="chip" style="--x:44%;--y:17%;--tilt:-6deg;--colour:var(--sun)" data-depth="28" data-flip="flower">fleur</button>
-    <button type="button" class="chip" style="--x:88%;--y:24%;--tilt:7deg;--colour:var(--mint)" data-depth="-18" data-flip="night">nuit</button>
-    <button type="button" class="chip" style="--x:54%;--y:82%;--tilt:5deg;--colour:var(--coral)" data-depth="40" data-flip="heart">cœur</button>
+    <button type="button" class="chip" style="--x:88%;--y:24%;--tilt:7deg;--colour:var(--mint)" data-depth="-18" data-flip="night" lang="ar" dir="rtl">ليل</button>
+    <button type="button" class="chip" style="--x:54%;--y:82%;--tilt:5deg;--colour:var(--coral)" data-depth="40" data-flip="sky" lang="ru">небо</button>
     <button type="button" class="chip" style="--x:84%;--y:76%;--tilt:-8deg;--colour:var(--violet)" data-depth="-30" data-flip="light">lumière</button>
   </header>
 
@@ -56,7 +56,7 @@
     </article>
 
     <article class="card understand">
-      <div><p class="number">02 · understand</p><h3>Tap a word, get its meaning</h3><p>English sits under every line. Hide it to guess first. In French songs, tap any word and the song waits while you look.</p></div>
+      <div><p class="number">02 · understand</p><h3>Tap a word, get its meaning</h3><p>English sits under every line. Hide it to guess first. Tap any word—French, Russian, Arabic and more—and the song waits while you look.</p></div>
       <div class="toy"><button type="button" class="flip" aria-label="Turn the card over"><span><b lang="fr">s’endort</b><small>tap me</small></span><span><b>falls asleep</b><small>again?</small></span></button></div>
     </article>
 
@@ -90,18 +90,19 @@
 
   <section class="install" id="install">
     <h2>Turn up a song.</h2>
-    <p>You need Linux and the Spotify desktop app. No login, no API key.</p>
+    <p>Works on Linux, Windows and the web. Desktop connects to the Spotify desktop app—no login, no API key.</p>
     <p><a class="button big magnet" href="https://github.com/elkhaligy/lune/releases/latest">Download Lune</a></p>
     <p class="small">Prefer not to install? <a href="https://lune.elkhaligy.net">Use Lune in your browser</a> with your own Spotify developer app, or try its demo song.</p>
-    <p class="small">Debian 13, Ubuntu 24.04 or newer: take the <code>.deb</code>. Other distributions: the <code>.tar.gz</code>.</p>
+    <p class="small"><strong>Linux:</strong> <code>.deb</code> for Debian 13 / Ubuntu 24.04+, or <code>.tar.gz</code> for other distros. <strong>Windows:</strong> unpack the <code>.zip</code> and run <code>lune.exe</code>.</p>
     <details>
       <summary>Or build it from source</summary>
-      <p class="small">You also need the <a href="https://docs.flutter.dev/get-started/install/linux">Flutter SDK</a>. On Debian or Ubuntu:</p>
+      <p class="small">You also need the <a href="https://docs.flutter.dev/get-started/install/">Flutter SDK</a>. On Debian or Ubuntu:</p>
       <pre tabindex="0"><code>sudo apt install git make clang cmake ninja-build pkg-config libgtk-3-dev
 git clone https://github.com/elkhaligy/lune.git
 cd lune
 make install PREFIX="$HOME/.local"</code></pre>
       <button type="button" class="copy">Copy commands</button>
+      <p class="small">On Windows (PowerShell): run <code>./packaging/package.ps1</code> to build <code>dist/lune-*-windows-x64.zip</code>.</p>
     </details>
   </section>
 

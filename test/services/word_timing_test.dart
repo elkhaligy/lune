@@ -33,6 +33,21 @@ void main() {
     expect(countSyllables('été'), 2);
   });
 
+  test('counts syllables for Russian and Arabic words', () {
+    expect(countSyllables('я'), 1);
+    expect(countSyllables('небо'), 2);
+    expect(countSyllables('голоса'), 3);
+    expect(countSyllables('حب'), 1);
+    expect(countSyllables('حبيبي'), 3);
+    expect(countSyllables('أسامينا'), 4);
+  });
+
+  test('waits at an Arabic comma', () {
+    const line = LyricLineThinModel('يا ليل، يا عين', startSeconds: 0);
+    // "يا" (1 syl) + "ليل،" (2 syl) ends at 0.9s, then pauses 0.24s until 1.14s.
+    expect(share(line, .95), share(line, 1.05));
+  });
+
   test('finishes singing long before a break ends', () {
     const line = LyricLineThinModel('la pluie', startSeconds: 0);
     expect(share(line, 0), 0);

@@ -3,13 +3,12 @@ import 'dart:convert';
 import 'package:lune/core/clean_word.dart';
 import 'package:lune/core/guard_request.dart';
 import 'package:lune/core/result.dart';
+import 'package:lune/core/text_script.dart';
 import 'package:lune/repositories/export_local_repository.dart';
 import 'package:lune/repositories/saved_words_local_repository.dart';
 import 'package:lune/repositories/translate_api_repository.dart';
 import 'package:lune/services/thin_models/saved_word_thin_model.dart';
 
-// A single word is too little to guess its language from.
-const _wordLanguage = 'fr';
 const _meaningLanguage = 'en';
 
 /// Looks words up and keeps the ones the reader saves.
@@ -26,11 +25,17 @@ class WordService {
   /// The word in a piece of a line, or empty when it holds none.
   String buildWord(String token) => cleanWord(token);
 
-  Future<Result<String>> lookUpWord(String word) => guardRequest(() async {
+  Future<Result<String>> lookUpWord(
+    String word, {
+    String sourceLanguage = '',
+  }) => guardRequest(() async {
     final translation = await _translateApiRepository.translate(
       word,
       _meaningLanguage,
-      sourceLanguage: _wordLanguage,
+      sourceLanguage: inferWordSourceLanguage(
+        word,
+        songLanguage: sourceLanguage,
+      ),
     );
     return translation.text.trim();
   });

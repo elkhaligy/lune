@@ -24,17 +24,26 @@ const _mostRushedShare = .25;
 
 final _word = RegExp(r'\S+');
 final _letterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
-final _vowels = RegExp('[aeiouyàâäáéèêëíîïóôöúùûüœæ]+');
+final _latinVowels = RegExp('[aeiouyàâäáéèêëíîïóôöúùûüœæ]+');
+final _cyrillicVowels = RegExp('[аеёиоуыэюя]');
+final _arabicLetters = RegExp(r'[\u0621-\u064A\u0671-\u06D3]');
 final _silentEnding = RegExp(r'[^aeiouyé]es?$');
-final _pause = RegExp(r'[,;:.!?…]$');
+final _pause = RegExp(r'[,;:.!?…،؛؟]$');
 
-/// Vowel groups, leaving out the silent "e" that ends many French words.
+/// Estimates spoken syllables for Latin (leaving out French silent "e"),
+/// Cyrillic (each vowel letter) and Arabic (roughly two letters per syllable).
 int countSyllables(String word) {
-  final letters = word.toLowerCase().replaceAll(
-    RegExp(r'[^\p{L}]', unicode: true),
-    '',
-  );
-  var count = _vowels.allMatches(letters).length;
+  final letters = word
+      .replaceAll('\u0640', '')
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
+  if (_arabicLetters.hasMatch(letters)) {
+    final arabicCount = _arabicLetters.allMatches(letters).length;
+    return max((arabicCount + 1) ~/ 2, 1);
+  }
+  final cyrillicCount = _cyrillicVowels.allMatches(letters).length;
+  if (cyrillicCount > 0) return cyrillicCount;
+  var count = _latinVowels.allMatches(letters).length;
   if (count > 1 && _silentEnding.hasMatch(letters)) count--;
   return max(count, 1);
 }

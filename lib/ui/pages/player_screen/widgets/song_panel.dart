@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lune/core/text_script.dart';
 import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_bloc.dart';
 import 'package:lune/ui/pages/player_screen/blocs/lyrics/lyrics_event.dart';
 import 'package:lune/ui/pages/player_screen/blocs/playback/playback_bloc.dart';
@@ -60,13 +61,19 @@ class SongPanel extends StatelessWidget {
           track?.title ?? 'Lune',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: display(26),
+          textDirection: isRightToLeftText(track?.title ?? '')
+              ? TextDirection.rtl
+              : TextDirection.ltr,
+          style: display(26, text: track?.title),
         ),
         const SizedBox(height: 4),
         Text(
           track?.artist ?? '',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
+          textDirection: isRightToLeftText(track?.artist ?? '')
+              ? TextDirection.rtl
+              : TextDirection.ltr,
           style: const TextStyle(fontSize: 14, color: AppColors.textQuiet),
         ),
         const SizedBox(height: 8),
