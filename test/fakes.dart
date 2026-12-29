@@ -104,15 +104,33 @@ class FakeLrclibApiRepository implements LrclibApiRepository {
 }
 
 class FakeTranslateApiRepository implements TranslateApiRepository {
-  FakeTranslateApiRepository([this.answer]);
+  FakeTranslateApiRepository([this.answer, this.respond]);
   String Function(String)? answer;
+  TranslationResponse Function(
+    String text,
+    String targetLanguage,
+    String sourceLanguage,
+  )?
+  respond;
+  final calls =
+      <({String text, String targetLanguage, String sourceLanguage})>[];
 
   @override
   Future<TranslationResponse> translate(
     String text,
     String language, {
     String sourceLanguage = 'auto',
-  }) async => TranslationResponse(answer?.call(text) ?? text, 'fr');
+  }) async {
+    calls.add((
+      text: text,
+      targetLanguage: language,
+      sourceLanguage: sourceLanguage,
+    ));
+    if (respond case final respond?) {
+      return respond(text, language, sourceLanguage);
+    }
+    return TranslationResponse(answer?.call(text) ?? text, 'fr');
+  }
 }
 
 class FakeLyricsLocalRepository implements LyricsLocalRepository {

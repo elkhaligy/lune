@@ -64,12 +64,16 @@ class WordsBloc extends Bloc<WordsEvent, WordsState> {
           word: word,
           line: event.line,
           song: _playbackService.buildSong().track?.title ?? '',
+          language: event.language,
         ),
         uiState: WordsUiState(shouldResume: shouldResume),
       ),
     );
     if (saved != null) return;
-    final lookUpResult = await _wordService.lookUpWord(word);
+    final lookUpResult = await _wordService.lookUpWord(
+      word,
+      sourceLanguage: event.language,
+    );
     // Closed, or another word, while we waited.
     if (emit.isDone || state.formInput.word != word) return;
     switch (lookUpResult) {

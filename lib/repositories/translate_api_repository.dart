@@ -26,14 +26,14 @@ class TranslateApiRepository {
     if (answer case [
       final List<dynamic>? sentences,
       _,
-      final String source,
+      final String? source,
       ...,
     ]) {
       final translated = [
         for (final sentence in sentences ?? const <dynamic>[])
           if (sentence case [final String part, ...]) part,
       ].join();
-      return TranslationResponse(translated, source);
+      return TranslationResponse(translated, source ?? sourceLanguage);
     }
     throw const FormatException('Unexpected answer from Google Translate');
   }

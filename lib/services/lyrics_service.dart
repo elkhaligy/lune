@@ -48,18 +48,23 @@ class LyricsService {
     TrackThinModel track,
     LyricsThinModel lyrics,
   ) => guardRequest(() async {
-    final translations = await translateInBatches(
+    final result = await translateInBatches(
       [for (final line in lyrics.lines) line.text],
       _targetLanguage,
-      (text) => _translateApiRepository.translate(text, _targetLanguage),
+      (text, {sourceLanguage = 'auto'}) => _translateApiRepository.translate(
+        text,
+        _targetLanguage,
+        sourceLanguage: sourceLanguage,
+      ),
     );
     final translated = LyricsThinModel(
       [
         for (var index = 0; index < lyrics.lines.length; index++)
-          _withTranslation(lyrics.lines[index], translations[index]),
+          _withTranslation(lyrics.lines[index], result.translations[index]),
       ],
       isTimed: lyrics.isTimed,
       isTranslated: true,
+      language: result.sourceLanguage,
     );
     await _lyricsLocalRepository.write(track.id, encodeLyrics(translated));
     return translated;

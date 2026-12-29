@@ -11,20 +11,18 @@ Future<void> settle() => Future<void>.delayed(Duration.zero);
 
 void main() {
   late FakePlayerRepository player;
+  late FakeTranslateApiRepository translator;
   late FakeSavedWordsLocalRepository storage;
   late FakeExportLocalRepository exports;
   late WordsBloc bloc;
 
   setUp(() async {
     player = FakePlayerRepository();
+    translator = FakeTranslateApiRepository((word) => 'meaning of $word');
     storage = FakeSavedWordsLocalRepository();
     exports = FakeExportLocalRepository();
     bloc = WordsBloc(
-      wordService: WordService(
-        FakeTranslateApiRepository((word) => 'meaning of $word'),
-        storage,
-        exports,
-      ),
+      wordService: WordService(translator, storage, exports),
       playbackService: PlaybackService(player),
     );
     await settle();
@@ -99,6 +97,27 @@ void main() {
     await add(const WordsWordForgotten('pluie'));
     expect(bloc.state.screenData.savedWords, isEmpty);
   });
+
+  test(
+    'forwards the song language for Arabic, Russian and French lookups',
+    () async {
+      await add(
+        const WordsWordTapped('حبيبي،', pausesSong: false, language: 'ar'),
+      );
+      expect(translator.calls.last.sourceLanguage, 'ar');
+      expect(bloc.state.formInput.language, 'ar');
+
+      await add(
+        const WordsWordTapped('небо', pausesSong: false, language: 'ru'),
+      );
+      expect(translator.calls.last.sourceLanguage, 'ru');
+
+      await add(
+        const WordsWordTapped('feu', pausesSong: false, language: 'fr'),
+      );
+      expect(translator.calls.last.sourceLanguage, 'fr');
+    },
+  );
 
   test('says when the file cannot be written', () async {
     exports.fails = true;

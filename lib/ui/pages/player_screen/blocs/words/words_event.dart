@@ -7,8 +7,14 @@ final class WordsStarted extends WordsEvent {
 }
 
 final class WordsWordTapped extends WordsEvent {
-  const WordsWordTapped(this.token, {required this.pausesSong, this.line = ''});
+  const WordsWordTapped(
+    this.token, {
+    required this.pausesSong,
+    this.line = '',
+    this.language = '',
+  });
   final String line; // the line it was picked from
+  final String language; // detected song language, such as "fr", "ru", "ar"
   final String token; // as it stands in the line
   final bool pausesSong;
 }

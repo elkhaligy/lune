@@ -6,12 +6,14 @@ class LyricsThinModel extends Equatable {
     this.lines, {
     this.isTimed = false,
     this.isTranslated = false,
+    this.language = '',
   });
 
   final List<LyricLineThinModel> lines;
   final bool isTimed;
   final bool isTranslated;
+  final String language; // detected language code, such as "fr", "ru", "ar"
 
   @override
-  List<Object?> get props => [lines, isTimed, isTranslated];
+  List<Object?> get props => [lines, isTimed, isTranslated, language];
 }
