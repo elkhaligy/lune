@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:lune/core/text_script.dart';
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
 import 'package:lune/ui/shared/theme/app_typography.dart';
@@ -85,39 +86,43 @@ class WordCard extends StatelessWidget {
     );
   }
 
-  Widget _header(BuildContext context) => SizedBox(
-    // Room for the word and the button, at any text size.
-    height: max(32, MediaQuery.textScalerOf(context).scale(_wordSize) * 1.3),
-    child: Row(
-      children: [
-        Expanded(
-          child: _Fade(
-            child: Align(
-              key: ValueKey(word),
-              alignment: Alignment.centerLeft,
-              child: Text(
-                word,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: display(_wordSize),
+  Widget _header(BuildContext context) {
+    final isRtl = isRightToLeftText(word);
+    return SizedBox(
+      // Room for the word and the button, at any text size.
+      height: max(32, MediaQuery.textScalerOf(context).scale(_wordSize) * 1.4),
+      child: Row(
+        children: [
+          Expanded(
+            child: _Fade(
+              child: Align(
+                key: ValueKey(word),
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  word,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+                  style: display(_wordSize, text: word),
+                ),
               ),
             ),
           ),
-        ),
-        IconButton(
-          onPressed: onClose,
-          tooltip: 'Close',
-          icon: const Icon(Icons.close_rounded, size: 18),
-          style: IconButton.styleFrom(
-            foregroundColor: AppColors.textQuiet,
-            fixedSize: const Size.square(32),
-            minimumSize: const Size.square(32),
-            padding: EdgeInsets.zero,
+          IconButton(
+            onPressed: onClose,
+            tooltip: 'Close',
+            icon: const Icon(Icons.close_rounded, size: 18),
+            style: IconButton.styleFrom(
+              foregroundColor: AppColors.textQuiet,
+              fixedSize: const Size.square(32),
+              minimumSize: const Size.square(32),
+              padding: EdgeInsets.zero,
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 
   /// The wave, the failure or the meaning, one at a time.
   Widget _answer(double meaningHeight, double buttonHeight) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lune/core/text_script.dart';
 import 'package:lune/services/thin_models/saved_word_thin_model.dart';
 import 'package:lune/ui/shared/theme/app_colors.dart';
 import 'package:lune/ui/shared/theme/app_motion.dart';
@@ -53,7 +54,15 @@ class _WordTileState extends State<WordTile> {
             children: [
               Row(
                 children: [
-                  Expanded(child: Text(word.word, style: display(21))),
+                  Expanded(
+                    child: Text(
+                      word.word,
+                      textDirection: isRightToLeftText(word.word)
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                      style: display(21, text: word.word),
+                    ),
+                  ),
                   IconButton(
                     onPressed: _leave,
                     tooltip: 'Remove ${word.word}',
@@ -71,6 +80,9 @@ class _WordTileState extends State<WordTile> {
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
                     source,
+                    textDirection: isRightToLeftText(word.line)
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textQuiet,
