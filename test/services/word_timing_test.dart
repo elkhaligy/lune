@@ -33,13 +33,15 @@ void main() {
     expect(countSyllables('été'), 2);
   });
 
-  test('counts syllables for Russian and Arabic words', () {
+  test('counts syllables for Russian, Arabic, Hebrew and Japanese words', () {
     expect(countSyllables('я'), 1);
     expect(countSyllables('небо'), 2);
     expect(countSyllables('голоса'), 3);
     expect(countSyllables('حب'), 1);
     expect(countSyllables('حبيبي'), 3);
     expect(countSyllables('أسامينا'), 4);
+    expect(countSyllables('שלום'), 2);
+    expect(countSyllables('さくら'), 3);
   });
 
   test('waits at an Arabic comma', () {

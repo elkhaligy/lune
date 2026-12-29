@@ -44,7 +44,7 @@ Check the routing table in `AGENTS.md` and read every `docs/rules/*.md` or `docs
 
 1. Commit using Conventional Commits (max 72 chars) with the repo's GitHub noreply email, and push the branch.
 2. Commit media assets to an orphan/asset branch (`pr-assets/<short-name>`, never merged into `main`) and embed screenshots with `https://github.com/<owner>/<repo>/blob/<commit>/<path>?raw=true` (and link/embed videos).
-3. Open the PR using this exact structure:
+3. Open the PR using this exact structure. Keep every section **short to medium length**—easy to scan and comment on quickly while keeping the facts and decisions needed to review (1–2 sentences for `What`/`Why`, tight bullets for `How`, compact `Flow` and `Testing` table; no walls of text or file-by-file dumps):
 
 ```markdown
 ## What

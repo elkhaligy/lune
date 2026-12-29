@@ -35,8 +35,11 @@ class SongPanel extends StatelessWidget {
         bloc.state.formInput.showsTranslation,
       ),
     );
-    final isWordTimed = context.select(
-      (LyricsBloc bloc) => bloc.state.screenData.isWordTimed,
+    final (isWordTimed, language) = context.select(
+      (LyricsBloc bloc) => (
+        bloc.state.screenData.isWordTimed,
+        bloc.state.screenData.lyrics?.language ?? '',
+      ),
     );
     final playbackBloc = context.read<PlaybackBloc>();
     final lyricsBloc = context.read<LyricsBloc>();
@@ -77,7 +80,7 @@ class SongPanel extends StatelessWidget {
           style: const TextStyle(fontSize: 14, color: AppColors.textQuiet),
         ),
         const SizedBox(height: 8),
-        WordSyncBadge(isShown: isWordTimed),
+        WordSyncBadge(isShown: isWordTimed, language: language),
         const SizedBox(height: 6),
         BlocSelector<PlaybackBloc, PlaybackState, double>(
           selector: (state) => state.uiState.positionSeconds,
