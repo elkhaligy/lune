@@ -8,7 +8,7 @@ Canonical rules for any AI agent working here. `CLAUDE.md` symlinks to this file
 
 ## Project
 
-A desktop app (Flutter) that shows synced Spotify lyrics with English under each line, for people learning a language from songs. Looking up a word assumes French. Linux has a player; Windows and macOS do not yet. The app's own text is English.
+A desktop app (Flutter) that shows synced Spotify lyrics with English under each line, for people learning a language from songs. Translations and word lookup follow each song's language, with RTL support for Arabic lyrics. Linux has a player; Windows and macOS do not yet. The app's own text is English.
 
 `docs/` also holds the website (`index.html`, `style.css`, `page.js`, `moon.js`, libraries in `vendor/`), served by GitHub Pages from `main`.
 
@@ -33,6 +33,7 @@ A desktop app (Flutter) that shows synced Spotify lyrics with English under each
 
 | When the task is | Load skill |
 |---|---|
+| Planning or rethinking a feature or screen | `plan-feature` |
 | Building or changing a feature | `implement-feature` |
 | Fixing a bug | `fix-bug` |
 | Seeing a screen without running the app | `preview-screen` |
@@ -51,7 +52,7 @@ make test            # agent docs, analyze and all tests
 - Branch from up-to-date `main` (`feat/…`, `fix/…`, `chore/…`). Conventional Commits, max 72 characters.
 - The repo is public. Never commit real song lyrics, personal details, keys or local paths. The exceptions are the README's demo pictures, `docs/screenshot.png` and `docs/demo.gif`.
 - Commit with the GitHub noreply address set in this repo. No tags or releases unless asked.
-- A UI change's PR carries screenshots, and a video or frame strip when it animates.
+- PRs follow the structured format in `implement-feature` (`What`, `Why`, `How`, `Flow`, `Screens`, `Testing`) and carry screenshot and video proof on a `pr-assets/<name>` branch for UI changes, features and bug fixes.
 
 ## Commands
 
