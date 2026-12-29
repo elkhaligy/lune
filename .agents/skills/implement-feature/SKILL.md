@@ -44,33 +44,36 @@ Check the routing table in `AGENTS.md` and read every `docs/rules/*.md` or `docs
 
 1. Commit using Conventional Commits (max 72 chars) with the repo's GitHub noreply email, and push the branch.
 2. Commit media assets to an orphan/asset branch (`pr-assets/<short-name>`, never merged into `main`) and embed screenshots with `https://github.com/<owner>/<repo>/blob/<commit>/<path>?raw=true` (and link/embed videos).
-3. Open the PR using this exact structure. Keep every section **short to medium length**—easy to scan and comment on quickly while keeping the facts and decisions needed to review (1–2 sentences for `What`/`Why`, tight bullets for `How`, compact `Flow` and `Testing` table; no walls of text or file-by-file dumps):
+3. Open the PR using this exact structure. Write for **10-second skimming** without dropping technical facts: **no long sentences** (max ~15 words per line, no semicolon-packed paragraphs), structured `**Label:** short phrase` bullets, compact flow diagram, and a tight testing table:
 
 ```markdown
 ## What
-One or two sentences describing what the user can do now or what was fixed.
+One short sentence — what changed for the user.
 
 ## Why
-The problem or requirement solved and the design decision taken.
+One short sentence — the problem and chosen approach.
 
 ## How
-- **Data / API:** repositories, responses, storage format
-- **Logic:** services, calculations, thin models
-- **UI:** screens, widgets, motion, typography
-- **Notes:** any doc/skill updates or migration details
+- **API / Storage**
+  - Short structured bullet (≤15 words)
+  - Short structured bullet (≤15 words)
+- **Logic**
+  - Short structured bullet
+- **UI**
+  - Short structured bullet
 
 ## Flow
 (Mermaid `flowchart LR` matching the real code path; omit for trivial copy/style tweaks)
 
 ## Screens
-(Required for UI changes, new features, and bug fixes: screenshots — before/after where applicable — plus video recording proving the fix or feature. Invented songs only.)
+(Screenshots — before/after when changing UI — plus video/GIF proof. Invented songs only.)
 
 ## Testing
 | Check | Result |
 | --- | --- |
 | `dart format lib test` & `make test` | passed (counts) |
-| Preview / frame checks | what was observed |
+| Preview / frame checks | short result |
 | Narrow / wide / large, RTL & reduced motion | checked / not checked |
 
-**Not verified:** list anything not run (e.g. real Spotify player, Windows/macOS), or "none".
+**Not verified:** short list, or "none".
 ```
