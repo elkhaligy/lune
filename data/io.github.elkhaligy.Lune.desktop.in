@@ -5,5 +5,5 @@ Comment=Spotify lyrics with English translation
 Exec=@bindir@/lune
 Icon=io.github.elkhaligy.Lune
 Categories=AudioVideo;Audio;
-Keywords=lyrics;french;language;spotify;translate;
+Keywords=lyrics;language;spotify;translate;french;arabic;russian;
 StartupNotify=true
