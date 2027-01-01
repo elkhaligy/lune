@@ -22,6 +22,23 @@ Lune is a Spotify client for lyrics on **Linux**, **Windows**, and the **[web](h
 
 </div>
 
+## ✨ New: AI that understands the line
+
+<div align="center">
+
+<img src="docs/ai.gif" width="420" alt="A word from an invented line: its plain meaning, then the AI's meaning in that line">
+
+</div>
+
+In the **[web app](https://lune.elkhaligy.net)**, AI reads the whole line, so slang and idioms come out the way they are meant.
+
+- **Word in context.** The plain translation and the AI meaning, side by side.
+- **Whole-song translation.** Each line is translated with the rest of the song in view.
+- **Six languages.** English, Arabic, French, Spanish, German and Russian.
+- **Your choice.** Switch AI off to use Google Translate only.
+
+The desktop apps don't have these yet: they translate with Google Translate.
+
 ## Features
 
 - **Moves smoothly.** The lyrics flow from line to line in a soft wave.
@@ -129,7 +146,7 @@ Lune only sees the Spotify desktop app on the same computer, not Spotify in a br
 
 ## Privacy
 
-Lune has no accounts, no tracking and no server of its own.
+The desktop apps have no accounts, no tracking and no server of their own. The web app has optional Google sign-in and its own server for AI translation: with AI on, song titles, artists, lyrics and tapped words go through it to AI providers.
 
 | Service | What it receives | Why |
 | --- | --- | --- |

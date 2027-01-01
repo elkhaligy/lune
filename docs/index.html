@@ -22,6 +22,7 @@
 <nav class="bar" aria-label="Main">
   <a class="brand" href="#top"><img src="icon.svg" width="28" height="28" alt="">lune</a>
   <a href="#how">How it works</a>
+  <a class="ai-link ai-text" href="#ai">✦ AI</a>
   <a href="#install">Install</a>
   <a href="https://lune.elkhaligy.net">Web app</a>
   <a href="https://github.com/elkhaligy/lune">GitHub</a>
@@ -32,6 +33,7 @@
     <p class="hello">psst… your playlist is a language teacher</p>
     <h1><span class="word">Sing it.</span><span class="word marked">Get it.</span></h1>
     <p class="lead">Lune lights up the words of the song playing in Spotify, in any language, with English under each line. Free, on Linux, Windows and in your browser.</p>
+    <a class="announce beam" href="#ai"><span class="ai-text">✦ New on the web: AI that understands the line</span></a>
     <p class="actions"><a class="button magnet" href="#install">Download Lune</a><a class="button ghost magnet" href="https://lune.elkhaligy.net">Open in browser</a><a class="button ghost magnet" href="#sing">Watch it sing ↓</a></p>
     <button type="button" class="chip" style="--x:44%;--y:17%;--tilt:-6deg;--colour:var(--sun)" data-depth="28" data-flip="flower">fleur</button>
     <button type="button" class="chip" style="--x:88%;--y:24%;--tilt:7deg;--colour:var(--mint)" data-depth="-18" data-flip="night" lang="ar" dir="rtl">ليل</button>
@@ -56,7 +58,7 @@
     </article>
 
     <article class="card understand">
-      <div><p class="number">02 · understand</p><h3>Tap a word, get its meaning</h3><p>English sits under every line. Hide it to guess first. Tap any word—French, Russian, Arabic and more—and the song waits while you look.</p></div>
+      <div><p class="number">02 · understand</p><h3>Tap a word, get its meaning</h3><p>English sits under every line. Hide it to guess first. Tap any word—French, Russian, Arabic and more—to see what it means.</p></div>
       <div class="toy"><button type="button" class="flip" aria-label="Turn the card over"><span><b lang="fr">s’endort</b><small>tap me</small></span><span><b>falls asleep</b><small>again?</small></span></button></div>
     </article>
 
@@ -64,6 +66,38 @@
       <div><p class="number">03 · keep</p><h3>Save the words worth keeping</h3><p>Your words live on a wall in the app, and export to a plain file.</p></div>
       <div class="toy wall"><button type="button" lang="fr">la pluie</button><button type="button" lang="fr">encore</button><button type="button" lang="fr">demain</button><button type="button" lang="fr">doucement</button><button type="button" lang="fr">le vent</button><p><b id="count">0</b> saved. Tap to save.</p></div>
     </article>
+  </section>
+
+  <section class="ai" id="ai">
+    <p class="ai-badge beam"><span class="ai-text">✦ New in the web app</span></p>
+    <h2>It gets the <span class="ai-text">meaning.</span></h2>
+    <p class="intro">A dictionary gives you the word. AI reads the whole line, so slang and idioms come out the way they are meant.</p>
+
+    <div class="ai-demo">
+      <div class="ai-words" role="group" aria-label="Pick a word from an invented line">
+        <button type="button" aria-pressed="true" lang="fr" data-line="Ce soir j’ai le cafard" data-plain="cockroach" data-ai="feeling down" data-note="avoir le cafard: to have the blues">cafard</button>
+        <button type="button" aria-pressed="false" lang="fr" data-line="On s’est posé un lapin" data-plain="rabbit" data-ai="stood each other up" data-note="poser un lapin: to not show up">lapin</button>
+        <button type="button" aria-pressed="false" lang="ru" data-line="На душе кошки скребут" data-plain="cats" data-ai="feeling uneasy" data-note="cats scratching at the soul">кошки</button>
+      </div>
+      <div class="ai-card">
+        <p class="ai-line" id="aiLine" dir="auto">Ce soir j’ai le cafard</p>
+        <p class="ai-label">Word for word</p>
+        <p class="ai-plain" id="aiPlain">cockroach</p>
+        <div class="ai-answer beam">
+          <p class="ai-label ai-text" id="aiState">✦ AI · in this line</p>
+          <div class="ai-result" aria-live="polite"><p id="aiMeaning">feeling down</p><small id="aiNote">avoir le cafard: to have the blues</small></div>
+          <div class="ai-thinking" aria-hidden="true"><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="ai-features">
+      <li class="beam"><b>The whole song, in context</b>Every line is translated with the rest of the song in view.</li>
+      <li class="beam"><b>Your language</b>English, Arabic, French, Spanish, German or Russian.</li>
+      <li class="beam"><b>Your choice</b>Switch AI off and compare it with plain Google Translate.</li>
+    </ul>
+    <p><a class="button magnet" href="https://lune.elkhaligy.net">Try it in your browser</a></p>
+    <p class="small">The AI features are in the web app. The desktop apps translate with Google Translate.</p>
   </section>
 
   <figure class="shot">
@@ -109,8 +143,8 @@ make install PREFIX="$HOME/.local"</code></pre>
   <section class="know">
     <dl>
       <div><dt>Some songs have no lyrics</dt><dd>They come from <a href="https://lrclib.net">LRCLIB</a>, a free library filled by its users. You can add what’s missing.</dd></div>
-      <div><dt>The English is a hint</dt><dd>It comes from a free, unofficial Google Translate address. Slang and wordplay often come out too literal.</dd></div>
-      <div><dt>What leaves your computer</dt><dd>Song details go to LRCLIB and lyrics go to Google. Covers are downloaded from Spotify. There is no tracking.</dd></div>
+      <div><dt>A translation is a hint</dt><dd>The desktop apps use a free, unofficial Google Translate address. The web app uses AI, which reads context better but can still be wrong.</dd></div>
+      <div><dt>What leaves your computer</dt><dd>Song details go to LRCLIB and lyrics go to Google. With AI on, the web app sends lyrics and tapped words through Lune’s server to AI providers. There is no tracking.</dd></div>
     </dl>
   </section>
 </main>
