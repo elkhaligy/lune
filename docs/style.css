@@ -79,6 +79,44 @@ h1 .marked { padding: 0 .08em; color: var(--ink); background: linear-gradient(va
 .wall button.saved::before { content: "★ "; }
 .wall p { width: 100%; text-align: center; color: var(--soft); margin-top: 1rem; }
 
+/* AI: gradient lettering, a light that circles the edge, and lines that shimmer while it thinks. */
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ai-text { background: linear-gradient(90deg, #c4b5fd, #f0abfc, #7dd3fc, #c4b5fd) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sweep 3.5s linear infinite; }
+.bar a.ai-text { font-weight: 800; }
+@keyframes sweep { to { background-position: -200% 0; } }
+.beam { position: relative; isolation: isolate; }
+.beam::before, .beam::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; background: conic-gradient(from var(--turn), transparent 45%, #a78bfa, #f0abfc, #7dd3fc, #5ee6b8, transparent 95%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; animation: circle 3.2s linear infinite; }
+.beam::after { filter: blur(9px); opacity: .75; z-index: -1; }
+@keyframes circle { to { --turn: 360deg; } }
+.announce { display: inline-block; align-self: flex-start; margin-top: 1.5rem; padding: .5rem 1.1rem; border-radius: 99px; background: rgb(21 16 46 / .8); font-size: 1rem; font-weight: 800; text-decoration: none; }
+
+.ai { padding: 8rem 5vw 4rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+.ai-badge { padding: .4rem 1.1rem; border-radius: 99px; background: var(--ink); font-size: .95rem; font-weight: 800; }
+.ai h2 { font-size: clamp(3rem, 9vw, 8rem); line-height: 1; letter-spacing: -.045em; }
+.ai .intro { margin-top: 0; }
+.ai-demo { display: grid; gap: 1.25rem; width: min(30rem, 100%); margin-block: 1.5rem; }
+.ai-words { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+.ai-words button { padding: .45rem 1.2rem; border: 0; border-radius: .8rem; background: rgb(255 255 255 / .1); font-weight: 800; }
+.ai-words button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.ai-card { text-align: left; padding: 1.5rem; border-radius: 1.6rem; background: var(--ink); box-shadow: 0 2rem 6rem rgb(124 92 255 / .35); }
+.ai-line { font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem; }
+.ai-label { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.ai-label.ai-text { color: transparent; }
+.ai-plain { font-size: 1.2rem; margin-bottom: 1.25rem; }
+.ai-answer { min-height: 8.5rem; padding: 1rem 1.2rem; border-radius: 1.1rem; background: rgb(255 255 255 / .06); }
+.ai-result { margin-top: .4rem; animation: reveal .7s cubic-bezier(.2, .9, .2, 1) both; }
+.ai-result p { font-size: 1.7rem; font-weight: 800; }
+.ai-result small { color: var(--soft); }
+@keyframes reveal { from { opacity: 0; filter: blur(10px); translate: 0 .4rem; } }
+.ai-thinking { display: none; gap: .6rem; margin-top: .9rem; }
+.ai-thinking i { height: .9rem; width: 90%; border-radius: 99px; background: linear-gradient(90deg, #ffffff14, #c4b5fd88, #7dd3fc77, #ffffff14) 0 0 / 200% 100%; animation: sweep 1.4s linear infinite; }
+.ai-thinking i + i { width: 55%; }
+.thinking .ai-result { display: none; }
+.thinking .ai-thinking { display: grid; }
+.ai-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; width: min(68rem, 100%); margin: 1rem 0; padding: 0; list-style: none; }
+.ai-features li { padding: 1.4rem; border-radius: 1.2rem; background: var(--ink); color: var(--soft); text-align: left; }
+.ai-features b { display: block; margin-bottom: .35rem; color: var(--paper); }
+
 .shot { position: relative; padding: 8rem 7vw; }
 .tilt { perspective: 90rem; }
 .tilt img { display: block; width: 100%; max-width: 68rem; height: auto; margin-inline: auto; border-radius: 1rem; box-shadow: 0 3rem 8rem rgb(0 0 0 / .6); transform-origin: 50% 100%; }
@@ -122,6 +160,7 @@ footer { padding: 2rem 6vw 3rem; background: var(--ink); font-size: .95rem; }
   .note { display: none; }
   .know dl { grid-template-columns: 1fr; }
   .principles { grid-template-columns: 1fr; }
+  .ai-features { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { animation: none !important; transition: none !important; }

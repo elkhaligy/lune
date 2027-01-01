@@ -171,3 +171,28 @@ all(".copy").forEach((button) => button.addEventListener("click", async () => {
   }
   setTimeout(() => { button.textContent = "Copy commands"; }, 2500);
 }));
+
+// ---------- AI demo: think, then reveal ----------
+
+const aiCard = document.querySelector(".ai-card");
+const aiWords = all(".ai-words button");
+let aiTimer;
+function askAi(button) {
+  aiWords.forEach((word) => word.setAttribute("aria-pressed", word === button));
+  const { line, plain, ai, note } = button.dataset;
+  document.getElementById("aiLine").textContent = line;
+  document.getElementById("aiPlain").textContent = plain;
+  clearTimeout(aiTimer);
+  const show = () => {
+    aiCard.classList.remove("thinking");
+    document.getElementById("aiState").textContent = "✦ AI · in this line";
+    document.getElementById("aiMeaning").textContent = ai;
+    document.getElementById("aiNote").textContent = note;
+  };
+  if (isCalm) return show();
+  aiCard.classList.add("thinking");
+  document.getElementById("aiState").textContent = "✦ AI is reading the line…";
+  aiTimer = setTimeout(show, 1300);
+}
+aiWords.forEach((button) => button.addEventListener("click", () => askAi(button)));
+ScrollTrigger.create({ trigger: aiCard, start: "top 75%", onEnter: () => askAi(aiWords[0]) });
