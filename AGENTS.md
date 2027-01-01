@@ -39,6 +39,7 @@ A desktop app (Flutter) that shows synced Spotify lyrics with English under each
 | Seeing a screen without running the app | `preview-screen` |
 | Designing, restyling or animating | `design-ui` |
 | Judging or debugging how something moves | `animation-essence` |
+| Creating, naming, or reviewing GitHub workflows | `github-workflows` |
 
 ## Verification (every change)
 
